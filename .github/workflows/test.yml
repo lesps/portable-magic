@@ -24,7 +24,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -34,4 +34,11 @@ jobs:
         run: mkdir _site && cp -r index.html style.css manifest.webmanifest sw.js app cards data icons _site/
       - uses: actions/upload-pages-artifact@v3
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # GitHub sometimes can't find the upload it was just given, so wait and try once more
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

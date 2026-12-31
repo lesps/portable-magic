@@ -3,6 +3,7 @@
 ## 0.3.2 - 2026-12-31
 
 - With the standard set on, the trump grid shows Tyson's number on the four cards he renumbers
+- Publishing tries a second time when GitHub's publish step fails
 
 ## 0.3.1 - 2026-12-31
 
