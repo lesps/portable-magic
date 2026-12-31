@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 - 2026-12-31
+
+- Changing an earlier choice from a question screen keeps the ritual you were planning
+- The layout comes before the list of your choices
+- Adding a step stays where you were on the page
+
 ## 0.4.0 - 2026-12-31
 
 - Rituals: pick what you want and the app lays out the whole ritual by the rules of *Portable Magic*, with a reason for each card. Three kinds: make something happen, make a charm, and clear a space
