@@ -57,6 +57,7 @@ test('every page renders and every internal link leads somewhere', () => {
       const { title, html } = render(m, hash);
       assert.ok(title && !/not found/i.test(title), hash);
       assert.doesNotMatch(html, /undefined|\[object|NaN|null/, hash);
+      if (hash.startsWith('#/ritual') && hash !== '#/rituals') continue; // these addresses never run out: ritual-pages.test.js walks them
       for (const [, href] of html.matchAll(/href="(#[^"]*)"/g)) queue.push(href);
     }
     assert.equal([...seen].filter(h => h.startsWith('#/card/')).length, 78);

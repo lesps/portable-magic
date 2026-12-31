@@ -9,7 +9,7 @@ const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const data = JSON.parse(read('data/tarot.json')), ty = model(data, 'tyson'), gd = model(data), sets = [ty, gd];
 const links = html => [...html.matchAll(/href="(#[^"]*)"/g)].map(x => x[1]);
 const cardsOn = (m, hash) => new Set(links(render(m, hash).html).filter(h => h.startsWith('#/card/')).map(h => h.slice(7)));
-const pages = m => ['#/', '#/pick/cups', '#/pick/7', '#/pick/king', '#/trumps', '#/numbers', '#/courts', '#/browse', '#/topic/cups', '#/search', '#/search/love', '#/settings', '#/about', '#/nope',
+const pages = m => ['#/', '#/pick/cups', '#/pick/7', '#/pick/king', '#/trumps', '#/numbers', '#/courts', '#/browse', '#/topic/cups', '#/search', '#/search/love', '#/settings', '#/about', '#/rituals', '#/rituals/rules', '#/nope',
   ...m.cards.map(c => `#/card/${c.id}`), ...m.patterns.map(p => `#/pattern/${p.id}`), ...Object.entries(m.tables).flatMap(([k, t]) => Object.keys(t).map(v => `#/part/${k}/${v}`))];
 
 test('two taps from the start reach every suit card, in either order, and every trump', () => {
@@ -141,10 +141,10 @@ test('every page has one main heading and a known section', () => {
   for (const h of pages(ty)) {
     const r = render(ty, h);
     assert.equal(r.html.match(/<h1/g)?.length, 1, h);
-    if (h !== '#/nope') assert.ok(['cards', 'trumps', 'numbers', 'browse', 'search', 'settings', 'about'].includes(r.section), h);
+    if (h !== '#/nope') assert.ok(['cards', 'trumps', 'numbers', 'browse', 'rituals', 'search', 'settings', 'about'].includes(r.section), h);
   }
   const shell = read('index.html');
-  for (const s of ['cards', 'trumps', 'numbers', 'browse', 'search', 'settings', 'about']) assert.ok(shell.includes(`data-section="${s}"`), s);
+  for (const s of ['cards', 'trumps', 'numbers', 'browse', 'rituals', 'search', 'settings', 'about']) assert.ok(shell.includes(`data-section="${s}"`), s);
 });
 
 test('the grids give every number its meaning and every court its keyword, and no mark is a triangle', () => {

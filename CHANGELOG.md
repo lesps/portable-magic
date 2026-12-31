@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 - 2026-12-31
+
+- Rituals: pick what you want and the app lays out the whole ritual by the rules of *Portable Magic*, with a reason for each card. Three kinds: make something happen, make a charm, and clear a space
+- The rules are a grammar plus a list of conditions, shown on their own page. The tests rebuild all eight rituals worked through in the book, card by card
+- Any number card can be a step, difficult ones included. Where a choice goes against the book's advice the app says so and offers a gentler way
+- A picture of the layout with the quarter you face at the top. Tap a card to see why it is there
+- Planets are placed for you, best way first, and can be changed, left out or placed by hand
+- A ritual can be done one part at a time, with or without the words
+- Cards kept in a charm can be marked as out of the deck
+- Your own card is remembered on your device if you pick one. Settings can forget it
+
 ## 0.3.2 - 2026-12-31
 
 - With the standard set on, the trump grid shows Tyson's number on the four cards he renumbers

@@ -9,6 +9,7 @@ const GRIDS = [
   { href: '#/trumps', label: 'The trumps, in their grid', aka: ['major arcana', 'majors', 'trumps', "fool's journey"] },
   { href: '#/numbers', label: 'The number cards, in their grid', aka: ['minor arcana', 'number cards', 'pips'] },
   { href: '#/courts', label: 'The court cards, in their grid', aka: ['court cards', 'courts', 'face cards'] },
+  { href: '#/rituals', label: 'Rituals', aka: ['rituals', 'charms', 'spells', 'magic'] },
 ];
 const has = (o, k) => Object.hasOwn(o, k);
 export const roman = n => (n ? ROMAN[n].toUpperCase() : '0');

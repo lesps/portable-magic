@@ -1,9 +1,9 @@
 import { esc, cap, symbol, partHref, cardHref, NUMBER, RANKS } from './html.js';
 
 // Tappable pieces that work on their own, so another page can use them with its own set of cards and its own addresses.
-const link = (href, body, { cls = '', on = false, el = '', replace = false, label = '' } = {}) =>
-  `<a class="btn ${cls}" href="${href}"${on ? ' aria-current="true"' : ''}${el ? ` data-element="${el}"` : ''}${replace ? ' data-replace' : ''}${label ? ` aria-label="${esc(label)}"` : ''}>${body}</a>`;
-const off = (body, why, cls) => `<span class="btn off ${cls}">${body}<small>${esc(why)}</small></span>`;
+export const link = (href, body, { cls = '', on = false, el = '', replace = false, label = '', you = '' } = {}) =>
+  `<a class="btn ${cls}" href="${href}"${on ? ' aria-current="true"' : ''}${you ? ` data-you="${you}"` : ''}${el ? ` data-element="${el}"` : ''}${replace ? ' data-replace' : ''}${label ? ` aria-label="${esc(label)}"` : ''}>${body}</a>`;
+export const off = (body, why, cls) => `<span class="btn off ${cls}">${body}<small>${esc(why)}</small></span>`;
 
 // Suit and rank in either order: the first tap marks a choice, the second leads to the card.
 // `allow` limits the cards offered, `taken` gives a reason a card can't be chosen, `base` and `to` give the addresses.
@@ -49,7 +49,7 @@ export const numberButtons = m => `<div class="row-of five">${m.sephiroth.map((s
 
 // What a question is about, by suit. The suit's cards then answer it.
 export const AREAS = { wands: 'Courage, drive and standing', cups: 'Love, friends and enjoyment', swords: 'Peace, health and learning', pentacles: 'Work, money and home' };
-export const areaButtons = m => `<div class="areas">${Object.entries(m.elements).map(([el, e]) => link(`#/topic/${e.suit}`, `${symbol('element', el)}<span>${AREAS[e.suit]}</span>`, { cls: 'wide', el })).join('')}</div>`;
+export const areaButtons = (m, { to = suit => `#/topic/${suit}`, words = AREAS, on = '', replace = false } = {}) => `<div class="areas">${Object.entries(m.elements).map(([el, e]) => link(to(e.suit), `${symbol('element', el)}<span>${words[e.suit]}</span>`, { cls: 'wide', el, on: on === e.suit, replace })).join('')}</div>`;
 
 export const siblings = (cards, current, label, name) => `<nav class="siblings" aria-label="${esc(label)}"><b>${esc(label)}</b><div class="row-of ${cards.length === 4 ? 'four' : 'three'}">${cards.map(c =>
   link(cardHref(c.id), name(c), { el: c.element ?? '', on: c.id === current })).join('')}</div></nav>`;

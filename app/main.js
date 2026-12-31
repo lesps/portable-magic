@@ -1,13 +1,14 @@
 import { model, systemFor } from './model.js';
 import { render, go, searchHash } from './views.js';
 
-const $ = id => document.getElementById(id), KEY = 'tarot-by-pattern:set';
+const $ = id => document.getElementById(id), KEY = 'tarot-by-pattern:set', YOU = 'tarot-by-pattern:you';
 const view = $('view'), box = $('q'), zoom = $('zoom');
-const store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } }, set: v => { try { localStorage.setItem(KEY, v); } catch { /* private mode: the choice still works until reload */ } } };
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch { /* private mode: the choice still works until reload */ } } };
 const here = () => location.hash || '#/';
 
-let data, m, last = '';
-const setSystem = stored => { m = model(data, systemFor(stored)); };
+let data, m, last = '', you = '';
+const setSystem = stored => { m = { ...model(data, systemFor(stored)), you }; };
+const setYou = id => { you = m.byId[id]?.group === 'court' ? id : ''; m.you = you; store.set(YOU, you); };
 const say = text => { $('say').textContent = text; };
 
 function show() {
@@ -65,6 +66,9 @@ addEventListener('click', e => {
   if (e.target.closest('#zoom')) return zoom.close();
   const face = e.target.closest('.face');
   if (face) { zoom.innerHTML = face.querySelector('img').outerHTML + '<button type="button">Close</button>'; return zoom.showModal(); }
+  if (e.target.id === 'forget') { setYou(''); show(); view.querySelector('h1').focus({ preventScroll: true }); return say('Your card is forgotten.'); }
+  const mine = e.target.closest('[data-you]');
+  if (mine) setYou(mine.dataset.you);
   const a = e.target.closest('a[href^="#"]');
   if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (a.dataset.section !== 'search') box.blur();
@@ -73,15 +77,15 @@ addEventListener('click', e => {
   else if ('replace' in a.dataset) { // a changed mind about the suit is not a step to go back through
     e.preventDefault();
     history.replaceState(history.state, '', a.hash);
-    const page = show();
-    view.querySelector(page.focus)?.focus({ preventScroll: true });
+    const key = a.dataset.key, page = show();
+    view.querySelector(key ? `[data-key="${key}"]` : page.focus || 'h1')?.focus({ preventScroll: true });
     say(page.say ?? '');
   }
 });
 view.addEventListener('change', e => {
   if (e.target.id !== 'tyson') return;
   const stored = e.target.checked ? 'tyson' : 'standard';
-  store.set(stored); setSystem(stored); show();
+  store.set(KEY, stored); setSystem(stored); show();
   $('tyson').focus();
   say(stored === 'tyson' ? 'Tyson’s set is on. Six trumps and two directions changed.' : 'The standard set is on. Six trumps and two directions changed.');
 });
@@ -95,5 +99,5 @@ try {
 } catch {
   view.innerHTML = '<h1>The cards didn’t load</h1><p>Check your connection, then reload the page.</p>';
 }
-if (data) { setSystem(store.get()); arrive(true); }
+if (data) { setSystem(store.get(KEY)); setYou(store.get(YOU)); arrive(true); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* the app still works online */ });
