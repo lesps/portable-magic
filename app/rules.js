@@ -27,7 +27,7 @@ export function table(m) {
   const trump = (kind, value) => m.cards.find(c => c.group === 'trump' && c.kind === kind && c.value === value).id;
   const quarter = Object.fromEntries(Object.values(m.elements).map(e => [e.suit, e.direction])), at = Object.fromEntries(Object.entries(quarter).map(([s, q]) => [q, s]));
   const rules = Object.fromEntries(planets.map(p => [p, m.planets[p].domicile])), ruler = Object.fromEntries(signs.map(s => [s, planets.find(p => rules[p].includes(s))]));
-  // Lay sunwise from the quarter you face, and touch ahead, behind, left, right. One rule gives the order in both sets. In Tyson's appendix he faces south (214).
+  // Lay sunwise from the quarter you face, and touch ahead, behind, left, right. One rule gives the order in both sets. Tyson begins his own rituals facing south (214). The book lays out none in his set, so the order there is inferred.
   const facing = m.system === 'tyson' ? 'south' : 'east', turn = n => QUARTERS[(QUARTERS.indexOf(facing) + n) % 4];
   return {
     signs, planets, suits, quarter, at, rules, ruler, facing, sunwise: [0, 1, 2, 3].map(turn), cross: [0, 2, 3, 1].map(turn),

@@ -216,7 +216,8 @@ function card(m, id) {
       <p class="over">${sub} ${mark(c)}</p>
       <h1>${esc(c.name)}</h1>
       <p class="keywords">${esc(c.keywords.join(', '))}</p>
-      <p class="to-grid"><a href="${grid}">${label}</a></p>
+      <p class="to-grid"><a href="${grid}">${label}</a></p>${c.group === 'number' ? `
+      <p class="to-grid"><a href="#/ritual/happen${m.you ? `/you=${m.you}` : ''}/steps=${c.id}/ask=steps">Use this in a ritual</a></p>` : ''}
       <p class="meaning">${esc(c.meaning)}</p>
       <p class="shadow"><b>Harder side:</b> ${esc(c.shadow)}</p>
       ${c.other ? `<p class="differs">${esc(difference(m, c))} <a href="#/settings">Settings</a></p>` : ''}
@@ -277,7 +278,7 @@ function settings(m) {
   return { title: 'Settings', section: 'settings', html: `
     <h1>Settings</h1>
     <label class="switch"><input type="checkbox" id="tyson" role="switch"${on ? ' checked' : ''}><span>Use Tyson’s set</span></label>
-    <p>${on ? 'On. The app shows the changes Donald Tyson proposes in the appendix to Portable Magic.' : 'Off. The app shows the standard Golden Dawn set, which most modern decks follow.'} Six trumps and two directions differ. Everything else stays the same.</p>
+    <p>${on ? 'On. The app shows the changes Donald Tyson proposes in the appendix to Portable Magic.' : 'Off. The app shows the standard Golden Dawn set, which most modern decks follow.'} Six trumps and two directions differ. Rituals follow: they ${on ? 'face south here and east in the standard set' : 'face east here and south in Tyson’s set'}, and the Aces are laid in another order. Everything else stays the same.</p>
     <table class="compare"><thead><tr><th scope="col">Card</th><th scope="col">Tyson</th><th scope="col">Standard</th></tr></thead><tbody>
       ${differ.map(c => `<tr><th scope="row">${cardLink(c)}</th><td>${on ? here(c) : there(c)}</td><td>${on ? there(c) : here(c)}</td></tr>`).join('')}
       ${turned.map(([el, e]) => `<tr><th scope="row">${partLink('element', el)}</th><td>${on ? e.direction : e.other}</td><td>${on ? e.other : e.direction}</td></tr>`).join('')}
@@ -301,6 +302,7 @@ function about(m) {
     <h2>Rituals</h2>
     <p>The ritual pages follow the method of Portable Magic. The app explains how each layout is worked out and takes no side on whether magic works. A ritual about health goes alongside care, not instead of it.</p>
     <p>The app allows any layout the rules allow. Where a choice goes against the book’s advice, such as a difficult card on a person, it says so and offers a gentler way. The app differs from the book in three places: it ranks the places for the planets, it doesn’t repeat the book’s ideas for changing someone’s mind without their knowing, and it stops at three steps, where the book says both three and more.</p>
+    <p>Tyson says his own rituals begin facing south, so with his set on the app does too. The book lays out no ritual in that set, so where the cards go then is worked out by this app.</p>
     <h2>Credits</h2>
     <p>The idea for this app came from reading Donald Tyson’s Portable Magic (Llewellyn, 2006). The app isn’t connected with the author or publisher.</p>
     <h2>The pictures</h2>

@@ -23,6 +23,7 @@ function show() {
   }
   view.querySelector('h1').tabIndex = -1;
   last = here();
+  keepAwake();
   return page;
 }
 
@@ -63,6 +64,34 @@ box.addEventListener('input', () => {
 });
 $('search').addEventListener('submit', e => { e.preventDefault(); const to = box.value.trim() && go(m, box.value); if (to) { box.blur(); location.hash = to; } });
 
+const note = (id, text) => { $(id).textContent = text; $(id).hidden = false; say(text); };
+async function share(hash) {
+  const url = location.origin + location.pathname + hash;
+  try {
+    if (navigator.share) return await navigator.share({ title: document.title, url });
+    await navigator.clipboard.writeText(url);
+    note('shared', 'The link is copied.');
+  } catch (e) { if (e.name !== 'AbortError') note('shared', 'This browser can’t share or copy the link. You can copy it from the address bar.'); }
+}
+
+// The box with the reason stays at the bottom of the screen, so move the tapped card out from under it.
+function clearOfBox() {
+  const card = view.querySelector('.laid[aria-current]')?.getBoundingClientRect(), box = view.querySelector('.reason')?.getBoundingClientRect();
+  if (!card || !box) return;
+  if (card.top < 0) scrollBy(0, card.top - 12);
+  else if (card.bottom > box.top) scrollBy(0, card.bottom - box.top + 12);
+}
+
+// Going through a ritual part by part needs both hands, so the screen stays on there where the browser allows it.
+let awake;
+async function keepAwake() {
+  const wanted = () => Boolean(view.querySelector('.guided')) && !document.hidden;
+  if (!wanted()) { awake?.release().catch(() => { /* already off */ }); awake = null; return; }
+  if (awake && !awake.released) return;
+  try { const lock = await navigator.wakeLock.request('screen'); if (wanted()) awake = lock; else lock.release(); } catch { /* not supported, or the battery is low */ }
+}
+document.addEventListener('visibilitychange', keepAwake);
+
 addEventListener('click', e => {
   if (e.target.closest('#zoom')) return zoom.close();
   const face = e.target.closest('.face');
@@ -70,10 +99,14 @@ addEventListener('click', e => {
   if (e.target.id === 'forget') { setYou(''); show(); view.querySelector('h1').focus({ preventScroll: true }); return say('Your card is forgotten.'); }
   if (e.target.id === 'cast') {
     const day = $('born').value;
-    if (!day || !$('born').checkValidity()) return $('born').focus(), say('Pick a birth date first.');
+    if (!day || !$('born').checkValidity()) {
+      note('born-why', $('born').validity.badInput || !day ? 'Pick a birth date first.' : 'Pick a date from 1850 to 2049.');
+      return $('born').focus();
+    }
     location.hash = withBirth(m, here(), day, -new Date(`${day}T12:00`).getTimezoneOffset() / 60);
     return;
   }
+  if (e.target.id === 'share') return share(e.target.dataset.share);
   const mine = e.target.closest('[data-you]');
   if (mine) setYou(mine.dataset.you);
   const a = e.target.closest('a[href^="#"]');
@@ -85,7 +118,8 @@ addEventListener('click', e => {
     e.preventDefault();
     history.replaceState(history.state, '', a.hash);
     const key = a.dataset.key, page = show();
-    view.querySelector(key ? `[data-key="${key}"]` : page.focus || 'h1')?.focus({ preventScroll: true });
+    (view.querySelector(key ? `[data-key="${key}"]` : page.focus || 'h1') ?? view.querySelector('.laid[aria-current]') ?? view.querySelector('h1')).focus({ preventScroll: true });
+    clearOfBox();
     say(page.say ?? '');
   }
 });

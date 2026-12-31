@@ -25,7 +25,7 @@ export function positions(t, lay) {
 }
 
 // `r.all` keeps the frame still while a layout is unfinished, and `fresh` marks the cards of the current step.
-export function spread(m, t, r, { chosen = '', to, label, fresh = r.lay } = {}) {
+export function spread(m, t, r, { chosen = '', to, label, fresh = r.lay, numbered = false } = {}) {
   const at = positions(t, r.lay), quarters = Object.keys(COMPASS), turned = d => (COMPASS[d] - COMPASS[t.facing] + 360) % 360;
   const all = r.all ?? r.lay;
   const far = d => (all.some(l => l.role === 'ten') ? OUT + H / 2 + .4 : d === r.quarter && all.some(l => l.role === 'door') ? DOOR + H + .5 : EDGE);
@@ -34,6 +34,6 @@ export function spread(m, t, r, { chosen = '', to, label, fresh = r.lay } = {}) 
   const place = ([x, y]) => `left:${pct(x + reach[270], wide)}%;top:${pct(y + reach[0], tall)}%`;
   return `<div class="spread" role="group" aria-label="${esc(label)}" style="aspect-ratio:${wide.toFixed(2)}/${tall.toFixed(2)};--card:${pct(1, wide)}%">
     ${quarters.map(d => `<span class="quarter" aria-hidden="true" style="${place(step([0, 0], turned(d), far(d)))};--turn:${{ 0: 0, 90: 90, 180: 0, 270: -90 }[turned(d)]}deg">${cap(d)}</span>`).join('')}
-    ${r.lay.map((l, i) => `<a class="laid${fresh.includes(l) ? '' : ' before'}" href="${to(l.card)}" data-replace data-key="${l.card}"${l.card === chosen ? ' aria-current="true"' : ''} style="${place(at[i].xy)};--turn:${at[i].angle}deg" aria-label="${esc(m.byId[l.card].name)}"><img src="cards/small/${l.card}.webp" width="160" height="274" alt=""></a>`).join('')}
+    ${r.lay.map((l, i) => `<a class="laid${fresh.includes(l) ? '' : ' before'}" href="${to(l.card)}" data-replace data-key="${l.card}"${l.card === chosen ? ' aria-current="true"' : ''} style="${place(at[i].xy)};--turn:${at[i].angle}deg" aria-label="${esc(m.byId[l.card].name)}"><img src="cards/small/${l.card}.webp" width="160" height="274" alt="">${numbered && l.role === 'ring' ? `<b>${1 + r.lay.filter(x => x.role === 'ring').indexOf(l)}</b>` : ''}</a>`).join('')}
   </div>`;
 }
