@@ -30,7 +30,7 @@ test('from the first tab, taps alone reach the business ritual, the charm and cl
 });
 
 test('an address and its choices turn into each other', () => {
-  for (const h of [BUSINESS, CHARM, '#/ritual/clear/you=cups-knight', '#/rituals/out=swords-6.cups-9', '#/ritual/happen/you=wands-king/for=cups-page/steps=cups-2b/planets=Venus-Libra/stay=1/quiet=1']) {
+  for (const h of [BUSINESS, CHARM, '#/ritual/clear/you=cups-knight', '#/ritual/happen/you=wands-king/for=cups-page/steps=cups-2b/planets=Venus-Libra/stay=1/quiet=1']) {
     const [, page, ...rest] = h.split('/'), kind = page === 'ritual' ? rest.shift() : '';
     assert.equal(write(read(ty, kind, rest)), h);
   }
@@ -100,10 +100,9 @@ test('the result shows every card once, and tapping one says why', () => {
 });
 
 test('cards that are out can’t be picked, and a Ten that is out stops clearing a space', () => {
-  const home = at(ty, '#/rituals/out=cups-10.wands-page');
+  const home = at({ ...ty, out: ['cups-10', 'wands-page'] }, '#/rituals');
   assert.ok(!links(home).some(h => h.startsWith('#/ritual/clear')) && home.includes('all four Tens'));
-  assert.match(at(ty, '#/ritual/happen/you=wands-queen/who=me/out=cups-10/ask=steps/suit=cups'), /class="btn off wide"[^]*?In your charm/);
-  assert.match(at(ty, CHARM), /#\/rituals\/you=pentacles-queen\/out=cups-9\.pentacles-8\.swords-6|out=[a-z0-9.-]*swords-6/);
+  assert.match(at({ ...ty, out: ['cups-10'] }, '#/ritual/happen/you=wands-queen/who=me/ask=steps/suit=cups'), /class="btn off wide"[^]*?In your charm/);
 });
 
 test('your own card is remembered only when you pick it as yours', () => {
