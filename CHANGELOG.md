@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 - 2026-12-31
+
+- The reason for a tapped card stays in view under the layout on a phone
+- Small corrections to the wording on the rules and birth date pages
+
 ## 0.5.0 - 2026-12-31
 
 - Two more rituals: call a card's spirit, for any of the 36 number cards, and reach out to someone
