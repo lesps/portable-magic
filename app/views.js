@@ -2,6 +2,7 @@ import { search, withPart, partInfo, roman } from './model.js';
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const enc = encodeURIComponent;
+const SCANS = 'https://github.com/mixvlad/TarotCards';
 // Soft hyphens for the long words that would otherwise break badly in a narrow grid cell.
 const BREAKS = ['Domin-ion', 'Estab-lished', 'Abun-dance', 'Harmo-nious', 'Per-fected', 'Illu-sionary', 'Unful-filled', 'Oppres-sion', 'Swift-ness', 'Short-ened', 'Aban-doned', 'Pru-dence', 'Happi-ness', 'Re-stored', 'Un-stable', 'Hiero-phant', 'Judge-ment', 'Temper-ance', 'oppor-tunity'];
 const shy = s => BREAKS.reduce((t, b) => t.replace(b.replace('-', ''), b.replace('-', '\u00AD')), s);
@@ -137,6 +138,7 @@ function card(m, id) {
   const sub = c.group === 'trump' ? `Trump ${roman(c.number)}` : c.title ? `“${esc(c.title)}”` : c.pair ?? 'Seed of the suit';
   return { title: c.name, html: `
     <article data-element="${elementOf(c)}">
+      <img class="face" src="cards/${c.id}.webp" width="480" height="823" alt="${esc(cap(c.scene))}.">
       <p class="over">${sub} ${mark(c)}</p>
       <h1>${esc(c.name)}</h1>
       <p class="keywords">${esc(c.keywords.join(', '))}</p>
@@ -196,6 +198,9 @@ function about(m) {
     <p>Donald Tyson proposes his own changes in the appendix to Portable Magic. The switch at the top of the page applies them: six trumps change place, planet or sign, and Swords and Pentacles trade directions.</p>
     <h2>Credits</h2>
     <p>The idea for this app came from reading Donald Tyson’s Portable Magic (Llewellyn, 2006). The app isn’t connected with the author or publisher. All card meanings here are newly written.</p>
+    <h2>The pictures</h2>
+    <p>Pamela Colman Smith drew them for the deck that William Rider &amp; Son published in London in 1909, and they are in the public domain.</p>
+    <p>The scans come from the <a href="${SCANS}" rel="noopener">TarotCards</a> collection on GitHub. They are cleaned scans of the 1909 or 1910 printing, originally from Wikimedia Commons, as that collection states. We checked all 78 by eye and found nothing that contradicts it, but we haven’t traced the scans back ourselves.</p>
     <h2>Privacy</h2>
     <p>The app has no account and no tracking. It remembers one thing, on your device only: whether Tyson’s changes are switched on.</p>` };
 }

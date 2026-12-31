@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { deck } from './derive.js';
@@ -25,6 +25,7 @@ function parts(c) {
   return [suit, part('sephirah', c.sephirah, 'sephiroth'), part('planet', c.decan.ruler, 'decans'), part('sign', c.decan.sign, 'decans')];
 }
 
+const scenes = Object.fromEntries(readFileSync(here('scenes.txt'), 'utf8').trim().split('\n').map(l => l.split('|')));
 const pictures = Object.fromEntries(readFileSync(here('pictures.txt'), 'utf8').trim().split('\n').map(l => l.split('|')));
 
 // Every place where the sources disagree is stored with the card, never silently resolved.
@@ -42,17 +43,17 @@ const COURT_NOTE = 'Matched by rank, as in Portable Magic. Others match by pictu
 const cards = deck().map(c => {
   const name = c.name ?? `${c.rank ? cap(c.rank) : WORDS[c.number]} of ${cap(c.suit)}`;
   const variants = [...(pictures[c.id] ? [`Readers who go by the Rider-Waite picture see ${pictures[c.id]}.`] : []), ...(VARIANTS[c.id] ? [VARIANTS[c.id].note] : []), ...(['king', 'knight'].includes(c.rank) ? [COURT_NOTE] : [])];
-  return { ...c, name, ...(titles[c.id] && { title: titles[c.id], tone: toneOf(c) }), ...text[c.id], parts: parts(c), ...(variants.length && { variants }) };
+  return { ...c, name, ...(titles[c.id] && { title: titles[c.id], tone: toneOf(c) }), ...text[c.id], scene: scenes[c.id], parts: parts(c), ...(variants.length && { variants }) };
 });
 const data = { version: 1, system: 'golden-dawn', patterns: GROUPS, elements: ELEMENTS, signs: SIGN_INFO, planets: PLANETS, sephiroth: SEPHIROTH, cards, sources: SOURCES };
 
 const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'data/tarot.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 // The cache name is a hash of the cached files, so any change reaches installed copies and an unchanged build stays put.
+// The pictures have their own cache, filled as cards are viewed, so an app update doesn't throw them away.
+const hashOf = files => files.reduce((h, f) => h.update(f).update(readFileSync(here(`../${f}`))), createHash('sha256')).digest('hex').slice(0, 12);
 export function worker() {
-  const hash = createHash('sha256');
-  for (const f of CACHED) hash.update(f).update(readFileSync(here(`../${f}`)));
-  return readFileSync(here('sw.template.js'), 'utf8').replace("'__NAME__'", `'tarot-by-pattern-${hash.digest('hex').slice(0, 12)}'`).replace('[/*__FILES__*/]', JSON.stringify(CACHED));
+  return readFileSync(here('sw.template.js'), 'utf8').replace("'__NAME__'", `'tarot-by-pattern-${hashOf(CACHED)}'`).replace("'__PICTURES__'", `'tarot-by-pattern-pictures-${hashOf(readdirSync(here('../cards/')).sort().map(f => `cards/${f}`))}'`).replace('[/*__FILES__*/]', JSON.stringify(CACHED));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

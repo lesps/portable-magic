@@ -21,6 +21,8 @@ function find() {
 
 addEventListener('hashchange', () => { box.value = ''; find(); show(); scrollTo(0, 0); view.focus({ preventScroll: true }); });
 box.addEventListener('input', find);
+// Offline, a picture that was never opened can't load. The page reads fine without it.
+view.addEventListener('error', e => { if (e.target.matches('.face')) e.target.remove(); }, true);
 $('search').addEventListener('submit', e => { e.preventDefault(); found.querySelector('.rows a, a')?.click(); });
 // A result can point at the page already behind the search, which fires no hashchange.
 found.addEventListener('click', e => { if (e.target.closest('a')?.hash === location.hash) { box.value = ''; find(); } });

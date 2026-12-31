@@ -433,6 +433,7 @@
    ],
    "meaning": "A step taken before the outcome can be known. The card favors curiosity over planning and asks you to travel light.",
    "shadow": "Carelessness, or refusing to learn from the last fall.",
+   "scene": "a young traveler in a flowered tunic steps toward a cliff edge with a white rose, a small bundle and a white dog",
    "parts": [
     {
      "kind": "element",
@@ -473,6 +474,7 @@
    ],
    "meaning": "The tools are on the table and you know how to use them. Say clearly what you want, then act on it.",
    "shadow": "Cleverness used to impress or mislead.",
+   "scene": "a robed man raises a wand and points to the ground behind a table that holds a cup, a coin, a sword and a staff",
    "parts": [
     {
      "kind": "planet",
@@ -513,6 +515,7 @@
    ],
    "meaning": "Something is growing out of sight and is not ready to be spoken. Wait, watch and trust the quieter signal.",
    "shadow": "Moodiness, or fantasy taken for knowledge.",
+   "scene": "a veiled woman sits between a black pillar and a gray one, with a scroll in her lap and a crescent moon at her feet",
    "parts": [
     {
      "kind": "planet",
@@ -542,6 +545,7 @@
    ],
    "meaning": "Things thrive because they are loved and fed. Enjoy the body, the senses and what is already growing.",
    "shadow": "Smothering, or comfort that turns into inertia.",
+   "scene": "a crowned woman rests on cushions in a wheat field, with a heart-shaped shield marked with the sign of Venus",
    "parts": [
     {
      "kind": "planet",
@@ -571,6 +575,7 @@
    ],
    "meaning": "Order that someone takes responsibility for. Set the boundary, make the rule and stand behind it.",
    "shadow": "Control for its own sake.",
+   "scene": "a bearded king in armor sits on a stone throne carved with rams’ heads",
    "parts": [
     {
      "kind": "sign",
@@ -603,6 +608,7 @@
    ],
    "meaning": "Knowledge handed down through a person, a school or a rite. Learn the form before you alter it.",
    "shadow": "Obedience without understanding.",
+   "scene": "a crowned priest raises his hand in blessing before two kneeling figures, with crossed keys at his feet",
    "parts": [
     {
      "kind": "sign",
@@ -632,6 +638,7 @@
    ],
    "meaning": "Two things that could stay apart choose each other. The decision shows what you actually value.",
    "shadow": "Wanting both paths and committing to neither.",
+   "scene": "a naked woman and man stand under a red-winged angel, with a fruit tree and a tree of flames behind them",
    "parts": [
     {
      "kind": "sign",
@@ -672,6 +679,7 @@
    ],
    "meaning": "Opposed forces are held on one course by will. Progress comes from steering, not from pushing harder.",
    "shadow": "Winning the race while losing the reason for it.",
+   "scene": "an armored driver stands in a chariot under a starry canopy, behind a black sphinx and a white one",
    "parts": [
     {
      "kind": "sign",
@@ -701,6 +709,7 @@
    ],
    "meaning": "Power that does not need to be shown. The strong response is calm contact with what frightens you.",
    "shadow": "Self-doubt, or a temper mistaken for strength.",
+   "scene": "a woman in white gently holds the jaws of a red lion, with the sign of infinity above her head",
    "parts": [
     {
      "kind": "sign",
@@ -733,6 +742,7 @@
    ],
    "meaning": "Step back far enough to see. What you find alone can later guide someone else.",
    "shadow": "Isolation that has stopped being useful.",
+   "scene": "an old man in a gray cloak stands on a snowy peak with a lantern and a staff",
    "parts": [
     {
      "kind": "sign",
@@ -773,6 +783,7 @@
    ],
    "meaning": "Conditions turn and something opens up. Growth and good luck are possible, so notice the moment and move with it.",
    "shadow": "Expecting a good run to last.",
+   "scene": "a lettered wheel turns in the clouds with a sphinx on top, a snake and a red figure at its sides, and four winged creatures in the corners",
    "parts": [
     {
      "kind": "planet",
@@ -802,6 +813,7 @@
    ],
    "meaning": "Causes meet their effects. Weigh the facts, own your part and accept an accurate result.",
    "shadow": "Coldness, or a verdict reached before the evidence.",
+   "scene": "a crowned figure in red sits between two pillars with a raised sword and a pair of scales",
    "parts": [
     {
      "kind": "sign",
@@ -834,6 +846,7 @@
    ],
    "meaning": "Stopping is the action. Give something up for now and the picture rearranges itself.",
    "shadow": "Martyrdom, or a delay with no purpose.",
+   "scene": "a man hangs calmly by one foot from a wooden beam, with a glow around his head",
    "parts": [
     {
      "kind": "element",
@@ -863,6 +876,7 @@
    ],
    "meaning": "Something is over, and keeping it alive costs more than letting it go. Room appears once it is cleared.",
    "shadow": "Clinging to a form that has already emptied.",
+   "scene": "a skeleton in black armor rides a white horse past a fallen king, a bishop, a woman and a child",
    "parts": [
     {
      "kind": "sign",
@@ -903,6 +917,7 @@
    ],
    "meaning": "Two unlike things are mixed in the right measure. Adjust a little at a time and keep pouring.",
    "shadow": "Compromise that pleases nobody, or impatience with slow work.",
+   "scene": "a red-winged angel pours water between two cups, with one foot in a pool",
    "parts": [
     {
      "kind": "sign",
@@ -932,6 +947,7 @@
    ],
    "meaning": "A tie that feels stronger than it is. Name what holds you and what you get from staying.",
    "shadow": "Denying the appetite, which gives it more room.",
+   "scene": "a horned, winged figure crouches above a man and a woman who are loosely chained",
    "parts": [
     {
      "kind": "sign",
@@ -961,6 +977,7 @@
    ],
    "meaning": "A structure built on something false is broken open. The blow is real, and so is the clear view after it.",
    "shadow": "Propping up what is already falling.",
+   "scene": "lightning knocks the crown from a burning tower and two people fall",
    "parts": [
     {
      "kind": "planet",
@@ -990,6 +1007,7 @@
    ],
    "meaning": "Calm after upheaval. Nothing is hidden and nothing is forced, and trust slowly returns.",
    "shadow": "Wishing in place of doing.",
+   "scene": "a naked woman pours water onto the land and into a pool under one large star and seven small ones",
    "parts": [
     {
      "kind": "sign",
@@ -1022,6 +1040,7 @@
    ],
    "meaning": "The path is there but the light distorts it. Go slowly and question what fear is adding.",
    "shadow": "Mistaking the fear for the fact.",
+   "scene": "a dog and a wolf howl at the moon between two towers while a crayfish climbs out of a pool",
    "parts": [
     {
      "kind": "sign",
@@ -1062,6 +1081,7 @@
    ],
    "meaning": "Everything comes together around its center. You can see the whole of it, and it is good.",
    "shadow": "Glare: optimism that will not look at a problem.",
+   "scene": "a naked child rides a white horse in front of sunflowers under a large sun with a face",
    "parts": [
     {
      "kind": "planet",
@@ -1091,6 +1111,7 @@
    ],
    "meaning": "The past is reviewed and you are asked to answer for it, then rise from it. A summons, not a sentence.",
    "shadow": "Harsh self-judgment, or pretending not to hear.",
+   "scene": "an angel blows a trumpet and people rise from their coffins with open arms",
    "parts": [
     {
      "kind": "element",
@@ -1120,6 +1141,7 @@
    ],
    "meaning": "A long cycle closes because the work was carried through to the end. The limits you accepted are what gave it shape.",
    "shadow": "Stopping just short, or being weighed down by duty.",
+   "scene": "a dancer with two wands floats inside a green wreath, with a face or animal head in each corner",
    "parts": [
     {
      "kind": "planet",
@@ -1147,6 +1169,7 @@
    ],
    "meaning": "Raw will before it has a target. Energy is available, so give it something to do.",
    "shadow": "Heat with no direction.",
+   "scene": "a hand reaches out of a cloud and holds up a sprouting staff",
    "parts": [
     {
      "kind": "element",
@@ -1177,6 +1200,7 @@
    ],
    "meaning": "Feeling at its source. Receive it first, and it will find its own way out.",
    "shadow": "Emotion poured out with nothing kept back.",
+   "scene": "a hand reaches out of a cloud with an overflowing cup, and a dove comes down to it",
    "parts": [
     {
      "kind": "element",
@@ -1207,6 +1231,7 @@
    ],
    "meaning": "The mind at its sharpest. One clean idea can cut through the whole confusion.",
    "shadow": "Being right in a way that wounds.",
+   "scene": "a hand reaches out of a cloud and holds up a sword with a crown on its point",
    "parts": [
     {
      "kind": "element",
@@ -1237,6 +1262,7 @@
    ],
    "meaning": "A solid beginning you can hold in your hand. Plant it somewhere it can grow.",
    "shadow": "Counting the harvest before planting.",
+   "scene": "a hand reaches out of a cloud and holds a large coin over a garden",
    "parts": [
     {
      "kind": "element",
@@ -1277,6 +1303,7 @@
    ],
    "meaning": "The first use of power over others. Make your authority felt early and decide how far it should reach.",
    "shadow": "Dominating because you can.",
+   "scene": "a man on a castle wall holds a small globe and looks out to sea, between two staffs",
    "parts": [
     {
      "kind": "element",
@@ -1329,6 +1356,7 @@
    ],
    "meaning": "Influence you already have becomes settled. Make the position secure before you reach further.",
    "shadow": "Resting on the title and neglecting the work.",
+   "scene": "a man seen from behind stands among three staffs and looks out over the water",
    "parts": [
     {
      "kind": "element",
@@ -1384,6 +1412,7 @@
    ],
    "meaning": "Terms are reached and the arrangement holds. Close it properly so that everyone knows it is done.",
    "shadow": "A deal that papers over an old dispute.",
+   "scene": "a garland hangs between four staffs while two people raise bouquets in front of a castle",
    "parts": [
     {
      "kind": "element",
@@ -1439,6 +1468,7 @@
    ],
    "meaning": "Many wills in one space, none giving way. A conflict is starting, or someone is feeding one.",
    "shadow": "Fighting because fighting has become the habit.",
+   "scene": "five youths swing their staffs at one another",
    "parts": [
     {
      "kind": "element",
@@ -1491,6 +1521,7 @@
    ],
    "meaning": "The struggle paid off and the benefit is yours to collect. Success comes after difficulty, not instead of it.",
    "shadow": "Needing the applause more than the win.",
+   "scene": "a rider crowned with laurel carries a wreathed staff past people on foot",
    "parts": [
     {
      "kind": "element",
@@ -1543,6 +1574,7 @@
    ],
    "meaning": "Opposition is in front of you, and it can be beaten by facing it. Nerve matters more here than advantage.",
    "shadow": "Defending a position out of stubbornness.",
+   "scene": "a man on high ground fends off six staffs with his own",
    "parts": [
     {
      "kind": "element",
@@ -1595,6 +1627,7 @@
    ],
    "meaning": "Everything speeds up and news travels fast. Reply, travel or act while the way is open.",
    "shadow": "Haste that burns out before landing.",
+   "scene": "eight staffs fly side by side across an open sky",
    "parts": [
     {
      "kind": "element",
@@ -1647,6 +1680,7 @@
    ],
    "meaning": "Force that does not waver and can be kept up as long as it is needed. Weakness is driven out.",
    "shadow": "Rigidity: holding firm after the need has passed.",
+   "scene": "a man with a bandaged head leans on his staff in front of eight others",
    "parts": [
     {
      "kind": "element",
@@ -1702,6 +1736,7 @@
    ],
    "meaning": "Power presses on people past any good purpose. Whether you hold it or feel it, the force has lost its reason.",
    "shadow": "Revenge dressed up as strength.",
+   "scene": "a man bends under a bundle of ten staffs on his way to a town",
    "parts": [
     {
      "kind": "element",
@@ -1757,6 +1792,7 @@
    ],
    "meaning": "Two people meet as equals and a bond is made. A happy union and a peaceful home are within reach.",
    "shadow": "Mistaking intensity for agreement.",
+   "scene": "a woman and a man exchange cups under a winged lion’s head",
    "parts": [
     {
      "kind": "element",
@@ -1809,6 +1845,7 @@
    ],
    "meaning": "Good company, good food and an open door. Pleasure grows when it is shared.",
    "shadow": "Excess, or company used to avoid a quiet truth.",
+   "scene": "three women raise their cups together in a dance among fruit",
    "parts": [
     {
      "kind": "element",
@@ -1861,6 +1898,7 @@
    ],
    "meaning": "A pleasure is prolonged and well kept. Enjoy it, and notice that something else is mixed in.",
    "shadow": "Comfort that slowly goes flat.",
+   "scene": "a man sits under a tree with folded arms while a hand from a cloud offers him a fourth cup",
    "parts": [
     {
      "kind": "element",
@@ -1916,6 +1954,7 @@
    ],
    "meaning": "Love or friendship lets you down, and people draw apart. Mourn what is lost before deciding what to repair.",
    "shadow": "Making a home in the regret.",
+   "scene": "a figure in a black cloak looks down at three spilled cups, with two still standing behind",
    "parts": [
     {
      "kind": "element",
@@ -1968,6 +2007,7 @@
    ],
    "meaning": "A steady increase begins and feels easy. Let it build at its own pace.",
    "shadow": "Taking the good stretch for granted.",
+   "scene": "a child hands a cup of flowers to a smaller child in the yard of an old house",
    "parts": [
     {
      "kind": "element",
@@ -2023,6 +2063,7 @@
    ],
    "meaning": "The goal looks close and is not. Desire is choosing before judgment has looked.",
    "shadow": "Living in the version that never gets tested.",
+   "scene": "a dark figure faces seven cups in the clouds, each filled with a different vision",
    "parts": [
     {
      "kind": "element",
@@ -2075,6 +2116,7 @@
    ],
    "meaning": "Something already won is let go before it is enjoyed. Ask whether you are finished with it or only tired.",
    "shadow": "Throwing away a victory each time the feeling fades.",
+   "scene": "a figure in red walks away from eight stacked cups under the moon",
    "parts": [
     {
      "kind": "element",
@@ -2130,6 +2172,7 @@
    ],
    "meaning": "You have what you wanted, fully. Enjoy it without apologizing for it.",
    "shadow": "Smugness, or pleasure that needs an audience.",
+   "scene": "a contented man sits with folded arms in front of a curved row of nine cups",
    "parts": [
     {
      "kind": "element",
@@ -2182,6 +2225,7 @@
    ],
    "meaning": "Happiness that has settled in and stays. What was hoped for has become ordinary life.",
    "shadow": "Fearing any change to it.",
+   "scene": "a couple raise their arms to a rainbow of ten cups while two children dance beside them",
    "parts": [
     {
      "kind": "element",
@@ -2237,6 +2281,7 @@
    ],
    "meaning": "A quarrel is mended, or at least set down. Two sides are held level and can speak again.",
    "shadow": "Peace kept by refusing to look.",
+   "scene": "a blindfolded woman sits by the sea with two swords crossed over her chest",
    "parts": [
     {
      "kind": "element",
@@ -2289,6 +2334,7 @@
    ],
    "meaning": "Understanding arrives and it hurts. Something that was joined is divided.",
    "shadow": "Going back over the wound to keep it open.",
+   "scene": "three swords pierce a red heart in front of rain clouds",
    "parts": [
     {
      "kind": "element",
@@ -2341,6 +2387,7 @@
    ],
    "meaning": "Sickness, worry or conflict eases. Peace holds after the struggle, so use it to heal.",
    "shadow": "Withdrawal that outlasts the need for it.",
+   "scene": "the figure of a knight lies on a tomb with hands together in prayer, under three hanging swords",
    "parts": [
     {
      "kind": "element",
@@ -2393,6 +2440,7 @@
    ],
    "meaning": "The contest is lost, and some authority or position goes with it. Ask what is still worth defending.",
    "shadow": "Losing the person as well as the argument.",
+   "scene": "a man gathers up swords and looks back at two people who are walking away",
    "parts": [
     {
      "kind": "element",
@@ -2445,6 +2493,7 @@
    ],
    "meaning": "Hard work with the mind gets its reward. The way is clear, and a journey goes safely.",
    "shadow": "Taking the same trouble along.",
+   "scene": "a man poles a boat that carries two huddled passengers and six upright swords",
    "parts": [
     {
      "kind": "element",
@@ -2497,6 +2546,7 @@
    ],
    "meaning": "The effort stops just short of winning. Something unsteady in the plan or the will lets it go.",
    "shadow": "Quitting early and calling it strategy.",
+   "scene": "a man tiptoes away from a camp with five swords in his arms and leaves two behind",
    "parts": [
     {
      "kind": "element",
@@ -2552,6 +2602,7 @@
    ],
    "meaning": "Boxed in, largely by small things that take all the attention. Find the one restriction that matters.",
    "shadow": "Using helplessness as an excuse.",
+   "scene": "a bound and blindfolded woman stands among eight upright swords",
    "parts": [
     {
      "kind": "element",
@@ -2604,6 +2655,7 @@
    ],
    "meaning": "The mind turns to torment, whether from others or from itself. Say the fear aloud to someone, because it shrinks in company.",
    "shadow": "Passing the cruelty along.",
+   "scene": "a person sits up in bed with their face in their hands, under nine swords on a black wall",
    "parts": [
     {
      "kind": "element",
@@ -2656,6 +2708,7 @@
    ],
    "meaning": "The plan is broken and this contest is over. What has ended can now be left.",
    "shadow": "Dramatizing the fall.",
+   "scene": "a man lies face down by the water with ten swords in his back",
    "parts": [
     {
      "kind": "element",
@@ -2708,6 +2761,7 @@
    ],
    "meaning": "Circumstances shift in a way you can enjoy. Go somewhere, or let someone come to you.",
    "shadow": "Being busy in place of choosing.",
+   "scene": "a man in a tall hat juggles two coins joined by a loop, with ships on the waves behind him",
    "parts": [
     {
      "kind": "element",
@@ -2763,6 +2817,7 @@
    ],
    "meaning": "Effort turns into something practical: a job, a deal, a thing built. The transaction goes through.",
    "shadow": "Work done only for show.",
+   "scene": "a craftsman on a bench talks with two people who hold a plan, under a carved arch with three coins",
    "parts": [
     {
      "kind": "element",
@@ -2818,6 +2873,7 @@
    ],
    "meaning": "Money or standing comes into your hands, and with it some power to act. Hold it well.",
    "shadow": "Gripping so hard that nothing new can enter.",
+   "scene": "a crowned man clutches one coin, with another on his head and one under each foot",
    "parts": [
     {
      "kind": "element",
@@ -2873,6 +2929,7 @@
    ],
    "meaning": "Money or employment is under strain. Help may be nearer than it looks, and asking is allowed.",
    "shadow": "Letting worry take the place of a plan.",
+   "scene": "two poor people walk through the snow past a lit church window",
    "parts": [
     {
      "kind": "element",
@@ -2925,6 +2982,7 @@
    ],
    "meaning": "Material matters go well and the results can be counted. It is a good time to trade, invest or give.",
    "shadow": "Measuring everything by the ledger.",
+   "scene": "a merchant with a pair of scales gives coins to two kneeling people",
    "parts": [
     {
      "kind": "element",
@@ -2980,6 +3038,7 @@
    ],
    "meaning": "Much labor brings little gain. Judge honestly whether to keep tending this or stop.",
    "shadow": "Pouring in more because of what is already spent.",
+   "scene": "a young man leans on his hoe and looks at the coins growing on a vine",
    "parts": [
     {
      "kind": "element",
@@ -3035,6 +3094,7 @@
    ],
    "meaning": "Handle money and materials carefully, one small thing at a time. Something of value may turn up on close inspection.",
    "shadow": "Saving pennies and missing the whole.",
+   "scene": "a craftsman carves a coin at his bench, with a row of finished ones beside him",
    "parts": [
     {
      "kind": "element",
@@ -3090,6 +3150,7 @@
    ],
    "meaning": "Goods and possessions increase, through your own care or by coming down to you.",
    "shadow": "Letting what you own decide where you go.",
+   "scene": "a woman in a flowered robe stands in a vineyard with a hooded falcon on her hand",
    "parts": [
     {
      "kind": "element",
@@ -3145,6 +3206,7 @@
    ],
    "meaning": "Money matters succeed at full size. There is enough to last and to pass on.",
    "shadow": "Treating people as part of the estate.",
+   "scene": "an old man sits with two dogs under an archway while a couple and a child stand nearby",
    "parts": [
     {
      "kind": "element",
@@ -3204,6 +3266,7 @@
    ],
    "meaning": "Someone who acts at once and expects others to follow. Brilliant at starting and hard to predict, with little patience for upkeep.",
    "shadow": "Cruel or intolerant when opposed.",
+   "scene": "a king in red and green sits on a throne with a sprouting staff, and a small lizard by his feet",
    "parts": [
     {
      "kind": "element",
@@ -3254,6 +3317,7 @@
    ],
    "meaning": "Someone with quiet authority who adapts without giving way. Warm to people, and short with contradiction.",
    "shadow": "Stubborn, and slow to forgive defiance.",
+   "scene": "a queen sits facing forward with a staff and a sunflower, and a black cat at her feet",
    "parts": [
     {
      "kind": "element",
@@ -3301,6 +3365,7 @@
    ],
    "meaning": "Someone honorable and lively who loves a cause, a joke and an argument. Often acts before thinking.",
    "shadow": "Boastful, and gone before the dull part.",
+   "scene": "an armored knight with a red plume rides a rearing horse and carries a staff",
    "parts": [
     {
      "kind": "element",
@@ -3341,6 +3406,7 @@
    ],
    "meaning": "Someone young, or young at this, who throws everything into it. Bold to the point of reckless.",
    "shadow": "Dramatic and shallow, with no staying power.",
+   "scene": "a youth in a feathered hat stands in a desert and looks up at a tall staff",
    "parts": [
     {
      "kind": "element",
@@ -3388,6 +3454,7 @@
    ],
    "meaning": "Someone who responds quickly and gracefully to the mood of a room. Enthusiasm comes easily and does not last.",
    "shadow": "Untruthful, self-indulgent or indifferent.",
+   "scene": "a king sits on a stone throne in the middle of the sea with a cup and a scepter",
    "parts": [
     {
      "kind": "element",
@@ -3438,6 +3505,7 @@
    ],
    "meaning": "Someone patient who reflects back what others feel. People meet themselves in that calm.",
    "shadow": "Swayed by poor advice or the wrong company.",
+   "scene": "a queen sits at the edge of the water and studies an ornate covered cup",
    "parts": [
     {
      "kind": "element",
@@ -3485,6 +3553,7 @@
    ],
    "meaning": "Someone calm on the surface with strong passion below. Imaginative, and determined to reach the goal.",
    "shadow": "Ruthless, with little conscience about how.",
+   "scene": "a knight with a winged helmet rides a calm horse and holds out a cup",
    "parts": [
     {
      "kind": "element",
@@ -3525,6 +3594,7 @@
    ],
    "meaning": "Someone young and tender who can be counted on when a friend is in need.",
    "shadow": "Lost in daydream, or leaning too hard on others.",
+   "scene": "a youth in a blue hat and flowered tunic looks at a fish that rises from a cup",
    "parts": [
     {
      "kind": "element",
@@ -3575,6 +3645,7 @@
    ],
    "meaning": "Someone skilled and quick who sees an opening and takes it. Often inspired, always in motion.",
    "shadow": "Energy spent on futile efforts, then indecision.",
+   "scene": "a king in a blue robe sits facing forward with a raised sword",
    "parts": [
     {
      "kind": "element",
@@ -3625,6 +3696,7 @@
    ],
    "meaning": "Someone confident who sees clearly and reports it honestly. Graceful, and nobody’s fool.",
    "shadow": "Sly and unfeeling, with charm used to deceive.",
+   "scene": "a queen sits in profile with an upright sword and holds out her other hand",
    "parts": [
     {
      "kind": "element",
@@ -3672,6 +3744,7 @@
    ],
    "meaning": "Someone who lives among ideas and is full of plans. Clever and rational, though rarely settled.",
    "shadow": "Following fads, or arguing for its own sake.",
+   "scene": "an armored knight charges on a white horse with a raised sword",
    "parts": [
     {
      "kind": "element",
@@ -3712,6 +3785,7 @@
    ],
    "meaning": "Someone young with a stern streak who handles real affairs with skill.",
    "shadow": "Unfocused or underhanded when the task gets too big.",
+   "scene": "a youth stands on rough ground with a raised sword under a windy sky",
    "parts": [
     {
      "kind": "element",
@@ -3759,6 +3833,7 @@
    ],
    "meaning": "Someone heavy to move and impossible to stop. Endless determination in practical matters, and little sparkle.",
    "shadow": "Petty, and resentful of what others achieve.",
+   "scene": "a king in a robe covered with grapes sits on a throne carved with bulls’ heads and rests a hand on a coin",
    "parts": [
     {
      "kind": "element",
@@ -3809,6 +3884,7 @@
    ],
    "meaning": "Someone big-hearted with good instincts and a practical answer. Makes any place livable.",
    "shadow": "Overindulgence, or serving others past good sense.",
+   "scene": "a queen sits in a garden and looks down at the coin in her lap",
    "parts": [
     {
      "kind": "element",
@@ -3856,6 +3932,7 @@
    ],
    "meaning": "Someone who thinks it through, then does it properly. Slow to anger and built to last.",
    "shadow": "Unfeeling, and scornful of anything not practical.",
+   "scene": "an armored knight sits on a standing black horse and holds a coin",
    "parts": [
     {
      "kind": "element",
@@ -3896,6 +3973,7 @@
    ],
    "meaning": "Someone young with an inner steadiness, who is brave, patient and good at helping things grow.",
    "shadow": "Wasteful, or carried to excess.",
+   "scene": "a youth in a green tunic stands in a field and holds up a coin",
    "parts": [
     {
      "kind": "element",

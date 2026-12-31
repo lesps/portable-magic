@@ -64,6 +64,8 @@ svg.sym { width: .9em; height: .9em; vertical-align: -.06em; fill: none; stroke:
 .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0 2rem; }
 .pairs li { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: .45rem 0; }
 
+.face { float: right; width: 38%; max-width: 15rem; height: auto; margin: 0 0 1rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: #fff; color: #1d2326; font-size: .8125rem; }
+article::after { content: ""; display: block; clear: both; }
 .keywords { font-size: 1.125rem; color: var(--el, var(--soft)); margin-bottom: .8rem; }
 .meaning { font: 1.3125rem/1.45 var(--serif); }
 .shadow { color: var(--ink); }
@@ -128,3 +130,6 @@ footer { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 3rem; border
 footer a { padding: .7rem 0; }
 @media (hover: hover) { .door:hover, .journey .cell:hover, .fool:hover, .row:hover { border-color: var(--link); } .row:hover { background: var(--sheet); } td.cell:hover { box-shadow: inset 0 0 0 2px var(--link); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* On a phone the picture sits beside the name and the reading starts below it. On a wide screen it has its own column. */
+@media (max-width: 43.99rem) { .meaning { clear: both; } }
+@media (min-width: 44rem) { article { padding-right: 17rem; } .face { width: 15rem; margin: 0 -17rem 1rem 0; } }

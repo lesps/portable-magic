@@ -1,0 +1,78 @@
+fool|a young traveler in a flowered tunic steps toward a cliff edge with a white rose, a small bundle and a white dog
+magician|a robed man raises a wand and points to the ground behind a table that holds a cup, a coin, a sword and a staff
+high-priestess|a veiled woman sits between a black pillar and a gray one, with a scroll in her lap and a crescent moon at her feet
+empress|a crowned woman rests on cushions in a wheat field, with a heart-shaped shield marked with the sign of Venus
+emperor|a bearded king in armor sits on a stone throne carved with rams’ heads
+hierophant|a crowned priest raises his hand in blessing before two kneeling figures, with crossed keys at his feet
+lovers|a naked woman and man stand under a red-winged angel, with a fruit tree and a tree of flames behind them
+chariot|an armored driver stands in a chariot under a starry canopy, behind a black sphinx and a white one
+strength|a woman in white gently holds the jaws of a red lion, with the sign of infinity above her head
+hermit|an old man in a gray cloak stands on a snowy peak with a lantern and a staff
+wheel-of-fortune|a lettered wheel turns in the clouds with a sphinx on top, a snake and a red figure at its sides, and four winged creatures in the corners
+justice|a crowned figure in red sits between two pillars with a raised sword and a pair of scales
+hanged-man|a man hangs calmly by one foot from a wooden beam, with a glow around his head
+death|a skeleton in black armor rides a white horse past a fallen king, a bishop, a woman and a child
+temperance|a red-winged angel pours water between two cups, with one foot in a pool
+devil|a horned, winged figure crouches above a man and a woman who are loosely chained
+tower|lightning knocks the crown from a burning tower and two people fall
+star|a naked woman pours water onto the land and into a pool under one large star and seven small ones
+moon|a dog and a wolf howl at the moon between two towers while a crayfish climbs out of a pool
+sun|a naked child rides a white horse in front of sunflowers under a large sun with a face
+judgement|an angel blows a trumpet and people rise from their coffins with open arms
+world|a dancer with two wands floats inside a green wreath, with a face or animal head in each corner
+wands-1|a hand reaches out of a cloud and holds up a sprouting staff
+wands-2|a man on a castle wall holds a small globe and looks out to sea, between two staffs
+wands-3|a man seen from behind stands among three staffs and looks out over the water
+wands-4|a garland hangs between four staffs while two people raise bouquets in front of a castle
+wands-5|five youths swing their staffs at one another
+wands-6|a rider crowned with laurel carries a wreathed staff past people on foot
+wands-7|a man on high ground fends off six staffs with his own
+wands-8|eight staffs fly side by side across an open sky
+wands-9|a man with a bandaged head leans on his staff in front of eight others
+wands-10|a man bends under a bundle of ten staffs on his way to a town
+cups-1|a hand reaches out of a cloud with an overflowing cup, and a dove comes down to it
+cups-2|a woman and a man exchange cups under a winged lion’s head
+cups-3|three women raise their cups together in a dance among fruit
+cups-4|a man sits under a tree with folded arms while a hand from a cloud offers him a fourth cup
+cups-5|a figure in a black cloak looks down at three spilled cups, with two still standing behind
+cups-6|a child hands a cup of flowers to a smaller child in the yard of an old house
+cups-7|a dark figure faces seven cups in the clouds, each filled with a different vision
+cups-8|a figure in red walks away from eight stacked cups under the moon
+cups-9|a contented man sits with folded arms in front of a curved row of nine cups
+cups-10|a couple raise their arms to a rainbow of ten cups while two children dance beside them
+swords-1|a hand reaches out of a cloud and holds up a sword with a crown on its point
+swords-2|a blindfolded woman sits by the sea with two swords crossed over her chest
+swords-3|three swords pierce a red heart in front of rain clouds
+swords-4|the figure of a knight lies on a tomb with hands together in prayer, under three hanging swords
+swords-5|a man gathers up swords and looks back at two people who are walking away
+swords-6|a man poles a boat that carries two huddled passengers and six upright swords
+swords-7|a man tiptoes away from a camp with five swords in his arms and leaves two behind
+swords-8|a bound and blindfolded woman stands among eight upright swords
+swords-9|a person sits up in bed with their face in their hands, under nine swords on a black wall
+swords-10|a man lies face down by the water with ten swords in his back
+pentacles-1|a hand reaches out of a cloud and holds a large coin over a garden
+pentacles-2|a man in a tall hat juggles two coins joined by a loop, with ships on the waves behind him
+pentacles-3|a craftsman on a bench talks with two people who hold a plan, under a carved arch with three coins
+pentacles-4|a crowned man clutches one coin, with another on his head and one under each foot
+pentacles-5|two poor people walk through the snow past a lit church window
+pentacles-6|a merchant with a pair of scales gives coins to two kneeling people
+pentacles-7|a young man leans on his hoe and looks at the coins growing on a vine
+pentacles-8|a craftsman carves a coin at his bench, with a row of finished ones beside him
+pentacles-9|a woman in a flowered robe stands in a vineyard with a hooded falcon on her hand
+pentacles-10|an old man sits with two dogs under an archway while a couple and a child stand nearby
+wands-king|a king in red and green sits on a throne with a sprouting staff, and a small lizard by his feet
+wands-queen|a queen sits facing forward with a staff and a sunflower, and a black cat at her feet
+wands-knight|an armored knight with a red plume rides a rearing horse and carries a staff
+wands-page|a youth in a feathered hat stands in a desert and looks up at a tall staff
+cups-king|a king sits on a stone throne in the middle of the sea with a cup and a scepter
+cups-queen|a queen sits at the edge of the water and studies an ornate covered cup
+cups-knight|a knight with a winged helmet rides a calm horse and holds out a cup
+cups-page|a youth in a blue hat and flowered tunic looks at a fish that rises from a cup
+swords-king|a king in a blue robe sits facing forward with a raised sword
+swords-queen|a queen sits in profile with an upright sword and holds out her other hand
+swords-knight|an armored knight charges on a white horse with a raised sword
+swords-page|a youth stands on rough ground with a raised sword under a windy sky
+pentacles-king|a king in a robe covered with grapes sits on a throne carved with bulls’ heads and rests a hand on a coin
+pentacles-queen|a queen sits in a garden and looks down at the coin in her lap
+pentacles-knight|an armored knight sits on a standing black horse and holds a coin
+pentacles-page|a youth in a green tunic stands in a field and holds up a coin

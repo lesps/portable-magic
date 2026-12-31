@@ -1,0 +1,78 @@
+fool|The Fool (Rider-Waite Smith tarot deck).png
+magician|The Magician (Rider-Waite Smith tarot deck).png
+high-priestess|The High Priestess (Rider-Waite Smith tarot deck).png
+empress|The Empress (Rider-Waite Smith tarot deck).png
+emperor|The Emperor (Rider-Waite Smith tarot deck).png
+hierophant|The Hierophant (Rider-Waite Smith tarot deck).png
+lovers|The Lovers (Rider-Waite Smith tarot deck).png
+chariot|The Chariot (Rider-Waite Smith tarot deck).png
+strength|Strength (Rider-Waite Smith tarot deck).png
+hermit|The Hermit (Rider-Waite Smith tarot deck).png
+wheel-of-fortune|Wheel of Fortune (Rider-Waite Smith tarot deck).png
+justice|Justice (Rider-Waite Smith tarot deck).png
+hanged-man|The Hanged Man (Rider-Waite Smith tarot deck).png
+death|Death (Rider-Waite Smith tarot deck).png
+temperance|Temperance (Rider-Waite Smith tarot deck).png
+devil|The Devil (Rider-Waite Smith tarot deck).png
+tower|The Tower (Rider-Waite Smith tarot deck).png
+star|The Star (Rider-Waite Smith tarot deck).png
+moon|The Moon (Rider-Waite Smith tarot deck).png
+sun|The Sun (Rider-Waite Smith tarot deck).png
+judgement|Judgement (Rider-Waite Smith tarot deck).png
+world|The World (Rider-Waite Smith tarot deck).png
+cups-1|Ace of Cups (Rider-Waite Smith tarot deck).png
+cups-2|Two of Cups (Rider-Waite Smith tarot deck).png
+cups-3|Three of Cups (Rider-Waite Smith tarot deck).png
+cups-4|Four of Cups (Rider-Waite Smith tarot deck).png
+cups-5|Five of Cups (Rider-Waite Smith tarot deck).png
+cups-6|Six of Cups (Rider-Waite Smith tarot deck).png
+cups-7|Seven of Cups (Rider-Waite Smith tarot deck).png
+cups-8|Eight of Cups (Rider-Waite Smith tarot deck).png
+cups-9|Nine of Cups (Rider-Waite Smith tarot deck).png
+cups-10|Ten of Cups (Rider-Waite Smith tarot deck).png
+cups-page|Page of Cups (Rider-Waite Smith tarot deck).png
+cups-knight|Knight of Cups (Rider-Waite Smith tarot deck).png
+cups-queen|Queen of Cups (Rider-Waite Smith tarot deck).png
+cups-king|King of Cups (Rider-Waite Smith tarot deck).png
+pentacles-1|One of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-2|Two of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-3|Three of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-4|Four of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-5|Five of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-6|Six of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-7|Seven of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-8|Eight of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-9|Nine of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-10|Ten of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-page|Page of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-knight|Knight of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-queen|Queen of Pentacles (Rider-Waite Smith tarot deck).png
+pentacles-king|King of Pentacles (Rider-Waite Smith tarot deck).png
+swords-1|One of Swords (Rider-Waite Smith tarot deck).png
+swords-2|Two of Swords (Rider-Waite Smith tarot deck).png
+swords-3|Three of Swords (Rider-Waite Smith tarot deck).png
+swords-4|Four of Swords (Rider-Waite Smith tarot deck).png
+swords-5|Five of Swords (Rider-Waite Smith tarot deck).png
+swords-6|Six of Swords (Rider-Waite Smith tarot deck).png
+swords-7|Seven of Swords (Rider-Waite Smith tarot deck).png
+swords-8|Eight of Swords (Rider-Waite Smith tarot deck).png
+swords-9|Nine of Swords (Rider-Waite Smith tarot deck).png
+swords-10|Ten of Swords (Rider-Waite Smith tarot deck).png
+swords-page|Page of Swords (Rider-Waite Smith tarot deck).png
+swords-knight|Knight of Swords (Rider-Waite Smith tarot deck).png
+swords-queen|Queen of Swords (Rider-Waite Smith tarot deck).png
+swords-king|King of Swords (Rider-Waite Smith tarot deck).png
+wands-1|Ace of Wands (Rider-Waite Smith tarot deck).png
+wands-2|Two of Wands (Rider-Waite Smith tarot deck).png
+wands-3|Three of Wands (Rider-Waite Smith tarot deck).png
+wands-4|Four of Wands (Rider-Waite Smith tarot deck).png
+wands-5|Five of Wands (Rider-Waite Smith tarot deck).png
+wands-6|Six of Wands (Rider-Waite Smith tarot deck).png
+wands-7|Seven of Wands (Rider-Waite Smith tarot deck).png
+wands-8|Eight of Wands (Rider-Waite Smith tarot deck).png
+wands-9|Nine of Wands (Rider-Waite Smith tarot deck).png
+wands-10|Ten of Wands (Rider-Waite Smith tarot deck).png
+wands-page|Page of Wands (Rider-Waite Smith tarot deck).png
+wands-knight|Knight of Wands (Rider-Waite Smith tarot deck).png
+wands-queen|Queen of Wands (Rider-Waite Smith tarot deck).png
+wands-king|King of Wands (Rider-Waite Smith tarot deck).png
