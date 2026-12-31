@@ -202,12 +202,14 @@ ol.chosen { counter-reset: step; } ol.chosen li { counter-increment: step; } ol.
 .laid { position: absolute; width: var(--card); aspect-ratio: 480 / 823; transform: translate(-50%, -50%) rotate(var(--turn)); border-radius: 8%/5%; background: #fff; box-shadow: 0 0 0 1px var(--soft); } .laid img { display: block; width: 100%; height: 100%; border-radius: inherit; }
 .laid.before img { opacity: .45; } .laid[aria-current], .laid:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; z-index: 1; }
 .quarter { position: absolute; transform: translate(-50%, -50%) rotate(var(--turn)); font-size: .8125rem; line-height: 1; color: var(--soft); }
-.reason { border-left: 4px solid var(--link); padding-left: .9rem; } .reason h2 { margin: 0 0 .25rem; font-size: 1.1875rem; }
+.reason { position: sticky; bottom: .75rem; z-index: 2; border: 1px solid var(--line); border-left: 4px solid var(--link); border-radius: 0 6px 6px 0; background: var(--sheet); padding: .7rem .9rem; margin-bottom: 1rem; } .reason p { margin: 0; } .reason h2 { margin: 0 0 .25rem; font-size: 1.1875rem; }
 .reasons { list-style: none; margin: 0 0 .9rem; padding: 0; } .reasons li { padding: .6rem 0; border-top: 1px solid var(--line); max-width: 44rem; } .reasons span, .reasons code { display: block; } .reasons span { color: var(--soft); }
 .touches { padding-left: 1.2rem; } .touches li { margin-bottom: .35rem; } .touches q { font: 1.125rem/1.4 var(--serif); quotes: "“" "”"; }
 .parts { padding: 0; list-style: none; counter-reset: part; } .parts > li { max-width: none; border-top: 1px solid var(--line); counter-increment: part; } .parts h3::before { content: counter(part) ". "; } .parts h3 { font-size: 1.1875rem; margin-top: 1rem; }
 .pair { display: grid; grid-template-columns: 1fr 2fr; gap: .4rem; max-width: 34rem; margin-top: 1rem; } .pair .go { margin: 0; }
 .grammar, .reasons code { font: .875rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; } .grammar { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: .8rem; }
+@media (max-width: 43.99rem) { .reason { bottom: calc(4.25rem + env(safe-area-inset-bottom)); } }
+button.btn { font: inherit; padding-inline: 1rem; cursor: pointer; }
 @media (max-width: 22.5rem) { .tabs a { font-size: .9375rem; } }
 label[for=born] { display: block; margin-bottom: .3rem; } #born { display: block; width: 100%; max-width: 34rem; min-height: 3rem; font: inherit; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--soft); border-radius: 6px; padding: .5rem .85rem; }
-.btn.go { width: 100%; font-size: 1.0625rem; font-family: inherit; cursor: pointer; }
+.btn.go { width: 100%; font-weight: 600; }

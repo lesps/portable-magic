@@ -123,7 +123,7 @@ const picker = (m, s, { allow, taken: why, to }) => {
 
 // The page only holds the field. main.js reads it, and the address gets the signs, never the date.
 function date(m, s) {
-  return ask(m, s, 'When were they born?', `<p>The signs that the seven planets were in that day stand for this one person, and nobody else’s ritual looks the same.</p>
+  return ask(m, s, 'When were they born?', `<p>The signs that the seven planets were in that day describe this person in the ring.</p>
   <label for="born">Birth date</label><input type="date" id="born" min="1850-01-01" max="2049-12-31">
   <button type="button" class="btn go" id="cast">Work out the seven signs</button>
   <p class="note">This happens on your device and the date isn’t kept, only the signs. The day is counted in this device’s time zone, so for someone born far away the Moon can be one sign off.</p>
@@ -329,13 +329,13 @@ function home(m, s) {
 }
 
 const rulesPage = () => page('The rules of a ritual', `<p class="over"><a href="#/rituals">Rituals</a></p><h1>The rules of a ritual</h1>
-  <p>A ritual is a string of cards laid in order, and a small grammar says which strings are well formed. The app uses this same text to check every layout.</p>
+  <p>A ritual is a string of cards laid in order, and a small grammar says which strings are well formed. The app’s tests check every layout against this same text.</p>
   <pre class="grammar" tabindex="0">${esc(GRAMMAR)}</pre>
   <p>Read “=” as “is made of” and “|” as “or”. “?” means it can be left out, “+” one or more, “*” any number, and “{1,3}” one to three. Words in small letters are built from another line. Words in capitals are cards you lay down.</p>
   <p>No line leads back to itself, so the whole grammar unfolds into one regular expression.</p>
   <h2>What a grammar can’t say</h2>
   <p>It can count cards but not compare them. These rules do that. ∀ is “for every”, ∃ “there is”, → “if, then”, ∧ “and”, ∨ “or”, ¬ “not”. The steps are s₁ to sₖ, in order.</p>
-  <ul class="reasons">${RULES.map(r => `<li>${esc(r.text)}<span><b>${cap(r.level)}</b>, page ${r.page}</span><code>${esc(r.formal)}</code></li>`).join('')}</ul>
+  <ul class="reasons">${RULES.map(r => `<li>${esc(r.text)}<span><b>${cap(r.level)}</b>, page${/\D/.test(r.page) ? 's' : ''} ${r.page}</span><code>${esc(r.formal)}</code></li>`).join('')}</ul>
   <p>“Must” stops the ritual. “Should” is advice: the app follows it for you, and when you choose otherwise it says what the book thinks and carries on.</p>
   <p class="note">The wording is this app’s own, and so is the way it ranks the places for the planets. The page numbers are those of Portable Magic (Llewellyn, 2006).</p>`);
 
