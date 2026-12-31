@@ -1,0 +1,16 @@
+wands-3|a man watching ships leave, so they read foresight and enterprise
+wands-4|a garland and a welcome, so they read homecoming and celebration
+wands-9|a bandaged man on guard, so they read weariness and wariness
+wands-10|a man bent under a load, so they read burden and overwork
+cups-4|a youth ignoring an offered cup, so they read boredom and withdrawal
+cups-6|children sharing flowers, so they read memory and childhood
+cups-8|a figure walking away at night, so they read a search for something deeper
+cups-10|a family under a rainbow, so they read home and belonging
+swords-7|a man slipping off with stolen swords, so they read deceit and cunning
+pentacles-2|a man juggling two coins, so they read balancing demands
+pentacles-3|a craftsman at work in a church, so they read teamwork and skill
+pentacles-4|a man clutching his coins, so they read possessiveness
+pentacles-6|a merchant giving to beggars, so they read charity and exchange
+pentacles-7|a gardener studying his vine, so they read patience
+pentacles-8|a craftsman carving coin after coin, so they read practice and mastery
+pentacles-9|a woman at ease in her garden, so they read self-reliance

@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0 - 2026-12-31
+
+- 78 cards with correspondences derived from rules and checked against Book T and *Portable Magic*
+- Eight patterns, each with its history and sources
+- Trump grid (the Fool's Journey) and number grid (elements by numbers)
+- Search by card, keyword and part
+- Switch for Tyson's appendix changes
+- Installable, works offline, light and dark

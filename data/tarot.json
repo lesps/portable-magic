@@ -1,0 +1,4012 @@
+{
+ "version": 1,
+ "system": "golden-dawn",
+ "patterns": [
+  {
+   "id": "journey",
+   "name": "The Fool’s Journey",
+   "cards": "The Fool, then 21 trumps in three rows of seven",
+   "tradition": "The order of the trumps, read as a story",
+   "origin": "The trumps were ranked for a card game in 15th century Italy. Michael Dummett found three stretches that stay together in every early order: people from the Fool to the Pope, the conditions of life from Love to Death, then the Devil to the World.",
+   "joined": "Eden Gray described the Fool passing through the other 21 cards in 1960 and used the name Fool’s Journey in 1970. Rachel Pollack’s reading of three lines of seven followed in 1980.",
+   "rule": "Trumps 1 to 21 fill three rows of seven. The Fool has no fixed place and walks through all of them.",
+   "caution": "Only the last row matches one of Dummett’s stretches exactly. In the old order The Lovers and The Chariot belong with the middle group, and the virtues move about. Tyson considers a split into three sevens in Portable Magic and says the symbolism doesn’t support it.",
+   "rows": [
+    {
+     "name": "The outer world",
+     "gloss": "finding your place among people"
+    },
+    {
+     "name": "The turn inward",
+     "gloss": "finding out who you are"
+    },
+    {
+     "name": "The larger forces",
+     "gloss": "meeting what is bigger than you"
+    }
+   ],
+   "columns": [
+    {
+     "name": "Power",
+     "gloss": "use it, gentle it, be ruled by it"
+    },
+    {
+     "name": "Hidden knowledge",
+     "gloss": "keep it, seek it, have it break in"
+    },
+    {
+     "name": "Cycles",
+     "gloss": "growth, turning, renewal"
+    },
+    {
+     "name": "Order",
+     "gloss": "rule it, weigh it, lose sight of it"
+    },
+    {
+     "name": "Faith",
+     "gloss": "taught, surrendered to, seen directly"
+    },
+    {
+     "name": "Becoming",
+     "gloss": "choose, let go, rise again"
+    },
+    {
+     "name": "Wholeness",
+     "gloss": "steer it, blend it, complete it"
+    }
+   ],
+   "columnNote": "The column names are this app’s wording. Reading down the columns is a recent habit, and writers agree on some columns more than others.",
+   "layers": {
+    "base": "15th century card order",
+    "link": "1960 to 1980"
+   },
+   "sources": [
+    "greer",
+    "pollack",
+    "dummett",
+    "two-wander",
+    "hermits-mirror",
+    "jack-of-wands"
+   ]
+  },
+  {
+   "id": "mothers",
+   "name": "Three elemental trumps",
+   "cards": "The Fool, The Hanged Man, Judgement",
+   "tradition": "Mother letters and the elements",
+   "origin": "Sefer Yetzirah: Aleph, Mem and Shin stand for air or breath, water and fire. Date disputed; most scholars say 2nd to 6th century CE, some later.",
+   "joined": "Golden Dawn cipher manuscript, in use by 1887. The Fool on Aleph is their choice; Lévi and Papus put The Magician there.",
+   "rule": "Mother letter → element. Earth has no Mother letter, so no trump carries it in this scheme.",
+   "layers": {
+    "base": "old, explicit in the text",
+    "link": "19th century"
+   },
+   "sources": [
+    "sy-wiki",
+    "cipher",
+    "gurney",
+    "papus-juggler"
+   ]
+  },
+  {
+   "id": "doubles",
+   "name": "Seven planetary trumps",
+   "cards": "Magician, High Priestess, Empress, Wheel, Tower, Sun, World",
+   "tradition": "Double letters and the seven classical planets",
+   "origin": "Sefer Yetzirah pairs seven letters with seven planets. The long and Saadia versions run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.",
+   "joined": "The Golden Dawn’s order of planets matches none of the older versions compared here. It looks fitted to the pictures.",
+   "rule": "Double letter → planet, by table. This is the one pattern with no rule to derive it from.",
+   "layers": {
+    "base": "old",
+    "link": "19th century, and a new arrangement"
+   },
+   "sources": [
+    "sy-planets",
+    "cipher"
+   ]
+  },
+  {
+   "id": "singles",
+   "name": "Twelve zodiac trumps",
+   "cards": "Emperor to Moon, skipping the ten above",
+   "tradition": "Single letters and the zodiac",
+   "origin": "Twelve equal signs: Babylonian, about 400 BCE. Sefer Yetzirah gives one to each Single letter.",
+   "joined": "Golden Dawn cipher manuscript. Strength and Justice trade places so that the lion meets Leo and the scales meet Libra.",
+   "rule": "Single letters in alphabetical order → signs in zodiac order.",
+   "layers": {
+    "base": "ancient",
+    "link": "19th century"
+   },
+   "sources": [
+    "zodiac",
+    "sy-wiki",
+    "cipher"
+   ]
+  },
+  {
+   "id": "suits",
+   "name": "Four suits",
+   "cards": "All 56 minor cards",
+   "tradition": "The four elements",
+   "origin": "Empedocles, 5th century BCE: everything is made of four roots.",
+   "joined": "Etteilla paired suits with elements around 1789, but with wands as earth and coins as fire. Lévi moved them to the familiar places in the mid 1800s.",
+   "rule": "Wands fire, Cups water, Swords air, Pentacles earth.",
+   "layers": {
+    "base": "ancient",
+    "link": "18th and 19th century"
+   },
+   "sources": [
+    "empedocles",
+    "occultation"
+   ]
+  },
+  {
+   "id": "courts",
+   "name": "Sixteen court cards",
+   "cards": "King, Queen, Knight, Page in each suit",
+   "tradition": "The four letters of the divine name, crossed with the elements",
+   "origin": "The four-letter name YHVH is biblical. Reading its letters as a sequence of stages is later kabbalah.",
+   "joined": "Papus prints King Yod, Queen Heh, Knight Vav, Knave final Heh in 1889. The Golden Dawn adds an element to each and an arc of the zodiac.",
+   "rule": "Rank element × suit element. King, Queen and Knight also cover three number cards each.",
+   "layers": {
+    "base": "ancient name, later reading",
+    "link": "19th century"
+   },
+   "sources": [
+    "papus-minor",
+    "gurney",
+    "book-t"
+   ]
+  },
+  {
+   "id": "sephiroth",
+   "name": "Numbers one to ten",
+   "cards": "Aces to Tens",
+   "tradition": "The ten Sephiroth",
+   "origin": "Ten sefirot appear in Sefer Yetzirah as numbers. The tree diagram takes its familiar shape in the 14th century.",
+   "joined": "Lévi in the mid 1800s, then the Golden Dawn, using a tree close to the one Kircher printed in 1652.",
+   "rule": "Card number → Sephirah of the same number.",
+   "layers": {
+    "base": "late antique idea, medieval diagram",
+    "link": "19th century"
+   },
+   "sources": [
+    "tree-wiki",
+    "english-occult",
+    "book-t"
+   ]
+  },
+  {
+   "id": "decans",
+   "name": "Thirty-six small cards",
+   "cards": "Twos to Tens",
+   "tradition": "The decans",
+   "origin": "Egyptian star groups on coffin lids by about 2100 BCE, later folded into Greek astrology as 10° slices of each sign, with planetary rulers.",
+   "joined": "The Golden Dawn, in Book T. The mapping of decans to cards is theirs.",
+   "rule": "Suit gives the element; 2–4, 5–7, 8–10 give cardinal, fixed, mutable; rulers follow the descending planetary order from Mars at Aries.",
+   "layers": {
+    "base": "ancient",
+    "link": "19th century"
+   },
+   "sources": [
+    "decan-wiki",
+    "sciam",
+    "dykes",
+    "book-t"
+   ]
+  }
+ ],
+ "elements": {
+  "Fire": {
+   "suit": "wands",
+   "letter": "Yod",
+   "rank": "king",
+   "qualities": "hot and dry",
+   "gloss": "will, rule, initiative",
+   "direction": "south"
+  },
+  "Water": {
+   "suit": "cups",
+   "letter": "Heh",
+   "rank": "queen",
+   "qualities": "cold and wet",
+   "gloss": "love, feeling, reflection",
+   "direction": "west"
+  },
+  "Air": {
+   "suit": "swords",
+   "letter": "Vav",
+   "rank": "knight",
+   "qualities": "hot and wet",
+   "gloss": "thought, analysis, conflict",
+   "direction": "east",
+   "tyson": {
+    "direction": "north"
+   }
+  },
+  "Earth": {
+   "suit": "pentacles",
+   "letter": "Heh (final)",
+   "rank": "page",
+   "qualities": "cold and dry",
+   "gloss": "body, labor, material gain",
+   "direction": "north",
+   "tyson": {
+    "direction": "east"
+   }
+  }
+ },
+ "signs": {
+  "Aries": {
+   "element": "Fire",
+   "mode": "cardinal",
+   "gloss": "starting, asserting"
+  },
+  "Taurus": {
+   "element": "Earth",
+   "mode": "fixed",
+   "gloss": "holding, building, enjoying"
+  },
+  "Gemini": {
+   "element": "Air",
+   "mode": "mutable",
+   "gloss": "splitting, comparing, talking"
+  },
+  "Cancer": {
+   "element": "Water",
+   "mode": "cardinal",
+   "gloss": "sheltering, belonging"
+  },
+  "Leo": {
+   "element": "Fire",
+   "mode": "fixed",
+   "gloss": "shining, leading, pride"
+  },
+  "Virgo": {
+   "element": "Earth",
+   "mode": "mutable",
+   "gloss": "sorting, refining, serving"
+  },
+  "Libra": {
+   "element": "Air",
+   "mode": "cardinal",
+   "gloss": "weighing, relating"
+  },
+  "Scorpio": {
+   "element": "Water",
+   "mode": "fixed",
+   "gloss": "intensity, letting go, power"
+  },
+  "Sagittarius": {
+   "element": "Fire",
+   "mode": "mutable",
+   "gloss": "aiming, ranging, believing"
+  },
+  "Capricorn": {
+   "element": "Earth",
+   "mode": "cardinal",
+   "gloss": "climbing, structure, ambition"
+  },
+  "Aquarius": {
+   "element": "Air",
+   "mode": "fixed",
+   "gloss": "principle, detachment, the group"
+  },
+  "Pisces": {
+   "element": "Water",
+   "mode": "mutable",
+   "gloss": "dissolving, longing, compassion"
+  }
+ },
+ "planets": {
+  "Saturn": {
+   "gloss": "restriction, discipline, duty",
+   "domicile": [
+    "Capricorn",
+    "Aquarius"
+   ],
+   "exaltation": "Libra"
+  },
+  "Jupiter": {
+   "gloss": "expansion, fortune, fairness",
+   "domicile": [
+    "Sagittarius",
+    "Pisces"
+   ],
+   "exaltation": "Cancer"
+  },
+  "Mars": {
+   "gloss": "assertion, contest, force",
+   "domicile": [
+    "Aries",
+    "Scorpio"
+   ],
+   "exaltation": "Capricorn"
+  },
+  "Sun": {
+   "gloss": "wholeness, vitality, the center",
+   "domicile": [
+    "Leo"
+   ],
+   "exaltation": "Aries"
+  },
+  "Venus": {
+   "gloss": "affection, harmony, nurture",
+   "domicile": [
+    "Taurus",
+    "Libra"
+   ],
+   "exaltation": "Pisces"
+  },
+  "Mercury": {
+   "gloss": "communication, trade, travel",
+   "domicile": [
+    "Gemini",
+    "Virgo"
+   ],
+   "exaltation": "Virgo"
+  },
+  "Moon": {
+   "gloss": "cycles, dreams, hidden growth",
+   "domicile": [
+    "Cancer"
+   ],
+   "exaltation": "Taurus"
+  }
+ },
+ "sephiroth": [
+  {
+   "name": "Kether",
+   "english": "Crown",
+   "sphere": "First swirlings",
+   "gloss": "the source, undivided"
+  },
+  {
+   "name": "Chokmah",
+   "english": "Wisdom",
+   "sphere": "Zodiac",
+   "gloss": "first impulse, pure force"
+  },
+  {
+   "name": "Binah",
+   "english": "Understanding",
+   "sphere": "Saturn",
+   "gloss": "force given form"
+  },
+  {
+   "name": "Chesed",
+   "english": "Mercy",
+   "sphere": "Jupiter",
+   "gloss": "the idea made solid"
+  },
+  {
+   "name": "Geburah",
+   "english": "Severity",
+   "sphere": "Mars",
+   "gloss": "limits, cutting back"
+  },
+  {
+   "name": "Tiphareth",
+   "english": "Beauty",
+   "sphere": "Sun",
+   "gloss": "balance at the center"
+  },
+  {
+   "name": "Netzach",
+   "english": "Victory",
+   "sphere": "Venus",
+   "gloss": "desire outrunning judgment"
+  },
+  {
+   "name": "Hod",
+   "english": "Glory",
+   "sphere": "Mercury",
+   "gloss": "intellect, detail, narrowing"
+  },
+  {
+   "name": "Yesod",
+   "english": "Foundation",
+   "sphere": "Moon",
+   "gloss": "force gathered, nearly solid"
+  },
+  {
+   "name": "Malkuth",
+   "english": "Kingdom",
+   "sphere": "Four elements",
+   "gloss": "complete, fixed, nowhere further to go"
+  }
+ ],
+ "cards": [
+  {
+   "id": "fool",
+   "name": "The Fool",
+   "group": "trump",
+   "number": 0,
+   "letter": "Aleph",
+   "class": "mother",
+   "kind": "element",
+   "value": "Air",
+   "keywords": [
+    "openness",
+    "beginning",
+    "risk"
+   ],
+   "meaning": "A step taken before the outcome can be known. The card favors curiosity over planning and asks you to travel light.",
+   "shadow": "Carelessness, or refusing to learn from the last fall.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "mothers"
+    }
+   ]
+  },
+  {
+   "id": "magician",
+   "name": "The Magician",
+   "group": "trump",
+   "number": 1,
+   "journey": {
+    "row": 1,
+    "column": 1
+   },
+   "letter": "Beth",
+   "class": "double",
+   "kind": "planet",
+   "value": "Mercury",
+   "tyson": {
+    "number": 2,
+    "journey": {
+     "row": 1,
+     "column": 2
+    },
+    "letter": "Gimel",
+    "class": "double",
+    "kind": "planet",
+    "value": "Mercury"
+   },
+   "keywords": [
+    "skill",
+    "communication",
+    "making"
+   ],
+   "meaning": "The tools are on the table and you know how to use them. Say clearly what you want, then act on it.",
+   "shadow": "Cleverness used to impress or mislead.",
+   "parts": [
+    {
+     "kind": "planet",
+     "value": "Mercury",
+     "gloss": "communication, trade, travel",
+     "pattern": "doubles"
+    }
+   ]
+  },
+  {
+   "id": "high-priestess",
+   "name": "The High Priestess",
+   "group": "trump",
+   "number": 2,
+   "journey": {
+    "row": 1,
+    "column": 2
+   },
+   "letter": "Gimel",
+   "class": "double",
+   "kind": "planet",
+   "value": "Moon",
+   "tyson": {
+    "number": 1,
+    "journey": {
+     "row": 1,
+     "column": 1
+    },
+    "letter": "Beth",
+    "class": "double",
+    "kind": "planet",
+    "value": "Moon"
+   },
+   "keywords": [
+    "intuition",
+    "dreams",
+    "the hidden"
+   ],
+   "meaning": "Something is growing out of sight and is not ready to be spoken. Wait, watch and trust the quieter signal.",
+   "shadow": "Moodiness, or fantasy taken for knowledge.",
+   "parts": [
+    {
+     "kind": "planet",
+     "value": "Moon",
+     "gloss": "cycles, dreams, hidden growth",
+     "pattern": "doubles"
+    }
+   ]
+  },
+  {
+   "id": "empress",
+   "name": "The Empress",
+   "group": "trump",
+   "number": 3,
+   "journey": {
+    "row": 1,
+    "column": 3
+   },
+   "letter": "Daleth",
+   "class": "double",
+   "kind": "planet",
+   "value": "Venus",
+   "keywords": [
+    "affection",
+    "nurture",
+    "growth"
+   ],
+   "meaning": "Things thrive because they are loved and fed. Enjoy the body, the senses and what is already growing.",
+   "shadow": "Smothering, or comfort that turns into inertia.",
+   "parts": [
+    {
+     "kind": "planet",
+     "value": "Venus",
+     "gloss": "affection, harmony, nurture",
+     "pattern": "doubles"
+    }
+   ]
+  },
+  {
+   "id": "emperor",
+   "name": "The Emperor",
+   "group": "trump",
+   "number": 4,
+   "journey": {
+    "row": 1,
+    "column": 4
+   },
+   "letter": "Heh",
+   "class": "single",
+   "kind": "sign",
+   "value": "Aries",
+   "keywords": [
+    "structure",
+    "authority",
+    "protection"
+   ],
+   "meaning": "Order that someone takes responsibility for. Set the boundary, make the rule and stand behind it.",
+   "shadow": "Control for its own sake.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Aries",
+     "gloss": "starting, asserting",
+     "pattern": "singles"
+    }
+   ],
+   "variants": [
+    "Crowley trades the Hebrew letters of The Star and The Emperor."
+   ]
+  },
+  {
+   "id": "hierophant",
+   "name": "The Hierophant",
+   "group": "trump",
+   "number": 5,
+   "journey": {
+    "row": 1,
+    "column": 5
+   },
+   "letter": "Vav",
+   "class": "single",
+   "kind": "sign",
+   "value": "Taurus",
+   "keywords": [
+    "teaching",
+    "tradition",
+    "belonging"
+   ],
+   "meaning": "Knowledge handed down through a person, a school or a rite. Learn the form before you alter it.",
+   "shadow": "Obedience without understanding.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Taurus",
+     "gloss": "holding, building, enjoying",
+     "pattern": "singles"
+    }
+   ]
+  },
+  {
+   "id": "lovers",
+   "name": "The Lovers",
+   "group": "trump",
+   "number": 6,
+   "journey": {
+    "row": 1,
+    "column": 6
+   },
+   "letter": "Zayin",
+   "class": "single",
+   "kind": "sign",
+   "value": "Gemini",
+   "keywords": [
+    "choice",
+    "union",
+    "alignment"
+   ],
+   "meaning": "Two things that could stay apart choose each other. The decision shows what you actually value.",
+   "shadow": "Wanting both paths and committing to neither.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Gemini",
+     "gloss": "splitting, comparing, talking",
+     "pattern": "singles"
+    }
+   ]
+  },
+  {
+   "id": "chariot",
+   "name": "The Chariot",
+   "group": "trump",
+   "number": 7,
+   "journey": {
+    "row": 1,
+    "column": 7
+   },
+   "letter": "Cheth",
+   "class": "single",
+   "kind": "sign",
+   "value": "Cancer",
+   "tyson": {
+    "number": 14,
+    "journey": {
+     "row": 2,
+     "column": 7
+    },
+    "letter": "Samekh",
+    "class": "single",
+    "kind": "sign",
+    "value": "Sagittarius"
+   },
+   "keywords": [
+    "direction",
+    "control",
+    "momentum"
+   ],
+   "meaning": "Opposed forces are held on one course by will. Progress comes from steering, not from pushing harder.",
+   "shadow": "Winning the race while losing the reason for it.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Cancer",
+     "gloss": "sheltering, belonging",
+     "pattern": "singles"
+    }
+   ]
+  },
+  {
+   "id": "strength",
+   "name": "Strength",
+   "group": "trump",
+   "number": 8,
+   "journey": {
+    "row": 2,
+    "column": 1
+   },
+   "letter": "Teth",
+   "class": "single",
+   "kind": "sign",
+   "value": "Leo",
+   "keywords": [
+    "courage",
+    "patience",
+    "gentleness"
+   ],
+   "meaning": "Power that does not need to be shown. The strong response is calm contact with what frightens you.",
+   "shadow": "Self-doubt, or a temper mistaken for strength.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Leo",
+     "gloss": "shining, leading, pride",
+     "pattern": "singles"
+    }
+   ],
+   "variants": [
+    "Older decks number this card 11 and Justice 8. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the Order column to the Power column."
+   ]
+  },
+  {
+   "id": "hermit",
+   "name": "The Hermit",
+   "group": "trump",
+   "number": 9,
+   "journey": {
+    "row": 2,
+    "column": 2
+   },
+   "letter": "Yod",
+   "class": "single",
+   "kind": "sign",
+   "value": "Virgo",
+   "keywords": [
+    "solitude",
+    "search",
+    "discernment"
+   ],
+   "meaning": "Step back far enough to see. What you find alone can later guide someone else.",
+   "shadow": "Isolation that has stopped being useful.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Virgo",
+     "gloss": "sorting, refining, serving",
+     "pattern": "singles"
+    }
+   ]
+  },
+  {
+   "id": "wheel-of-fortune",
+   "name": "Wheel of Fortune",
+   "group": "trump",
+   "number": 10,
+   "journey": {
+    "row": 2,
+    "column": 3
+   },
+   "letter": "Kaph",
+   "class": "double",
+   "kind": "planet",
+   "value": "Jupiter",
+   "tyson": {
+    "number": 10,
+    "journey": {
+     "row": 2,
+     "column": 3
+    },
+    "letter": "Kaph",
+    "class": "double",
+    "kind": "planet",
+    "value": "Sun"
+   },
+   "keywords": [
+    "fortune",
+    "expansion",
+    "timing"
+   ],
+   "meaning": "Conditions turn and something opens up. Growth and good luck are possible, so notice the moment and move with it.",
+   "shadow": "Expecting a good run to last.",
+   "parts": [
+    {
+     "kind": "planet",
+     "value": "Jupiter",
+     "gloss": "expansion, fortune, fairness",
+     "pattern": "doubles"
+    }
+   ]
+  },
+  {
+   "id": "justice",
+   "name": "Justice",
+   "group": "trump",
+   "number": 11,
+   "journey": {
+    "row": 2,
+    "column": 4
+   },
+   "letter": "Lamed",
+   "class": "single",
+   "kind": "sign",
+   "value": "Libra",
+   "keywords": [
+    "fairness",
+    "truth",
+    "consequence"
+   ],
+   "meaning": "Causes meet their effects. Weigh the facts, own your part and accept an accurate result.",
+   "shadow": "Coldness, or a verdict reached before the evidence.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Libra",
+     "gloss": "weighing, relating",
+     "pattern": "singles"
+    }
+   ],
+   "variants": [
+    "Older decks number this card 8 and Strength 11. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the Power column to the Order column."
+   ]
+  },
+  {
+   "id": "hanged-man",
+   "name": "The Hanged Man",
+   "group": "trump",
+   "number": 12,
+   "journey": {
+    "row": 2,
+    "column": 5
+   },
+   "letter": "Mem",
+   "class": "mother",
+   "kind": "element",
+   "value": "Water",
+   "keywords": [
+    "pause",
+    "surrender",
+    "new angle"
+   ],
+   "meaning": "Stopping is the action. Give something up for now and the picture rearranges itself.",
+   "shadow": "Martyrdom, or a delay with no purpose.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "mothers"
+    }
+   ]
+  },
+  {
+   "id": "death",
+   "name": "Death",
+   "group": "trump",
+   "number": 13,
+   "journey": {
+    "row": 2,
+    "column": 6
+   },
+   "letter": "Nun",
+   "class": "single",
+   "kind": "sign",
+   "value": "Scorpio",
+   "keywords": [
+    "ending",
+    "release",
+    "transition"
+   ],
+   "meaning": "Something is over, and keeping it alive costs more than letting it go. Room appears once it is cleared.",
+   "shadow": "Clinging to a form that has already emptied.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Scorpio",
+     "gloss": "intensity, letting go, power",
+     "pattern": "singles"
+    }
+   ]
+  },
+  {
+   "id": "temperance",
+   "name": "Temperance",
+   "group": "trump",
+   "number": 14,
+   "journey": {
+    "row": 2,
+    "column": 7
+   },
+   "letter": "Samekh",
+   "class": "single",
+   "kind": "sign",
+   "value": "Sagittarius",
+   "tyson": {
+    "number": 7,
+    "journey": {
+     "row": 1,
+     "column": 7
+    },
+    "letter": "Cheth",
+    "class": "single",
+    "kind": "sign",
+    "value": "Cancer"
+   },
+   "keywords": [
+    "blending",
+    "moderation",
+    "healing"
+   ],
+   "meaning": "Two unlike things are mixed in the right measure. Adjust a little at a time and keep pouring.",
+   "shadow": "Compromise that pleases nobody, or impatience with slow work.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Sagittarius",
+     "gloss": "aiming, ranging, believing",
+     "pattern": "singles"
+    }
+   ]
+  },
+  {
+   "id": "devil",
+   "name": "The Devil",
+   "group": "trump",
+   "number": 15,
+   "journey": {
+    "row": 3,
+    "column": 1
+   },
+   "letter": "Ayin",
+   "class": "single",
+   "kind": "sign",
+   "value": "Capricorn",
+   "keywords": [
+    "attachment",
+    "appetite",
+    "bondage"
+   ],
+   "meaning": "A tie that feels stronger than it is. Name what holds you and what you get from staying.",
+   "shadow": "Denying the appetite, which gives it more room.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Capricorn",
+     "gloss": "climbing, structure, ambition",
+     "pattern": "singles"
+    }
+   ]
+  },
+  {
+   "id": "tower",
+   "name": "The Tower",
+   "group": "trump",
+   "number": 16,
+   "journey": {
+    "row": 3,
+    "column": 2
+   },
+   "letter": "Peh",
+   "class": "double",
+   "kind": "planet",
+   "value": "Mars",
+   "keywords": [
+    "force",
+    "collapse",
+    "revelation"
+   ],
+   "meaning": "A structure built on something false is broken open. The blow is real, and so is the clear view after it.",
+   "shadow": "Propping up what is already falling.",
+   "parts": [
+    {
+     "kind": "planet",
+     "value": "Mars",
+     "gloss": "assertion, contest, force",
+     "pattern": "doubles"
+    }
+   ]
+  },
+  {
+   "id": "star",
+   "name": "The Star",
+   "group": "trump",
+   "number": 17,
+   "journey": {
+    "row": 3,
+    "column": 3
+   },
+   "letter": "Tzaddi",
+   "class": "single",
+   "kind": "sign",
+   "value": "Aquarius",
+   "keywords": [
+    "hope",
+    "renewal",
+    "honesty"
+   ],
+   "meaning": "Calm after upheaval. Nothing is hidden and nothing is forced, and trust slowly returns.",
+   "shadow": "Wishing in place of doing.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Aquarius",
+     "gloss": "principle, detachment, the group",
+     "pattern": "singles"
+    }
+   ],
+   "variants": [
+    "Crowley trades the Hebrew letters of The Star and The Emperor."
+   ]
+  },
+  {
+   "id": "moon",
+   "name": "The Moon",
+   "group": "trump",
+   "number": 18,
+   "journey": {
+    "row": 3,
+    "column": 4
+   },
+   "letter": "Qoph",
+   "class": "single",
+   "kind": "sign",
+   "value": "Pisces",
+   "keywords": [
+    "uncertainty",
+    "dream",
+    "illusion"
+   ],
+   "meaning": "The path is there but the light distorts it. Go slowly and question what fear is adding.",
+   "shadow": "Mistaking the fear for the fact.",
+   "parts": [
+    {
+     "kind": "sign",
+     "value": "Pisces",
+     "gloss": "dissolving, longing, compassion",
+     "pattern": "singles"
+    }
+   ]
+  },
+  {
+   "id": "sun",
+   "name": "The Sun",
+   "group": "trump",
+   "number": 19,
+   "journey": {
+    "row": 3,
+    "column": 5
+   },
+   "letter": "Resh",
+   "class": "double",
+   "kind": "planet",
+   "value": "Sun",
+   "tyson": {
+    "number": 19,
+    "journey": {
+     "row": 3,
+     "column": 5
+    },
+    "letter": "Resh",
+    "class": "double",
+    "kind": "planet",
+    "value": "Jupiter"
+   },
+   "keywords": [
+    "wholeness",
+    "clarity",
+    "vitality"
+   ],
+   "meaning": "Everything comes together around its center. You can see the whole of it, and it is good.",
+   "shadow": "Glare: optimism that will not look at a problem.",
+   "parts": [
+    {
+     "kind": "planet",
+     "value": "Sun",
+     "gloss": "wholeness, vitality, the center",
+     "pattern": "doubles"
+    }
+   ]
+  },
+  {
+   "id": "judgement",
+   "name": "Judgement",
+   "group": "trump",
+   "number": 20,
+   "journey": {
+    "row": 3,
+    "column": 6
+   },
+   "letter": "Shin",
+   "class": "mother",
+   "kind": "element",
+   "value": "Fire",
+   "keywords": [
+    "awakening",
+    "reckoning",
+    "call"
+   ],
+   "meaning": "The past is reviewed and you are asked to answer for it, then rise from it. A summons, not a sentence.",
+   "shadow": "Harsh self-judgment, or pretending not to hear.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "mothers"
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "name": "The World",
+   "group": "trump",
+   "number": 21,
+   "journey": {
+    "row": 3,
+    "column": 7
+   },
+   "letter": "Tav",
+   "class": "double",
+   "kind": "planet",
+   "value": "Saturn",
+   "keywords": [
+    "completion",
+    "discipline",
+    "arrival"
+   ],
+   "meaning": "A long cycle closes because the work was carried through to the end. The limits you accepted are what gave it shape.",
+   "shadow": "Stopping just short, or being weighed down by duty.",
+   "parts": [
+    {
+     "kind": "planet",
+     "value": "Saturn",
+     "gloss": "restriction, discipline, duty",
+     "pattern": "doubles"
+    }
+   ],
+   "variants": [
+    "Some Golden Dawn papers also give this card the element earth."
+   ]
+  },
+  {
+   "id": "wands-1",
+   "group": "ace",
+   "suit": "wands",
+   "number": 1,
+   "element": "Fire",
+   "sephirah": "Kether",
+   "name": "Ace of Wands",
+   "keywords": [
+    "spark",
+    "drive",
+    "invitation"
+   ],
+   "meaning": "Raw will before it has a target. Energy is available, so give it something to do.",
+   "shadow": "Heat with no direction.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Kether",
+     "gloss": "the source, undivided",
+     "pattern": "sephiroth"
+    }
+   ]
+  },
+  {
+   "id": "cups-1",
+   "group": "ace",
+   "suit": "cups",
+   "number": 1,
+   "element": "Water",
+   "sephirah": "Kether",
+   "name": "Ace of Cups",
+   "keywords": [
+    "love",
+    "openness",
+    "overflow"
+   ],
+   "meaning": "Feeling at its source. Receive it first, and it will find its own way out.",
+   "shadow": "Emotion poured out with nothing kept back.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Kether",
+     "gloss": "the source, undivided",
+     "pattern": "sephiroth"
+    }
+   ]
+  },
+  {
+   "id": "swords-1",
+   "group": "ace",
+   "suit": "swords",
+   "number": 1,
+   "element": "Air",
+   "sephirah": "Kether",
+   "name": "Ace of Swords",
+   "keywords": [
+    "clarity",
+    "truth",
+    "decision"
+   ],
+   "meaning": "The mind at its sharpest. One clean idea can cut through the whole confusion.",
+   "shadow": "Being right in a way that wounds.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Kether",
+     "gloss": "the source, undivided",
+     "pattern": "sephiroth"
+    }
+   ]
+  },
+  {
+   "id": "pentacles-1",
+   "group": "ace",
+   "suit": "pentacles",
+   "number": 1,
+   "element": "Earth",
+   "sephirah": "Kether",
+   "name": "Ace of Pentacles",
+   "keywords": [
+    "opportunity",
+    "seed",
+    "resource"
+   ],
+   "meaning": "A solid beginning you can hold in your hand. Plant it somewhere it can grow.",
+   "shadow": "Counting the harvest before planting.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Kether",
+     "gloss": "the source, undivided",
+     "pattern": "sephiroth"
+    }
+   ]
+  },
+  {
+   "id": "wands-2",
+   "group": "number",
+   "suit": "wands",
+   "number": 2,
+   "element": "Fire",
+   "sephirah": "Chokmah",
+   "decan": {
+    "index": 0,
+    "sign": "Aries",
+    "from": 0,
+    "to": 10,
+    "ruler": "Mars",
+    "dignity": "domicile"
+   },
+   "name": "Two of Wands",
+   "title": "Dominion",
+   "tone": "favorable",
+   "keywords": [
+    "command",
+    "influence",
+    "plan"
+   ],
+   "meaning": "The first use of power over others. Make your authority felt early and decide how far it should reach.",
+   "shadow": "Dominating because you can.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Chokmah",
+     "gloss": "first impulse, pure force",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mars",
+     "gloss": "assertion, contest, force",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Aries",
+     "gloss": "starting, asserting",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "wands-3",
+   "group": "number",
+   "suit": "wands",
+   "number": 3,
+   "element": "Fire",
+   "sephirah": "Binah",
+   "decan": {
+    "index": 1,
+    "sign": "Aries",
+    "from": 10,
+    "to": 20,
+    "ruler": "Sun",
+    "dignity": "exaltation"
+   },
+   "name": "Three of Wands",
+   "title": "Established Strength",
+   "tone": "favorable",
+   "keywords": [
+    "authority",
+    "foothold",
+    "consolidation"
+   ],
+   "meaning": "Influence you already have becomes settled. Make the position secure before you reach further.",
+   "shadow": "Resting on the title and neglecting the work.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Binah",
+     "gloss": "force given form",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Sun",
+     "gloss": "wholeness, vitality, the center",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Aries",
+     "gloss": "starting, asserting",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a man watching ships leave, so they read foresight and enterprise."
+   ]
+  },
+  {
+   "id": "wands-4",
+   "group": "number",
+   "suit": "wands",
+   "number": 4,
+   "element": "Fire",
+   "sephirah": "Chesed",
+   "decan": {
+    "index": 2,
+    "sign": "Aries",
+    "from": 20,
+    "to": 30,
+    "ruler": "Venus",
+    "dignity": "detriment"
+   },
+   "name": "Four of Wands",
+   "title": "Perfected Work",
+   "tone": "favorable",
+   "keywords": [
+    "agreement",
+    "settlement",
+    "completion"
+   ],
+   "meaning": "Terms are reached and the arrangement holds. Close it properly so that everyone knows it is done.",
+   "shadow": "A deal that papers over an old dispute.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Chesed",
+     "gloss": "the idea made solid",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Venus",
+     "gloss": "affection, harmony, nurture",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Aries",
+     "gloss": "starting, asserting",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a garland and a welcome, so they read homecoming and celebration."
+   ]
+  },
+  {
+   "id": "wands-5",
+   "group": "number",
+   "suit": "wands",
+   "number": 5,
+   "element": "Fire",
+   "sephirah": "Geburah",
+   "decan": {
+    "index": 12,
+    "sign": "Leo",
+    "from": 0,
+    "to": 10,
+    "ruler": "Saturn",
+    "dignity": "detriment"
+   },
+   "name": "Five of Wands",
+   "title": "Strife",
+   "tone": "difficult",
+   "keywords": [
+    "strife",
+    "quarrel",
+    "rivalry"
+   ],
+   "meaning": "Many wills in one space, none giving way. A conflict is starting, or someone is feeding one.",
+   "shadow": "Fighting because fighting has become the habit.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Geburah",
+     "gloss": "limits, cutting back",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Saturn",
+     "gloss": "restriction, discipline, duty",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Leo",
+     "gloss": "shining, leading, pride",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "wands-6",
+   "group": "number",
+   "suit": "wands",
+   "number": 6,
+   "element": "Fire",
+   "sephirah": "Tiphareth",
+   "decan": {
+    "index": 13,
+    "sign": "Leo",
+    "from": 10,
+    "to": 20,
+    "ruler": "Jupiter",
+    "dignity": "none"
+   },
+   "name": "Six of Wands",
+   "title": "Victory",
+   "tone": "favorable",
+   "keywords": [
+    "victory",
+    "recognition",
+    "reward"
+   ],
+   "meaning": "The struggle paid off and the benefit is yours to collect. Success comes after difficulty, not instead of it.",
+   "shadow": "Needing the applause more than the win.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Tiphareth",
+     "gloss": "balance at the center",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Jupiter",
+     "gloss": "expansion, fortune, fairness",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Leo",
+     "gloss": "shining, leading, pride",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "wands-7",
+   "group": "number",
+   "suit": "wands",
+   "number": 7,
+   "element": "Fire",
+   "sephirah": "Netzach",
+   "decan": {
+    "index": 14,
+    "sign": "Leo",
+    "from": 20,
+    "to": 30,
+    "ruler": "Mars",
+    "dignity": "none"
+   },
+   "name": "Seven of Wands",
+   "title": "Valor",
+   "tone": "favorable",
+   "keywords": [
+    "courage",
+    "resistance",
+    "nerve"
+   ],
+   "meaning": "Opposition is in front of you, and it can be beaten by facing it. Nerve matters more here than advantage.",
+   "shadow": "Defending a position out of stubbornness.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Netzach",
+     "gloss": "desire outrunning judgment",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mars",
+     "gloss": "assertion, contest, force",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Leo",
+     "gloss": "shining, leading, pride",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "wands-8",
+   "group": "number",
+   "suit": "wands",
+   "number": 8,
+   "element": "Fire",
+   "sephirah": "Hod",
+   "decan": {
+    "index": 24,
+    "sign": "Sagittarius",
+    "from": 0,
+    "to": 10,
+    "ruler": "Mercury",
+    "dignity": "detriment"
+   },
+   "name": "Eight of Wands",
+   "title": "Swiftness",
+   "tone": "mixed",
+   "keywords": [
+    "speed",
+    "message",
+    "haste"
+   ],
+   "meaning": "Everything speeds up and news travels fast. Reply, travel or act while the way is open.",
+   "shadow": "Haste that burns out before landing.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Hod",
+     "gloss": "intellect, detail, narrowing",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mercury",
+     "gloss": "communication, trade, travel",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Sagittarius",
+     "gloss": "aiming, ranging, believing",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "wands-9",
+   "group": "number",
+   "suit": "wands",
+   "number": 9,
+   "element": "Fire",
+   "sephirah": "Yesod",
+   "decan": {
+    "index": 25,
+    "sign": "Sagittarius",
+    "from": 10,
+    "to": 20,
+    "ruler": "Moon",
+    "dignity": "none"
+   },
+   "name": "Nine of Wands",
+   "title": "Great Strength",
+   "tone": "favorable",
+   "keywords": [
+    "steady strength",
+    "endurance",
+    "recovery"
+   ],
+   "meaning": "Force that does not waver and can be kept up as long as it is needed. Weakness is driven out.",
+   "shadow": "Rigidity: holding firm after the need has passed.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Yesod",
+     "gloss": "force gathered, nearly solid",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Moon",
+     "gloss": "cycles, dreams, hidden growth",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Sagittarius",
+     "gloss": "aiming, ranging, believing",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a bandaged man on guard, so they read weariness and wariness."
+   ]
+  },
+  {
+   "id": "wands-10",
+   "group": "number",
+   "suit": "wands",
+   "number": 10,
+   "element": "Fire",
+   "sephirah": "Malkuth",
+   "decan": {
+    "index": 26,
+    "sign": "Sagittarius",
+    "from": 20,
+    "to": 30,
+    "ruler": "Saturn",
+    "dignity": "none"
+   },
+   "name": "Ten of Wands",
+   "title": "Oppression",
+   "tone": "difficult",
+   "keywords": [
+    "oppression",
+    "cruelty",
+    "excess force"
+   ],
+   "meaning": "Power presses on people past any good purpose. Whether you hold it or feel it, the force has lost its reason.",
+   "shadow": "Revenge dressed up as strength.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Malkuth",
+     "gloss": "complete, fixed, nowhere further to go",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Saturn",
+     "gloss": "restriction, discipline, duty",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Sagittarius",
+     "gloss": "aiming, ranging, believing",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a man bent under a load, so they read burden and overwork."
+   ]
+  },
+  {
+   "id": "cups-2",
+   "group": "number",
+   "suit": "cups",
+   "number": 2,
+   "element": "Water",
+   "sephirah": "Chokmah",
+   "decan": {
+    "index": 9,
+    "sign": "Cancer",
+    "from": 0,
+    "to": 10,
+    "ruler": "Venus",
+    "dignity": "none"
+   },
+   "name": "Two of Cups",
+   "title": "Love",
+   "tone": "favorable",
+   "keywords": [
+    "love",
+    "harmony",
+    "partnership"
+   ],
+   "meaning": "Two people meet as equals and a bond is made. A happy union and a peaceful home are within reach.",
+   "shadow": "Mistaking intensity for agreement.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Chokmah",
+     "gloss": "first impulse, pure force",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Venus",
+     "gloss": "affection, harmony, nurture",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Cancer",
+     "gloss": "sheltering, belonging",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "cups-3",
+   "group": "number",
+   "suit": "cups",
+   "number": 3,
+   "element": "Water",
+   "sephirah": "Binah",
+   "decan": {
+    "index": 10,
+    "sign": "Cancer",
+    "from": 10,
+    "to": 20,
+    "ruler": "Mercury",
+    "dignity": "none"
+   },
+   "name": "Three of Cups",
+   "title": "Abundance",
+   "tone": "favorable",
+   "keywords": [
+    "hospitality",
+    "plenty",
+    "celebration"
+   ],
+   "meaning": "Good company, good food and an open door. Pleasure grows when it is shared.",
+   "shadow": "Excess, or company used to avoid a quiet truth.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Binah",
+     "gloss": "force given form",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mercury",
+     "gloss": "communication, trade, travel",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Cancer",
+     "gloss": "sheltering, belonging",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "cups-4",
+   "group": "number",
+   "suit": "cups",
+   "number": 4,
+   "element": "Water",
+   "sephirah": "Chesed",
+   "decan": {
+    "index": 11,
+    "sign": "Cancer",
+    "from": 20,
+    "to": 30,
+    "ruler": "Moon",
+    "dignity": "domicile"
+   },
+   "name": "Four of Cups",
+   "title": "Blended Pleasure",
+   "tone": "favorable",
+   "keywords": [
+    "comfort",
+    "luxury",
+    "satisfaction"
+   ],
+   "meaning": "A pleasure is prolonged and well kept. Enjoy it, and notice that something else is mixed in.",
+   "shadow": "Comfort that slowly goes flat.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Chesed",
+     "gloss": "the idea made solid",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Moon",
+     "gloss": "cycles, dreams, hidden growth",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Cancer",
+     "gloss": "sheltering, belonging",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a youth ignoring an offered cup, so they read boredom and withdrawal."
+   ]
+  },
+  {
+   "id": "cups-5",
+   "group": "number",
+   "suit": "cups",
+   "number": 5,
+   "element": "Water",
+   "sephirah": "Geburah",
+   "decan": {
+    "index": 21,
+    "sign": "Scorpio",
+    "from": 0,
+    "to": 10,
+    "ruler": "Mars",
+    "dignity": "domicile"
+   },
+   "name": "Five of Cups",
+   "title": "Loss in Pleasure",
+   "tone": "difficult",
+   "keywords": [
+    "disappointment",
+    "grief",
+    "division"
+   ],
+   "meaning": "Love or friendship lets you down, and people draw apart. Mourn what is lost before deciding what to repair.",
+   "shadow": "Making a home in the regret.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Geburah",
+     "gloss": "limits, cutting back",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mars",
+     "gloss": "assertion, contest, force",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Scorpio",
+     "gloss": "intensity, letting go, power",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "cups-6",
+   "group": "number",
+   "suit": "cups",
+   "number": 6,
+   "element": "Water",
+   "sephirah": "Tiphareth",
+   "decan": {
+    "index": 22,
+    "sign": "Scorpio",
+    "from": 10,
+    "to": 20,
+    "ruler": "Sun",
+    "dignity": "none"
+   },
+   "name": "Six of Cups",
+   "title": "Pleasure",
+   "tone": "favorable",
+   "keywords": [
+    "growth",
+    "well-being",
+    "success"
+   ],
+   "meaning": "A steady increase begins and feels easy. Let it build at its own pace.",
+   "shadow": "Taking the good stretch for granted.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Tiphareth",
+     "gloss": "balance at the center",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Sun",
+     "gloss": "wholeness, vitality, the center",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Scorpio",
+     "gloss": "intensity, letting go, power",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see children sharing flowers, so they read memory and childhood."
+   ]
+  },
+  {
+   "id": "cups-7",
+   "group": "number",
+   "suit": "cups",
+   "number": 7,
+   "element": "Water",
+   "sephirah": "Netzach",
+   "decan": {
+    "index": 23,
+    "sign": "Scorpio",
+    "from": 20,
+    "to": 30,
+    "ruler": "Venus",
+    "dignity": "detriment"
+   },
+   "name": "Seven of Cups",
+   "title": "Illusionary Success",
+   "tone": "difficult",
+   "keywords": [
+    "illusion",
+    "temptation",
+    "false success"
+   ],
+   "meaning": "The goal looks close and is not. Desire is choosing before judgment has looked.",
+   "shadow": "Living in the version that never gets tested.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Netzach",
+     "gloss": "desire outrunning judgment",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Venus",
+     "gloss": "affection, harmony, nurture",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Scorpio",
+     "gloss": "intensity, letting go, power",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "cups-8",
+   "group": "number",
+   "suit": "cups",
+   "number": 8,
+   "element": "Water",
+   "sephirah": "Hod",
+   "decan": {
+    "index": 33,
+    "sign": "Pisces",
+    "from": 0,
+    "to": 10,
+    "ruler": "Saturn",
+    "dignity": "none"
+   },
+   "name": "Eight of Cups",
+   "title": "Abandoned Success",
+   "tone": "difficult",
+   "keywords": [
+    "abandonment",
+    "lost interest",
+    "retreat"
+   ],
+   "meaning": "Something already won is let go before it is enjoyed. Ask whether you are finished with it or only tired.",
+   "shadow": "Throwing away a victory each time the feeling fades.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Hod",
+     "gloss": "intellect, detail, narrowing",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Saturn",
+     "gloss": "restriction, discipline, duty",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Pisces",
+     "gloss": "dissolving, longing, compassion",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a figure walking away at night, so they read a search for something deeper."
+   ]
+  },
+  {
+   "id": "cups-9",
+   "group": "number",
+   "suit": "cups",
+   "number": 9,
+   "element": "Water",
+   "sephirah": "Yesod",
+   "decan": {
+    "index": 34,
+    "sign": "Pisces",
+    "from": 10,
+    "to": 20,
+    "ruler": "Jupiter",
+    "dignity": "domicile"
+   },
+   "name": "Nine of Cups",
+   "title": "Material Happiness",
+   "tone": "favorable",
+   "keywords": [
+    "happiness",
+    "wish granted",
+    "satisfaction"
+   ],
+   "meaning": "You have what you wanted, fully. Enjoy it without apologizing for it.",
+   "shadow": "Smugness, or pleasure that needs an audience.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Yesod",
+     "gloss": "force gathered, nearly solid",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Jupiter",
+     "gloss": "expansion, fortune, fairness",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Pisces",
+     "gloss": "dissolving, longing, compassion",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "cups-10",
+   "group": "number",
+   "suit": "cups",
+   "number": 10,
+   "element": "Water",
+   "sephirah": "Malkuth",
+   "decan": {
+    "index": 35,
+    "sign": "Pisces",
+    "from": 20,
+    "to": 30,
+    "ruler": "Mars",
+    "dignity": "none"
+   },
+   "name": "Ten of Cups",
+   "title": "Perfected Success",
+   "tone": "favorable",
+   "keywords": [
+    "lasting success",
+    "good fortune",
+    "fulfillment"
+   ],
+   "meaning": "Happiness that has settled in and stays. What was hoped for has become ordinary life.",
+   "shadow": "Fearing any change to it.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Malkuth",
+     "gloss": "complete, fixed, nowhere further to go",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mars",
+     "gloss": "assertion, contest, force",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Pisces",
+     "gloss": "dissolving, longing, compassion",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a family under a rainbow, so they read home and belonging."
+   ]
+  },
+  {
+   "id": "swords-2",
+   "group": "number",
+   "suit": "swords",
+   "number": 2,
+   "element": "Air",
+   "sephirah": "Chokmah",
+   "decan": {
+    "index": 18,
+    "sign": "Libra",
+    "from": 0,
+    "to": 10,
+    "ruler": "Moon",
+    "dignity": "none"
+   },
+   "name": "Two of Swords",
+   "title": "Peace Restored",
+   "tone": "favorable",
+   "keywords": [
+    "truce",
+    "reconciliation",
+    "peace"
+   ],
+   "meaning": "A quarrel is mended, or at least set down. Two sides are held level and can speak again.",
+   "shadow": "Peace kept by refusing to look.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Chokmah",
+     "gloss": "first impulse, pure force",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Moon",
+     "gloss": "cycles, dreams, hidden growth",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Libra",
+     "gloss": "weighing, relating",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "swords-3",
+   "group": "number",
+   "suit": "swords",
+   "number": 3,
+   "element": "Air",
+   "sephirah": "Binah",
+   "decan": {
+    "index": 19,
+    "sign": "Libra",
+    "from": 10,
+    "to": 20,
+    "ruler": "Saturn",
+    "dignity": "exaltation"
+   },
+   "name": "Three of Swords",
+   "title": "Sorrow",
+   "tone": "difficult",
+   "keywords": [
+    "sorrow",
+    "separation",
+    "hard truth"
+   ],
+   "meaning": "Understanding arrives and it hurts. Something that was joined is divided.",
+   "shadow": "Going back over the wound to keep it open.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Binah",
+     "gloss": "force given form",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Saturn",
+     "gloss": "restriction, discipline, duty",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Libra",
+     "gloss": "weighing, relating",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "swords-4",
+   "group": "number",
+   "suit": "swords",
+   "number": 4,
+   "element": "Air",
+   "sephirah": "Chesed",
+   "decan": {
+    "index": 20,
+    "sign": "Libra",
+    "from": 20,
+    "to": 30,
+    "ruler": "Jupiter",
+    "dignity": "none"
+   },
+   "name": "Four of Swords",
+   "title": "Rest from Strife",
+   "tone": "favorable",
+   "keywords": [
+    "rest",
+    "recovery",
+    "relief"
+   ],
+   "meaning": "Sickness, worry or conflict eases. Peace holds after the struggle, so use it to heal.",
+   "shadow": "Withdrawal that outlasts the need for it.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Chesed",
+     "gloss": "the idea made solid",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Jupiter",
+     "gloss": "expansion, fortune, fairness",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Libra",
+     "gloss": "weighing, relating",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "swords-5",
+   "group": "number",
+   "suit": "swords",
+   "number": 5,
+   "element": "Air",
+   "sephirah": "Geburah",
+   "decan": {
+    "index": 30,
+    "sign": "Aquarius",
+    "from": 0,
+    "to": 10,
+    "ruler": "Venus",
+    "dignity": "none"
+   },
+   "name": "Five of Swords",
+   "title": "Defeat",
+   "tone": "difficult",
+   "keywords": [
+    "defeat",
+    "failure",
+    "lost standing"
+   ],
+   "meaning": "The contest is lost, and some authority or position goes with it. Ask what is still worth defending.",
+   "shadow": "Losing the person as well as the argument.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Geburah",
+     "gloss": "limits, cutting back",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Venus",
+     "gloss": "affection, harmony, nurture",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Aquarius",
+     "gloss": "principle, detachment, the group",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "swords-6",
+   "group": "number",
+   "suit": "swords",
+   "number": 6,
+   "element": "Air",
+   "sephirah": "Tiphareth",
+   "decan": {
+    "index": 31,
+    "sign": "Aquarius",
+    "from": 10,
+    "to": 20,
+    "ruler": "Mercury",
+    "dignity": "none"
+   },
+   "name": "Six of Swords",
+   "title": "Earned Success",
+   "tone": "favorable",
+   "keywords": [
+    "earned success",
+    "passage",
+    "progress"
+   ],
+   "meaning": "Hard work with the mind gets its reward. The way is clear, and a journey goes safely.",
+   "shadow": "Taking the same trouble along.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Tiphareth",
+     "gloss": "balance at the center",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mercury",
+     "gloss": "communication, trade, travel",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Aquarius",
+     "gloss": "principle, detachment, the group",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "swords-7",
+   "group": "number",
+   "suit": "swords",
+   "number": 7,
+   "element": "Air",
+   "sephirah": "Netzach",
+   "decan": {
+    "index": 32,
+    "sign": "Aquarius",
+    "from": 20,
+    "to": 30,
+    "ruler": "Moon",
+    "dignity": "none"
+   },
+   "name": "Seven of Swords",
+   "title": "Unstable Effort",
+   "tone": "difficult",
+   "keywords": [
+    "wavering",
+    "giving up",
+    "near miss"
+   ],
+   "meaning": "The effort stops just short of winning. Something unsteady in the plan or the will lets it go.",
+   "shadow": "Quitting early and calling it strategy.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Netzach",
+     "gloss": "desire outrunning judgment",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Moon",
+     "gloss": "cycles, dreams, hidden growth",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Aquarius",
+     "gloss": "principle, detachment, the group",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a man slipping off with stolen swords, so they read deceit and cunning."
+   ]
+  },
+  {
+   "id": "swords-8",
+   "group": "number",
+   "suit": "swords",
+   "number": 8,
+   "element": "Air",
+   "sephirah": "Hod",
+   "decan": {
+    "index": 6,
+    "sign": "Gemini",
+    "from": 0,
+    "to": 10,
+    "ruler": "Jupiter",
+    "dignity": "detriment"
+   },
+   "name": "Eight of Swords",
+   "title": "Shortened Force",
+   "tone": "difficult",
+   "keywords": [
+    "restriction",
+    "petty detail",
+    "confinement"
+   ],
+   "meaning": "Boxed in, largely by small things that take all the attention. Find the one restriction that matters.",
+   "shadow": "Using helplessness as an excuse.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Hod",
+     "gloss": "intellect, detail, narrowing",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Jupiter",
+     "gloss": "expansion, fortune, fairness",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Gemini",
+     "gloss": "splitting, comparing, talking",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "swords-9",
+   "group": "number",
+   "suit": "swords",
+   "number": 9,
+   "element": "Air",
+   "sephirah": "Yesod",
+   "decan": {
+    "index": 7,
+    "sign": "Gemini",
+    "from": 10,
+    "to": 20,
+    "ruler": "Mars",
+    "dignity": "none"
+   },
+   "name": "Nine of Swords",
+   "title": "Despair and Cruelty",
+   "tone": "difficult",
+   "keywords": [
+    "despair",
+    "cruelty",
+    "anxiety"
+   ],
+   "meaning": "The mind turns to torment, whether from others or from itself. Say the fear aloud to someone, because it shrinks in company.",
+   "shadow": "Passing the cruelty along.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Yesod",
+     "gloss": "force gathered, nearly solid",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mars",
+     "gloss": "assertion, contest, force",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Gemini",
+     "gloss": "splitting, comparing, talking",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "swords-10",
+   "group": "number",
+   "suit": "swords",
+   "number": 10,
+   "element": "Air",
+   "sephirah": "Malkuth",
+   "decan": {
+    "index": 8,
+    "sign": "Gemini",
+    "from": 20,
+    "to": 30,
+    "ruler": "Sun",
+    "dignity": "none"
+   },
+   "name": "Ten of Swords",
+   "title": "Ruin",
+   "tone": "difficult",
+   "keywords": [
+    "ruin",
+    "disruption",
+    "final defeat"
+   ],
+   "meaning": "The plan is broken and this contest is over. What has ended can now be left.",
+   "shadow": "Dramatizing the fall.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Malkuth",
+     "gloss": "complete, fixed, nowhere further to go",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Sun",
+     "gloss": "wholeness, vitality, the center",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Gemini",
+     "gloss": "splitting, comparing, talking",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "pentacles-2",
+   "group": "number",
+   "suit": "pentacles",
+   "number": 2,
+   "element": "Earth",
+   "sephirah": "Chokmah",
+   "decan": {
+    "index": 27,
+    "sign": "Capricorn",
+    "from": 0,
+    "to": 10,
+    "ruler": "Jupiter",
+    "dignity": "fall"
+   },
+   "name": "Two of Pentacles",
+   "title": "Harmonious Change",
+   "tone": "favorable",
+   "keywords": [
+    "pleasant change",
+    "travel",
+    "visit"
+   ],
+   "meaning": "Circumstances shift in a way you can enjoy. Go somewhere, or let someone come to you.",
+   "shadow": "Being busy in place of choosing.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Chokmah",
+     "gloss": "first impulse, pure force",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Jupiter",
+     "gloss": "expansion, fortune, fairness",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Capricorn",
+     "gloss": "climbing, structure, ambition",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a man juggling two coins, so they read balancing demands."
+   ]
+  },
+  {
+   "id": "pentacles-3",
+   "group": "number",
+   "suit": "pentacles",
+   "number": 3,
+   "element": "Earth",
+   "sephirah": "Binah",
+   "decan": {
+    "index": 28,
+    "sign": "Capricorn",
+    "from": 10,
+    "to": 20,
+    "ruler": "Mars",
+    "dignity": "exaltation"
+   },
+   "name": "Three of Pentacles",
+   "title": "Material Works",
+   "tone": "favorable",
+   "keywords": [
+    "work",
+    "business",
+    "agreement"
+   ],
+   "meaning": "Effort turns into something practical: a job, a deal, a thing built. The transaction goes through.",
+   "shadow": "Work done only for show.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Binah",
+     "gloss": "force given form",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mars",
+     "gloss": "assertion, contest, force",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Capricorn",
+     "gloss": "climbing, structure, ambition",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a craftsman at work in a church, so they read teamwork and skill."
+   ]
+  },
+  {
+   "id": "pentacles-4",
+   "group": "number",
+   "suit": "pentacles",
+   "number": 4,
+   "element": "Earth",
+   "sephirah": "Chesed",
+   "decan": {
+    "index": 29,
+    "sign": "Capricorn",
+    "from": 20,
+    "to": 30,
+    "ruler": "Sun",
+    "dignity": "none"
+   },
+   "name": "Four of Pentacles",
+   "title": "Earthly Power",
+   "tone": "favorable",
+   "keywords": [
+    "gain",
+    "gift",
+    "influence"
+   ],
+   "meaning": "Money or standing comes into your hands, and with it some power to act. Hold it well.",
+   "shadow": "Gripping so hard that nothing new can enter.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Chesed",
+     "gloss": "the idea made solid",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Sun",
+     "gloss": "wholeness, vitality, the center",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Capricorn",
+     "gloss": "climbing, structure, ambition",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a man clutching his coins, so they read possessiveness."
+   ]
+  },
+  {
+   "id": "pentacles-5",
+   "group": "number",
+   "suit": "pentacles",
+   "number": 5,
+   "element": "Earth",
+   "sephirah": "Geburah",
+   "decan": {
+    "index": 3,
+    "sign": "Taurus",
+    "from": 0,
+    "to": 10,
+    "ruler": "Mercury",
+    "dignity": "none"
+   },
+   "name": "Five of Pentacles",
+   "title": "Material Trouble",
+   "tone": "difficult",
+   "keywords": [
+    "hardship",
+    "worry",
+    "loss of work"
+   ],
+   "meaning": "Money or employment is under strain. Help may be nearer than it looks, and asking is allowed.",
+   "shadow": "Letting worry take the place of a plan.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Geburah",
+     "gloss": "limits, cutting back",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mercury",
+     "gloss": "communication, trade, travel",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Taurus",
+     "gloss": "holding, building, enjoying",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "pentacles-6",
+   "group": "number",
+   "suit": "pentacles",
+   "number": 6,
+   "element": "Earth",
+   "sephirah": "Tiphareth",
+   "decan": {
+    "index": 4,
+    "sign": "Taurus",
+    "from": 10,
+    "to": 20,
+    "ruler": "Moon",
+    "dignity": "exaltation"
+   },
+   "name": "Six of Pentacles",
+   "title": "Material Success",
+   "tone": "favorable",
+   "keywords": [
+    "prosperity",
+    "business",
+    "success"
+   ],
+   "meaning": "Material matters go well and the results can be counted. It is a good time to trade, invest or give.",
+   "shadow": "Measuring everything by the ledger.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Tiphareth",
+     "gloss": "balance at the center",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Moon",
+     "gloss": "cycles, dreams, hidden growth",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Taurus",
+     "gloss": "holding, building, enjoying",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a merchant giving to beggars, so they read charity and exchange."
+   ]
+  },
+  {
+   "id": "pentacles-7",
+   "group": "number",
+   "suit": "pentacles",
+   "number": 7,
+   "element": "Earth",
+   "sephirah": "Netzach",
+   "decan": {
+    "index": 5,
+    "sign": "Taurus",
+    "from": 20,
+    "to": 30,
+    "ruler": "Saturn",
+    "dignity": "none"
+   },
+   "name": "Seven of Pentacles",
+   "title": "Success Unfulfilled",
+   "tone": "difficult",
+   "keywords": [
+    "poor return",
+    "delay",
+    "doubt"
+   ],
+   "meaning": "Much labor brings little gain. Judge honestly whether to keep tending this or stop.",
+   "shadow": "Pouring in more because of what is already spent.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Netzach",
+     "gloss": "desire outrunning judgment",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Saturn",
+     "gloss": "restriction, discipline, duty",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Taurus",
+     "gloss": "holding, building, enjoying",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a gardener studying his vine, so they read patience."
+   ]
+  },
+  {
+   "id": "pentacles-8",
+   "group": "number",
+   "suit": "pentacles",
+   "number": 8,
+   "element": "Earth",
+   "sephirah": "Hod",
+   "decan": {
+    "index": 15,
+    "sign": "Virgo",
+    "from": 0,
+    "to": 10,
+    "ruler": "Sun",
+    "dignity": "none"
+   },
+   "name": "Eight of Pentacles",
+   "title": "Prudence",
+   "tone": "favorable",
+   "keywords": [
+    "prudence",
+    "care",
+    "thrift"
+   ],
+   "meaning": "Handle money and materials carefully, one small thing at a time. Something of value may turn up on close inspection.",
+   "shadow": "Saving pennies and missing the whole.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Hod",
+     "gloss": "intellect, detail, narrowing",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Sun",
+     "gloss": "wholeness, vitality, the center",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Virgo",
+     "gloss": "sorting, refining, serving",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a craftsman carving coin after coin, so they read practice and mastery."
+   ]
+  },
+  {
+   "id": "pentacles-9",
+   "group": "number",
+   "suit": "pentacles",
+   "number": 9,
+   "element": "Earth",
+   "sephirah": "Yesod",
+   "decan": {
+    "index": 16,
+    "sign": "Virgo",
+    "from": 10,
+    "to": 20,
+    "ruler": "Venus",
+    "dignity": "fall"
+   },
+   "name": "Nine of Pentacles",
+   "title": "Material Gain",
+   "tone": "favorable",
+   "keywords": [
+    "gain",
+    "inheritance",
+    "comfort"
+   ],
+   "meaning": "Goods and possessions increase, through your own care or by coming down to you.",
+   "shadow": "Letting what you own decide where you go.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Yesod",
+     "gloss": "force gathered, nearly solid",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Venus",
+     "gloss": "affection, harmony, nurture",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Virgo",
+     "gloss": "sorting, refining, serving",
+     "pattern": "decans"
+    }
+   ],
+   "variants": [
+    "Readers who go by the Rider-Waite picture see a woman at ease in her garden, so they read self-reliance."
+   ]
+  },
+  {
+   "id": "pentacles-10",
+   "group": "number",
+   "suit": "pentacles",
+   "number": 10,
+   "element": "Earth",
+   "sephirah": "Malkuth",
+   "decan": {
+    "index": 17,
+    "sign": "Virgo",
+    "from": 20,
+    "to": 30,
+    "ruler": "Mercury",
+    "dignity": "domicile"
+   },
+   "name": "Ten of Pentacles",
+   "title": "Wealth",
+   "tone": "favorable",
+   "keywords": [
+    "wealth",
+    "prosperity",
+    "legacy"
+   ],
+   "meaning": "Money matters succeed at full size. There is enough to last and to pass on.",
+   "shadow": "Treating people as part of the estate.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    },
+    {
+     "kind": "sephirah",
+     "value": "Malkuth",
+     "gloss": "complete, fixed, nowhere further to go",
+     "pattern": "sephiroth"
+    },
+    {
+     "kind": "planet",
+     "value": "Mercury",
+     "gloss": "communication, trade, travel",
+     "pattern": "decans"
+    },
+    {
+     "kind": "sign",
+     "value": "Virgo",
+     "gloss": "sorting, refining, serving",
+     "pattern": "decans"
+    }
+   ]
+  },
+  {
+   "id": "wands-king",
+   "group": "court",
+   "suit": "wands",
+   "rank": "king",
+   "element": "Fire",
+   "rankElement": "Fire",
+   "pair": "Fire of Fire",
+   "letter": "Yod",
+   "arc": {
+    "from": {
+     "sign": "Scorpio",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Sagittarius",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "cups-7",
+    "wands-8",
+    "wands-9"
+   ],
+   "name": "King of Wands",
+   "keywords": [
+    "swift",
+    "proud",
+    "impulsive"
+   ],
+   "meaning": "Someone who acts at once and expects others to follow. Brilliant at starting and hard to predict, with little patience for upkeep.",
+   "shadow": "Cruel or intolerant when opposed.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Matched by rank, as in Portable Magic. Others match by picture, which trades the King and Knight, because the Golden Dawn figure on horseback is the one given fire."
+   ]
+  },
+  {
+   "id": "wands-queen",
+   "group": "court",
+   "suit": "wands",
+   "rank": "queen",
+   "element": "Fire",
+   "rankElement": "Water",
+   "pair": "Water of Fire",
+   "letter": "Heh",
+   "arc": {
+    "from": {
+     "sign": "Pisces",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Aries",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "cups-10",
+    "wands-2",
+    "wands-3"
+   ],
+   "name": "Queen of Wands",
+   "keywords": [
+    "calm",
+    "generous",
+    "persistent"
+   ],
+   "meaning": "Someone with quiet authority who adapts without giving way. Warm to people, and short with contradiction.",
+   "shadow": "Stubborn, and slow to forgive defiance.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    }
+   ]
+  },
+  {
+   "id": "wands-knight",
+   "group": "court",
+   "suit": "wands",
+   "rank": "knight",
+   "element": "Fire",
+   "rankElement": "Air",
+   "pair": "Air of Fire",
+   "letter": "Vav",
+   "arc": {
+    "from": {
+     "sign": "Cancer",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Leo",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "cups-4",
+    "wands-5",
+    "wands-6"
+   ],
+   "name": "Knight of Wands",
+   "keywords": [
+    "generous",
+    "romantic",
+    "opinionated"
+   ],
+   "meaning": "Someone honorable and lively who loves a cause, a joke and an argument. Often acts before thinking.",
+   "shadow": "Boastful, and gone before the dull part.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Matched by rank, as in Portable Magic. Others match by picture, which trades the King and Knight, because the Golden Dawn figure on horseback is the one given fire."
+   ]
+  },
+  {
+   "id": "wands-page",
+   "group": "court",
+   "suit": "wands",
+   "rank": "page",
+   "element": "Fire",
+   "rankElement": "Earth",
+   "pair": "Earth of Fire",
+   "letter": "Heh (final)",
+   "quadrant": [
+    "Cancer",
+    "Leo",
+    "Virgo"
+   ],
+   "name": "Page of Wands",
+   "keywords": [
+    "enthusiastic",
+    "daring",
+    "forceful"
+   ],
+   "meaning": "Someone young, or young at this, who throws everything into it. Bold to the point of reckless.",
+   "shadow": "Dramatic and shallow, with no staying power.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "suits"
+    }
+   ]
+  },
+  {
+   "id": "cups-king",
+   "group": "court",
+   "suit": "cups",
+   "rank": "king",
+   "element": "Water",
+   "rankElement": "Fire",
+   "pair": "Fire of Water",
+   "letter": "Yod",
+   "arc": {
+    "from": {
+     "sign": "Aquarius",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Pisces",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "swords-7",
+    "cups-8",
+    "cups-9"
+   ],
+   "name": "King of Cups",
+   "keywords": [
+    "graceful",
+    "easygoing",
+    "sensitive"
+   ],
+   "meaning": "Someone who responds quickly and gracefully to the mood of a room. Enthusiasm comes easily and does not last.",
+   "shadow": "Untruthful, self-indulgent or indifferent.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Matched by rank, as in Portable Magic. Others match by picture, which trades the King and Knight, because the Golden Dawn figure on horseback is the one given fire."
+   ]
+  },
+  {
+   "id": "cups-queen",
+   "group": "court",
+   "suit": "cups",
+   "rank": "queen",
+   "element": "Water",
+   "rankElement": "Water",
+   "pair": "Water of Water",
+   "letter": "Heh",
+   "arc": {
+    "from": {
+     "sign": "Gemini",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Cancer",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "swords-10",
+    "cups-2",
+    "cups-3"
+   ],
+   "name": "Queen of Cups",
+   "keywords": [
+    "tranquil",
+    "dreamy",
+    "receptive"
+   ],
+   "meaning": "Someone patient who reflects back what others feel. People meet themselves in that calm.",
+   "shadow": "Swayed by poor advice or the wrong company.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    }
+   ]
+  },
+  {
+   "id": "cups-knight",
+   "group": "court",
+   "suit": "cups",
+   "rank": "knight",
+   "element": "Water",
+   "rankElement": "Air",
+   "pair": "Air of Water",
+   "letter": "Vav",
+   "arc": {
+    "from": {
+     "sign": "Libra",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Scorpio",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "swords-4",
+    "cups-5",
+    "cups-6"
+   ],
+   "name": "Knight of Cups",
+   "keywords": [
+    "subtle",
+    "artistic",
+    "secretive"
+   ],
+   "meaning": "Someone calm on the surface with strong passion below. Imaginative, and determined to reach the goal.",
+   "shadow": "Ruthless, with little conscience about how.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Matched by rank, as in Portable Magic. Others match by picture, which trades the King and Knight, because the Golden Dawn figure on horseback is the one given fire."
+   ]
+  },
+  {
+   "id": "cups-page",
+   "group": "court",
+   "suit": "cups",
+   "rank": "page",
+   "element": "Water",
+   "rankElement": "Earth",
+   "pair": "Earth of Water",
+   "letter": "Heh (final)",
+   "quadrant": [
+    "Libra",
+    "Scorpio",
+    "Sagittarius"
+   ],
+   "name": "Page of Cups",
+   "keywords": [
+    "gentle",
+    "kind",
+    "dependable"
+   ],
+   "meaning": "Someone young and tender who can be counted on when a friend is in need.",
+   "shadow": "Lost in daydream, or leaning too hard on others.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Portable Magic prints Aries to Cancer here, trading places with the Page of Pentacles. Book T puts each Page above the fixed sign of its own element, which gives the signs shown."
+   ]
+  },
+  {
+   "id": "swords-king",
+   "group": "court",
+   "suit": "swords",
+   "rank": "king",
+   "element": "Air",
+   "rankElement": "Fire",
+   "pair": "Fire of Air",
+   "letter": "Yod",
+   "arc": {
+    "from": {
+     "sign": "Taurus",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Gemini",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "pentacles-7",
+    "swords-8",
+    "swords-9"
+   ],
+   "name": "King of Swords",
+   "keywords": [
+    "clever",
+    "active",
+    "courageous"
+   ],
+   "meaning": "Someone skilled and quick who sees an opening and takes it. Often inspired, always in motion.",
+   "shadow": "Energy spent on futile efforts, then indecision.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Matched by rank, as in Portable Magic. Others match by picture, which trades the King and Knight, because the Golden Dawn figure on horseback is the one given fire."
+   ]
+  },
+  {
+   "id": "swords-queen",
+   "group": "court",
+   "suit": "swords",
+   "rank": "queen",
+   "element": "Air",
+   "rankElement": "Water",
+   "pair": "Water of Air",
+   "letter": "Heh",
+   "arc": {
+    "from": {
+     "sign": "Virgo",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Libra",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "pentacles-10",
+    "swords-2",
+    "swords-3"
+   ],
+   "name": "Queen of Swords",
+   "keywords": [
+    "observant",
+    "fair",
+    "independent"
+   ],
+   "meaning": "Someone confident who sees clearly and reports it honestly. Graceful, and nobody’s fool.",
+   "shadow": "Sly and unfeeling, with charm used to deceive.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    }
+   ]
+  },
+  {
+   "id": "swords-knight",
+   "group": "court",
+   "suit": "swords",
+   "rank": "knight",
+   "element": "Air",
+   "rankElement": "Air",
+   "pair": "Air of Air",
+   "letter": "Vav",
+   "arc": {
+    "from": {
+     "sign": "Capricorn",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Aquarius",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "pentacles-4",
+    "swords-5",
+    "swords-6"
+   ],
+   "name": "Knight of Swords",
+   "keywords": [
+    "idealistic",
+    "intellectual",
+    "inventive"
+   ],
+   "meaning": "Someone who lives among ideas and is full of plans. Clever and rational, though rarely settled.",
+   "shadow": "Following fads, or arguing for its own sake.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Matched by rank, as in Portable Magic. Others match by picture, which trades the King and Knight, because the Golden Dawn figure on horseback is the one given fire."
+   ]
+  },
+  {
+   "id": "swords-page",
+   "group": "court",
+   "suit": "swords",
+   "rank": "page",
+   "element": "Air",
+   "rankElement": "Earth",
+   "pair": "Earth of Air",
+   "letter": "Heh (final)",
+   "quadrant": [
+    "Capricorn",
+    "Aquarius",
+    "Pisces"
+   ],
+   "name": "Page of Swords",
+   "keywords": [
+    "practical",
+    "firm",
+    "determined"
+   ],
+   "meaning": "Someone young with a stern streak who handles real affairs with skill.",
+   "shadow": "Unfocused or underhanded when the task gets too big.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "suits"
+    }
+   ]
+  },
+  {
+   "id": "pentacles-king",
+   "group": "court",
+   "suit": "pentacles",
+   "rank": "king",
+   "element": "Earth",
+   "rankElement": "Fire",
+   "pair": "Fire of Earth",
+   "letter": "Yod",
+   "arc": {
+    "from": {
+     "sign": "Leo",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Virgo",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "wands-7",
+    "pentacles-8",
+    "pentacles-9"
+   ],
+   "name": "King of Pentacles",
+   "keywords": [
+    "patient",
+    "hardworking",
+    "slow"
+   ],
+   "meaning": "Someone heavy to move and impossible to stop. Endless determination in practical matters, and little sparkle.",
+   "shadow": "Petty, and resentful of what others achieve.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Fire",
+     "gloss": "will, rule, initiative",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Matched by rank, as in Portable Magic. Others match by picture, which trades the King and Knight, because the Golden Dawn figure on horseback is the one given fire."
+   ]
+  },
+  {
+   "id": "pentacles-queen",
+   "group": "court",
+   "suit": "pentacles",
+   "rank": "queen",
+   "element": "Earth",
+   "rankElement": "Water",
+   "pair": "Water of Earth",
+   "letter": "Heh",
+   "arc": {
+    "from": {
+     "sign": "Sagittarius",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Capricorn",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "wands-10",
+    "pentacles-2",
+    "pentacles-3"
+   ],
+   "name": "Queen of Pentacles",
+   "keywords": [
+    "affectionate",
+    "sensible",
+    "down to earth"
+   ],
+   "meaning": "Someone big-hearted with good instincts and a practical answer. Makes any place livable.",
+   "shadow": "Overindulgence, or serving others past good sense.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Water",
+     "gloss": "love, feeling, reflection",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    }
+   ]
+  },
+  {
+   "id": "pentacles-knight",
+   "group": "court",
+   "suit": "pentacles",
+   "rank": "knight",
+   "element": "Earth",
+   "rankElement": "Air",
+   "pair": "Air of Earth",
+   "letter": "Vav",
+   "arc": {
+    "from": {
+     "sign": "Aries",
+     "degree": 20
+    },
+    "to": {
+     "sign": "Taurus",
+     "degree": 20
+    }
+   },
+   "covers": [
+    "wands-4",
+    "pentacles-5",
+    "pentacles-6"
+   ],
+   "name": "Knight of Pentacles",
+   "keywords": [
+    "reliable",
+    "thoughtful",
+    "cautious"
+   ],
+   "meaning": "Someone who thinks it through, then does it properly. Slow to anger and built to last.",
+   "shadow": "Unfeeling, and scornful of anything not practical.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Air",
+     "gloss": "thought, analysis, conflict",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Matched by rank, as in Portable Magic. Others match by picture, which trades the King and Knight, because the Golden Dawn figure on horseback is the one given fire."
+   ]
+  },
+  {
+   "id": "pentacles-page",
+   "group": "court",
+   "suit": "pentacles",
+   "rank": "page",
+   "element": "Earth",
+   "rankElement": "Earth",
+   "pair": "Earth of Earth",
+   "letter": "Heh (final)",
+   "quadrant": [
+    "Aries",
+    "Taurus",
+    "Gemini"
+   ],
+   "name": "Page of Pentacles",
+   "keywords": [
+    "quiet",
+    "strong",
+    "loyal"
+   ],
+   "meaning": "Someone young with an inner steadiness, who is brave, patient and good at helping things grow.",
+   "shadow": "Wasteful, or carried to excess.",
+   "parts": [
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "courts"
+    },
+    {
+     "kind": "element",
+     "value": "Earth",
+     "gloss": "body, labor, material gain",
+     "pattern": "suits"
+    }
+   ],
+   "variants": [
+    "Portable Magic prints Libra to Capricorn here, trading places with the Page of Cups. Book T puts each Page above the fixed sign of its own element, which gives the signs shown."
+   ]
+  }
+ ],
+ "sources": {
+  "greer": {
+   "title": "Mary K. Greer, Eden Gray’s Fool’s Journey",
+   "url": "https://marykgreer.com/2008/03/27/eden-grays-fools-journey/"
+  },
+  "pollack": {
+   "title": "Rachel Pollack, Seventy-Eight Degrees of Wisdom, as cited by Tarot Elements",
+   "url": "https://tarotelements.com/journey-through-the-major-arcana/"
+  },
+  "dummett": {
+   "title": "Michael Dummett’s three segments, summarized by Pre-Gebelin Tarot History",
+   "url": "https://pre-gebelin.blogspot.com/2007/11/three-regional-traditions.html"
+  },
+  "two-wander": {
+   "title": "Two Wander, Horizontal and Vertical Lines of the Major Arcana",
+   "url": "https://www.twowander.com/blog/horizontal-vertical-lines-of-tarot-major-arcana"
+  },
+  "hermits-mirror": {
+   "title": "Hermit’s Mirror, Pythagorean vs Septenary",
+   "url": "https://www.hermitsmirror.com/musings/tarot-numerology-pythagorean-vs-septenary"
+  },
+  "jack-of-wands": {
+   "title": "Jack Chanek, The Septenaries of the Major Arcana",
+   "url": "https://jackofwandstarot.wordpress.com/2017/01/23/the-septenaries-of-the-major-arcana/"
+  },
+  "tyson": {
+   "title": "Donald Tyson, Portable Magic (Llewellyn, 2006)",
+   "note": "In copyright. Facts checked against it; no text copied."
+  },
+  "book-t": {
+   "title": "Book T, as printed in The Equinox I:8 (1912)",
+   "url": "https://sacred-texts.com/oto/lib78.htm"
+  },
+  "cipher": {
+   "title": "The Cipher Manuscript, transcribed by J. S. Kupperman",
+   "url": "https://www.tarrdaniel.com/documents/Thelemagick/gd/publication/english/Cipher_Manuscript.html"
+  },
+  "gurney": {
+   "title": "Joseph Gurney, The Tarot of the Golden Dawn (Journal of the Western Mystery Tradition)",
+   "url": "http://www.jwmt.org/v2n17/gurney.html"
+  },
+  "sy-wiki": {
+   "title": "Sefer Yetzirah (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Sefer_Yetzirah"
+  },
+  "sy-planets": {
+   "title": "Planetary attributions in the Sepher Yetsira, compared",
+   "url": "https://psyche.com/psyche/yetsira/sy_planetaryattributions.html"
+  },
+  "zodiac": {
+   "title": "Zodiac (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Zodiac"
+  },
+  "empedocles": {
+   "title": "Empedocles (Stanford Encyclopedia of Philosophy)",
+   "url": "https://plato.stanford.edu/ENTRIES/empedocles/"
+  },
+  "occultation": {
+   "title": "Occultation (Into Mystery)",
+   "url": "https://intomystery.substack.com/p/occultation"
+  },
+  "papus-juggler": {
+   "title": "Papus, The Tarot of the Bohemians: The Juggler",
+   "url": "https://sacred-texts.com/book/the-tarot-of-the-bohemians/1-the-juggler"
+  },
+  "papus-minor": {
+   "title": "Papus, The Tarot of the Bohemians: Key to the Minor Arcana",
+   "url": "https://sacred-texts.com/book/the-tarot-of-the-bohemians/chapter-v-the-key-to-the-minor-arcana"
+  },
+  "english-occult": {
+   "title": "English occult tarot, 1880 to 1940 (Tarot Heritage)",
+   "url": "https://tarot-heritage.com/history-4/english-occult-tarot-1880-1940/"
+  },
+  "tree-wiki": {
+   "title": "Tree of life, Kabbalah (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Tree_of_life_(Kabbalah)"
+  },
+  "decan-wiki": {
+   "title": "Decan (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Decan"
+  },
+  "sciam": {
+   "title": "Decoding the Star Charts of Ancient Egypt (Scientific American)",
+   "url": "https://www.scientificamerican.com/article/decoding-the-star-charts-of-ancient-egypt/"
+  },
+  "dykes": {
+   "title": "Benjamin Dykes on the decans",
+   "url": "https://www.daneel.franken.de/tarot/libert/decans/Benjamin%20Dykes,%20Medieval%20Astrologer.html"
+  },
+  "pages": {
+   "title": "Joy Vernon, Astrology of the Tarot Pages",
+   "url": "https://joyvernon.com/qa-with-joy-astrology-of-the-tarot-pages/"
+  }
+ }
+}

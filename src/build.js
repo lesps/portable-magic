@@ -1,0 +1,63 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { deck } from './derive.js';
+import { ELEMENTS, SIGN_INFO, PLANETS, SEPHIROTH } from './patterns.js';
+import { GROUPS, SOURCES } from './groups.js';
+import { toneOf } from './tone.js';
+
+const here = f => new URL(f, import.meta.url);
+const text = Object.fromEntries(readFileSync(here('meanings.txt'), 'utf8').trim().split('\n').map(l => {
+  const [id, keywords, meaning, shadow] = l.split('|');
+  return [id, { keywords: keywords.split(', '), meaning, shadow }];
+}));
+const titles = Object.fromEntries(readFileSync(here('titles.txt'), 'utf8').trim().split('\n').map(l => l.split('|')));
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const WORDS = ['', 'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const gloss = { element: v => ELEMENTS[v].gloss, sign: v => SIGN_INFO[v].gloss, planet: v => PLANETS[v].gloss, sephirah: v => SEPHIROTH.find(s => s.name === v).gloss };
+const part = (kind, value, pattern) => ({ kind, value, gloss: gloss[kind](value), pattern });
+
+function parts(c) {
+  if (c.group === 'trump') return [part(c.kind, c.value, `${c.class}s`)]; // the journey place is stored as c.journey
+  const suit = part('element', c.element, 'suits');
+  if (c.group === 'ace') return [suit, part('sephirah', c.sephirah, 'sephiroth')];
+  if (c.group === 'court') return [part('element', c.rankElement, 'courts'), suit];
+  return [suit, part('sephirah', c.sephirah, 'sephiroth'), part('planet', c.decan.ruler, 'decans'), part('sign', c.decan.sign, 'decans')];
+}
+
+const pictures = Object.fromEntries(readFileSync(here('pictures.txt'), 'utf8').trim().split('\n').map(l => l.split('|')));
+
+// Every place where the sources disagree is stored with the card, never silently resolved.
+const VARIANTS = {
+  strength: { note: 'Older decks number this card 11 and Justice 8. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the Order column to the Power column.' },
+  justice: { note: 'Older decks number this card 8 and Strength 11. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the Power column to the Order column.' },
+  world: { note: 'Some Golden Dawn papers also give this card the element earth.' },
+  star: { note: 'Crowley trades the Hebrew letters of The Star and The Emperor.' },
+  emperor: { note: 'Crowley trades the Hebrew letters of The Star and The Emperor.' },
+  'cups-page': { note: 'Portable Magic prints Aries to Cancer here, trading places with the Page of Pentacles. Book T puts each Page above the fixed sign of its own element, which gives the signs shown.' },
+  'pentacles-page': { note: 'Portable Magic prints Libra to Capricorn here, trading places with the Page of Cups. Book T puts each Page above the fixed sign of its own element, which gives the signs shown.' },
+};
+const COURT_NOTE = 'Matched by rank, as in Portable Magic. Others match by picture, which trades the King and Knight, because the Golden Dawn figure on horseback is the one given fire.';
+
+const cards = deck().map(c => {
+  const name = c.name ?? `${c.rank ? cap(c.rank) : WORDS[c.number]} of ${cap(c.suit)}`;
+  const variants = [...(pictures[c.id] ? [`Readers who go by the Rider-Waite picture see ${pictures[c.id]}.`] : []), ...(VARIANTS[c.id] ? [VARIANTS[c.id].note] : []), ...(['king', 'knight'].includes(c.rank) ? [COURT_NOTE] : [])];
+  return { ...c, name, ...(titles[c.id] && { title: titles[c.id], tone: toneOf(c) }), ...text[c.id], parts: parts(c), ...(variants.length && { variants }) };
+});
+const data = { version: 1, system: 'golden-dawn', patterns: GROUPS, elements: ELEMENTS, signs: SIGN_INFO, planets: PLANETS, sephiroth: SEPHIROTH, cards, sources: SOURCES };
+
+const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'data/tarot.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+
+// The cache name is a hash of the cached files, so any change reaches installed copies and an unchanged build stays put.
+export function worker() {
+  const hash = createHash('sha256');
+  for (const f of CACHED) hash.update(f).update(readFileSync(here(`../${f}`)));
+  return readFileSync(here('sw.template.js'), 'utf8').replace("'__NAME__'", `'tarot-by-pattern-${hash.digest('hex').slice(0, 12)}'`).replace('[/*__FILES__*/]', JSON.stringify(CACHED));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  mkdirSync(here('../data/'), { recursive: true });
+  writeFileSync(here('../data/tarot.json'), JSON.stringify(data, (_, v) => (typeof v === 'string' ? v.replace(/'/g, '’') : v), 1) + '\n');
+  writeFileSync(here('../sw.js'), worker());
+  console.log(`${cards.length} cards, ${GROUPS.length} patterns`);
+}

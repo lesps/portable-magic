@@ -1,0 +1,36 @@
+wands-2|Dominion
+wands-3|Established Strength
+wands-4|Perfected Work
+wands-5|Strife
+wands-6|Victory
+wands-7|Valor
+wands-8|Swiftness
+wands-9|Great Strength
+wands-10|Oppression
+cups-2|Love
+cups-3|Abundance
+cups-4|Blended Pleasure
+cups-5|Loss in Pleasure
+cups-6|Pleasure
+cups-7|Illusionary Success
+cups-8|Abandoned Success
+cups-9|Material Happiness
+cups-10|Perfected Success
+swords-2|Peace Restored
+swords-3|Sorrow
+swords-4|Rest from Strife
+swords-5|Defeat
+swords-6|Earned Success
+swords-7|Unstable Effort
+swords-8|Shortened Force
+swords-9|Despair and Cruelty
+swords-10|Ruin
+pentacles-2|Harmonious Change
+pentacles-3|Material Works
+pentacles-4|Earthly Power
+pentacles-5|Material Trouble
+pentacles-6|Material Success
+pentacles-7|Success Unfulfilled
+pentacles-8|Prudence
+pentacles-9|Material Gain
+pentacles-10|Wealth

@@ -1,0 +1,78 @@
+fool|openness, beginning, risk|A step taken before the outcome can be known. The card favors curiosity over planning and asks you to travel light.|Carelessness, or refusing to learn from the last fall.
+magician|skill, communication, making|The tools are on the table and you know how to use them. Say clearly what you want, then act on it.|Cleverness used to impress or mislead.
+high-priestess|intuition, dreams, the hidden|Something is growing out of sight and is not ready to be spoken. Wait, watch and trust the quieter signal.|Moodiness, or fantasy taken for knowledge.
+empress|affection, nurture, growth|Things thrive because they are loved and fed. Enjoy the body, the senses and what is already growing.|Smothering, or comfort that turns into inertia.
+emperor|structure, authority, protection|Order that someone takes responsibility for. Set the boundary, make the rule and stand behind it.|Control for its own sake.
+hierophant|teaching, tradition, belonging|Knowledge handed down through a person, a school or a rite. Learn the form before you alter it.|Obedience without understanding.
+lovers|choice, union, alignment|Two things that could stay apart choose each other. The decision shows what you actually value.|Wanting both paths and committing to neither.
+chariot|direction, control, momentum|Opposed forces are held on one course by will. Progress comes from steering, not from pushing harder.|Winning the race while losing the reason for it.
+strength|courage, patience, gentleness|Power that does not need to be shown. The strong response is calm contact with what frightens you.|Self-doubt, or a temper mistaken for strength.
+hermit|solitude, search, discernment|Step back far enough to see. What you find alone can later guide someone else.|Isolation that has stopped being useful.
+wheel-of-fortune|fortune, expansion, timing|Conditions turn and something opens up. Growth and good luck are possible, so notice the moment and move with it.|Expecting a good run to last.
+justice|fairness, truth, consequence|Causes meet their effects. Weigh the facts, own your part and accept an accurate result.|Coldness, or a verdict reached before the evidence.
+hanged-man|pause, surrender, new angle|Stopping is the action. Give something up for now and the picture rearranges itself.|Martyrdom, or a delay with no purpose.
+death|ending, release, transition|Something is over, and keeping it alive costs more than letting it go. Room appears once it is cleared.|Clinging to a form that has already emptied.
+temperance|blending, moderation, healing|Two unlike things are mixed in the right measure. Adjust a little at a time and keep pouring.|Compromise that pleases nobody, or impatience with slow work.
+devil|attachment, appetite, bondage|A tie that feels stronger than it is. Name what holds you and what you get from staying.|Denying the appetite, which gives it more room.
+tower|force, collapse, revelation|A structure built on something false is broken open. The blow is real, and so is the clear view after it.|Propping up what is already falling.
+star|hope, renewal, honesty|Calm after upheaval. Nothing is hidden and nothing is forced, and trust slowly returns.|Wishing in place of doing.
+moon|uncertainty, dream, illusion|The path is there but the light distorts it. Go slowly and question what fear is adding.|Mistaking the fear for the fact.
+sun|wholeness, clarity, vitality|Everything comes together around its center. You can see the whole of it, and it is good.|Glare: optimism that will not look at a problem.
+judgement|awakening, reckoning, call|The past is reviewed and you are asked to answer for it, then rise from it. A summons, not a sentence.|Harsh self-judgment, or pretending not to hear.
+world|completion, discipline, arrival|A long cycle closes because the work was carried through to the end. The limits you accepted are what gave it shape.|Stopping just short, or being weighed down by duty.
+wands-1|spark, drive, invitation|Raw will before it has a target. Energy is available, so give it something to do.|Heat with no direction.
+wands-2|command, influence, plan|The first use of power over others. Make your authority felt early and decide how far it should reach.|Dominating because you can.
+wands-3|authority, foothold, consolidation|Influence you already have becomes settled. Make the position secure before you reach further.|Resting on the title and neglecting the work.
+wands-4|agreement, settlement, completion|Terms are reached and the arrangement holds. Close it properly so that everyone knows it is done.|A deal that papers over an old dispute.
+wands-5|strife, quarrel, rivalry|Many wills in one space, none giving way. A conflict is starting, or someone is feeding one.|Fighting because fighting has become the habit.
+wands-6|victory, recognition, reward|The struggle paid off and the benefit is yours to collect. Success comes after difficulty, not instead of it.|Needing the applause more than the win.
+wands-7|courage, resistance, nerve|Opposition is in front of you, and it can be beaten by facing it. Nerve matters more here than advantage.|Defending a position out of stubbornness.
+wands-8|speed, message, haste|Everything speeds up and news travels fast. Reply, travel or act while the way is open.|Haste that burns out before landing.
+wands-9|steady strength, endurance, recovery|Force that does not waver and can be kept up as long as it is needed. Weakness is driven out.|Rigidity: holding firm after the need has passed.
+wands-10|oppression, cruelty, excess force|Power presses on people past any good purpose. Whether you hold it or feel it, the force has lost its reason.|Revenge dressed up as strength.
+cups-1|love, openness, overflow|Feeling at its source. Receive it first, and it will find its own way out.|Emotion poured out with nothing kept back.
+cups-2|love, harmony, partnership|Two people meet as equals and a bond is made. A happy union and a peaceful home are within reach.|Mistaking intensity for agreement.
+cups-3|hospitality, plenty, celebration|Good company, good food and an open door. Pleasure grows when it is shared.|Excess, or company used to avoid a quiet truth.
+cups-4|comfort, luxury, satisfaction|A pleasure is prolonged and well kept. Enjoy it, and notice that something else is mixed in.|Comfort that slowly goes flat.
+cups-5|disappointment, grief, division|Love or friendship lets you down, and people draw apart. Mourn what is lost before deciding what to repair.|Making a home in the regret.
+cups-6|growth, well-being, success|A steady increase begins and feels easy. Let it build at its own pace.|Taking the good stretch for granted.
+cups-7|illusion, temptation, false success|The goal looks close and is not. Desire is choosing before judgment has looked.|Living in the version that never gets tested.
+cups-8|abandonment, lost interest, retreat|Something already won is let go before it is enjoyed. Ask whether you are finished with it or only tired.|Throwing away a victory each time the feeling fades.
+cups-9|happiness, wish granted, satisfaction|You have what you wanted, fully. Enjoy it without apologizing for it.|Smugness, or pleasure that needs an audience.
+cups-10|lasting success, good fortune, fulfillment|Happiness that has settled in and stays. What was hoped for has become ordinary life.|Fearing any change to it.
+swords-1|clarity, truth, decision|The mind at its sharpest. One clean idea can cut through the whole confusion.|Being right in a way that wounds.
+swords-2|truce, reconciliation, peace|A quarrel is mended, or at least set down. Two sides are held level and can speak again.|Peace kept by refusing to look.
+swords-3|sorrow, separation, hard truth|Understanding arrives and it hurts. Something that was joined is divided.|Going back over the wound to keep it open.
+swords-4|rest, recovery, relief|Sickness, worry or conflict eases. Peace holds after the struggle, so use it to heal.|Withdrawal that outlasts the need for it.
+swords-5|defeat, failure, lost standing|The contest is lost, and some authority or position goes with it. Ask what is still worth defending.|Losing the person as well as the argument.
+swords-6|earned success, passage, progress|Hard work with the mind gets its reward. The way is clear, and a journey goes safely.|Taking the same trouble along.
+swords-7|wavering, giving up, near miss|The effort stops just short of winning. Something unsteady in the plan or the will lets it go.|Quitting early and calling it strategy.
+swords-8|restriction, petty detail, confinement|Boxed in, largely by small things that take all the attention. Find the one restriction that matters.|Using helplessness as an excuse.
+swords-9|despair, cruelty, anxiety|The mind turns to torment, whether from others or from itself. Say the fear aloud to someone, because it shrinks in company.|Passing the cruelty along.
+swords-10|ruin, disruption, final defeat|The plan is broken and this contest is over. What has ended can now be left.|Dramatizing the fall.
+pentacles-1|opportunity, seed, resource|A solid beginning you can hold in your hand. Plant it somewhere it can grow.|Counting the harvest before planting.
+pentacles-2|pleasant change, travel, visit|Circumstances shift in a way you can enjoy. Go somewhere, or let someone come to you.|Being busy in place of choosing.
+pentacles-3|work, business, agreement|Effort turns into something practical: a job, a deal, a thing built. The transaction goes through.|Work done only for show.
+pentacles-4|gain, gift, influence|Money or standing comes into your hands, and with it some power to act. Hold it well.|Gripping so hard that nothing new can enter.
+pentacles-5|hardship, worry, loss of work|Money or employment is under strain. Help may be nearer than it looks, and asking is allowed.|Letting worry take the place of a plan.
+pentacles-6|prosperity, business, success|Material matters go well and the results can be counted. It is a good time to trade, invest or give.|Measuring everything by the ledger.
+pentacles-7|poor return, delay, doubt|Much labor brings little gain. Judge honestly whether to keep tending this or stop.|Pouring in more because of what is already spent.
+pentacles-8|prudence, care, thrift|Handle money and materials carefully, one small thing at a time. Something of value may turn up on close inspection.|Saving pennies and missing the whole.
+pentacles-9|gain, inheritance, comfort|Goods and possessions increase, through your own care or by coming down to you.|Letting what you own decide where you go.
+pentacles-10|wealth, prosperity, legacy|Money matters succeed at full size. There is enough to last and to pass on.|Treating people as part of the estate.
+wands-king|swift, proud, impulsive|Someone who acts at once and expects others to follow. Brilliant at starting and hard to predict, with little patience for upkeep.|Cruel or intolerant when opposed.
+wands-queen|calm, generous, persistent|Someone with quiet authority who adapts without giving way. Warm to people, and short with contradiction.|Stubborn, and slow to forgive defiance.
+wands-knight|generous, romantic, opinionated|Someone honorable and lively who loves a cause, a joke and an argument. Often acts before thinking.|Boastful, and gone before the dull part.
+wands-page|enthusiastic, daring, forceful|Someone young, or young at this, who throws everything into it. Bold to the point of reckless.|Dramatic and shallow, with no staying power.
+cups-king|graceful, easygoing, sensitive|Someone who responds quickly and gracefully to the mood of a room. Enthusiasm comes easily and does not last.|Untruthful, self-indulgent or indifferent.
+cups-queen|tranquil, dreamy, receptive|Someone patient who reflects back what others feel. People meet themselves in that calm.|Swayed by poor advice or the wrong company.
+cups-knight|subtle, artistic, secretive|Someone calm on the surface with strong passion below. Imaginative, and determined to reach the goal.|Ruthless, with little conscience about how.
+cups-page|gentle, kind, dependable|Someone young and tender who can be counted on when a friend is in need.|Lost in daydream, or leaning too hard on others.
+swords-king|clever, active, courageous|Someone skilled and quick who sees an opening and takes it. Often inspired, always in motion.|Energy spent on futile efforts, then indecision.
+swords-queen|observant, fair, independent|Someone confident who sees clearly and reports it honestly. Graceful, and nobody's fool.|Sly and unfeeling, with charm used to deceive.
+swords-knight|idealistic, intellectual, inventive|Someone who lives among ideas and is full of plans. Clever and rational, though rarely settled.|Following fads, or arguing for its own sake.
+swords-page|practical, firm, determined|Someone young with a stern streak who handles real affairs with skill.|Unfocused or underhanded when the task gets too big.
+pentacles-king|patient, hardworking, slow|Someone heavy to move and impossible to stop. Endless determination in practical matters, and little sparkle.|Petty, and resentful of what others achieve.
+pentacles-queen|affectionate, sensible, down to earth|Someone big-hearted with good instincts and a practical answer. Makes any place livable.|Overindulgence, or serving others past good sense.
+pentacles-knight|reliable, thoughtful, cautious|Someone who thinks it through, then does it properly. Slow to anger and built to last.|Unfeeling, and scornful of anything not practical.
+pentacles-page|quiet, strong, loyal|Someone young with an inner steadiness, who is brave, patient and good at helping things grow.|Wasteful, or carried to excess.

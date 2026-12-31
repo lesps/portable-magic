@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarot by Pattern</title>
+<meta name="description" content="Look up any tarot card and see the pattern its meaning comes from.">
+<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15191b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app/main.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#/">Tarot by Pattern</a>
+    <label class="switch"><input type="checkbox" id="tyson" role="switch"><span>Tyson’s changes</span></label>
+  </div>
+  <form id="search" role="search">
+    <label for="q">Find a card, a keyword or a part</label>
+    <input id="q" type="search" placeholder="3 swords, grief, Saturn" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+  </form>
+</header>
+<main>
+  <div id="results" aria-live="polite"></div>
+  <div id="view" tabindex="-1"><noscript>This app needs JavaScript.</noscript></div>
+</main>
+<footer><a href="#/trumps">Trumps</a><a href="#/numbers">Numbers</a><a href="#/courts">Courts</a><a href="#/about">About</a></footer>
+</body>
+</html>
