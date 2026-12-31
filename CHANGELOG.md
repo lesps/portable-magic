@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 - 2026-12-31
+
+- The app remembers which cards are in a charm, on the device only. A finished charm offers it, and "It's back" clears each card
+- New rituals leave those cards out. A saved plan that needs one still opens, and says it has to wait
+- Settings lists the cards that are out, and About says what the app stores
+
 ## 0.6.1 - 2026-12-31
 
 - Opening a link to one card of a layout shows that card, not only its reason

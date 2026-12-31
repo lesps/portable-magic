@@ -15,6 +15,8 @@ const has = (o, k) => Object.hasOwn(o, k);
 export const roman = n => (n ? ROMAN[n].toUpperCase() : '0');
 
 // Tyson's set is the default. Only an explicit choice of the standard set turns it off.
+// The cards kept in a charm, as stored on the device: ids joined by dots.
+export const outOf = (m, stored) => [...new Set((stored ?? '').split('.'))].filter(id => Object.hasOwn(m.byId, id) && ['number', 'court'].includes(m.byId[id].group));
 export const systemFor = stored => (stored === 'standard' ? 'golden-dawn' : 'tyson');
 
 // One view of the data for a chosen system. Tyson's differences are laid over the standard set.

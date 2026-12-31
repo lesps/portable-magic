@@ -217,7 +217,7 @@ function card(m, id) {
       <h1>${esc(c.name)}</h1>
       <p class="keywords">${esc(c.keywords.join(', '))}</p>
       <p class="to-grid"><a href="${grid}">${label}</a></p>${c.group === 'number' ? `
-      <p class="to-grid"><a href="#/ritual/happen${m.you ? `/you=${m.you}` : ''}/steps=${c.id}/ask=steps">Use this in a ritual</a></p>` : ''}
+      <p class="to-grid">${m.out?.includes(c.id) ? 'This card is in your charm. <a href="#/rituals/ask=out">Change that</a>' : `<a href="#/ritual/happen${m.you && !m.out?.includes(m.you) ? `/you=${m.you}` : ''}/steps=${c.id}${m.out?.length ? `/out=${m.out.join('.')}` : ''}/ask=steps">Use this in a ritual</a>`}</p>` : ''}
       <p class="meaning">${esc(c.meaning)}</p>
       <p class="shadow"><b>Harder side:</b> ${esc(c.shadow)}</p>
       ${c.other ? `<p class="differs">${esc(difference(m, c))} <a href="#/settings">Settings</a></p>` : ''}
@@ -286,7 +286,10 @@ function settings(m) {
     <p class="note">The drawings carry the standard numbers. With Tyson’s set on, four cards say so.</p>
     <h2>Your own card</h2>
     ${m.you ? `<p>In rituals you are the ${esc(m.byId[m.you].name)}. This is kept on this device only.</p><p><button type="button" class="btn" id="forget">Forget it</button></p>` : '<p>None is remembered. A ritual asks for it the first time.</p>'}
-    <p><a href="#/rituals/ask=you">${m.you ? 'Pick another card' : 'Pick your card'}</a></p>` };
+    <p><a href="#/rituals/ask=you">${m.you ? 'Pick another card' : 'Pick your card'}</a></p>
+    <h2>Cards in a charm</h2>
+    <p>${m.out?.length ? `The ${esc(m.out.map(id => m.byId[id].name).join(', ').replace(/, ([^,]*)$/, ' and $1'))} ${m.out.length > 1 ? 'are' : 'is'} out of the deck. This is kept on this device only.` : 'No cards are out.'}</p>
+    <p><a href="#/rituals/ask=out">${m.out?.length ? 'Say what’s back' : 'Mark a card as out'}</a></p>` };
 }
 
 function about(m) {
@@ -309,7 +312,7 @@ function about(m) {
     <p>Pamela Colman Smith drew them for the deck that William Rider &amp; Son published in London in 1909, and they are in the public domain.</p>
     <p>The scans come from the <a href="${SCANS}" rel="noopener">TarotCards</a> collection on GitHub. They are cleaned scans of the 1909 or 1910 printing, originally from Wikimedia Commons, as that collection states. We checked all 78 by eye and found nothing that contradicts it, but we haven’t traced the scans back ourselves.</p>
     <h2>Privacy</h2>
-    <p>The app has no account and no tracking. It remembers two things, on your device only: which set you use, and your own card for rituals if you pick one. Settings can forget the card. A ritual’s choices live in its address and nowhere else. A birth date is used once, on your device, to work out seven signs. The address gets the signs and not the date.</p>` };
+    <p>The app has no account and no tracking. It remembers three things, on your device only: which set you use, your own card for rituals if you pick one, and the cards you say are in a charm. Settings can clear the last two. A ritual’s choices live in its address and nowhere else. A birth date is used once, on your device, to work out seven signs. The address gets the signs and not the date.</p>` };
 }
 
 const missing = () => ({ title: 'Page not found', html: '<h1>Page not found</h1><p>That address doesn’t match a card or a pattern. <a href="#/">Pick a card</a></p>' });
