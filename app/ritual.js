@@ -115,14 +115,14 @@ const SCREENS = {
   planets,
   date,
   sky,
-  out: (m, s) => ask(m, s, 'Which cards are out?', `<p>A charm keeps its cards, so they can’t be used until it ends. Tap each one that is in a charm now.</p>
-    ${s.out.length ? `<ul class="chosen">${s.out.map(id => `<li>${small(id)}<span>${name(m, id)}</span>${link(here(s, { out: s.out.filter(x => x !== id) }), 'It’s back', { label: `${m.byId[id].name} is back in the deck` })}</li>`).join('')}</ul>${link(next(s, {}), 'That’s all of them', { cls: 'go' })}` : ''}
-    ${picker(m, s, { allow: c => c.group !== 'ace', taken: c => (s.out.includes(c.id) ? 'Already out' : ''), to: id => here(s, { pick: '', out: [...s.out, id] }) })}`, { focus: s.pick && '.picker [aria-current]' }),
+  out: (m, s) => ask(m, s, 'Which cards are out?', `<p>A charm keeps its cards, so they can’t be used until it ends. Tap each one that is in a charm now. The app remembers them on this device only.</p>
+    ${s.out.length ? `<ul class="chosen">${s.out.map(id => `<li>${small(id)}<span>${name(m, id)}</span>${link(here(s, { out: s.out.filter(x => x !== id) }), 'It’s back', { replace: true, back: id, label: `${m.byId[id].name} is back in the deck` })}</li>`).join('')}</ul>${link(next(s, {}), 'That’s all of them', { cls: 'go' })}` : ''}
+    ${picker(m, s, { allow: c => c.group !== 'ace', taken: c => (s.out.includes(c.id) ? 'Already out' : ''), to: id => here(s, { pick: '', out: [...s.out, id] }), mark: true })}`, { focus: s.pick && '.picker [aria-current]', say: s.out.length ? `Out: ${s.out.map(id => m.byId[id].name).join(', ')}.` : 'No cards are out.' }),
 };
 
-const picker = (m, s, { allow, taken: why, to }) => {
+const picker = (m, s, { allow, taken: why, to, mark }) => {
   const suit = Object.values(m.elements).some(e => e.suit === s.pick) ? s.pick : undefined;
-  return cardPicker(m, { suit, rank: suit ? undefined : s.pick || undefined, base: `${here(s, { pick: '' })}/pick=`, to, allow, taken: why });
+  return cardPicker(m, { suit, rank: suit ? undefined : s.pick || undefined, base: `${here(s, { pick: '' })}/pick=`, to, allow, taken: why, mark });
 };
 
 // Situations as buttons. A card that is taken says why.
@@ -279,13 +279,22 @@ function phase(m, s, t, r, p) {
   return `<p>${phaseOf(s, p)[1](m, s, t, p.lay, r)}</p>${p.touches.length ? `<p class="cue">${s.quiet ? 'Now touch these in order.' : 'Now touch these in order and say the words, aloud or in your mind.'}</p>` : ''}<ul class="touches">${p.touches.map(touch).join('')}</ul>`;
 }
 
+const isOut = (m, list) => list.filter(id => m.out?.includes(id));
+const putBack = (s, list) => `<a href="${here(s, {})}" data-replace data-back="${list.join('.')}">${list.length > 1 ? 'They’re back' : 'It’s back'}</a>`;
+// A saved or shared plan can need a card that is in a charm on this device.
+function inCharm(m, s, r) {
+  const held = (m.out ?? []).filter(id => r.lay.some(l => l.card === id));
+  if (!held.length || (r.keep.length && r.keep.every(id => held.includes(id)))) return '';
+  return `<p class="warn">The ${list(m, held)} ${held.length > 1 ? 'are' : 'is'} in your charm, so this has to wait until ${held.length > 1 ? 'they are' : 'it is'} back. ${putBack(s, held)}</p>`;
+}
 const ending = (m, s, r) => (s.kind === 'spirit' ? `<p>Say in your mind what you want help with, as plainly as you would to a person, and keep to what this card is about. You don’t have to see or hear anything. You can also ask it for a name of its own and write down what comes.</p><p>When you feel it has understood, turn your mind away. Gather the cards, the last one laid first, and shuffle them back. That closes the way.</p>`
   : s.kind === 'reach' ? `<p>Stay with the person quietly, for as long as you like. Say what you would say if they were there, and leave room for what comes back.</p><p>The way stays open while the cards lie there. To end, gather them, the last one laid first, and shuffle them back.</p>`
   : s.kind === 'charm'
   ? `<p>Lift ${r.keep.length > 1 ? `the ${list(m, r.keep)} off the triangle as one packet, in the same order` : `the ${name(m, r.keep[0])} off the triangle`}. ${r.keep.length > 1 ? 'They are' : 'It is'} the charm now. Wrap ${r.keep.length > 1 ? 'them' : 'it'} in plain paper or a small pouch and keep it close.</p>
     <p>The book prefers a charm for a single day, and a few weeks at most (page 186). After that the cards go back in the deck.</p>
     <p>Gather the other cards, the last one laid first, and shuffle them back.</p>
-    <p><a href="${next({ out: [...new Set([...s.out, ...r.keep])], you: s.you }, {})}">Plan another ritual without these cards</a></p>`
+    ${isOut(m, r.keep).length === r.keep.length ? `<p>The app remembers that ${r.keep.length > 1 ? 'these cards are' : 'this card is'} out, on this device only. ${putBack(s, r.keep)}</p><p><a href="#/rituals">Plan another ritual</a></p>`
+    : `<p>The app can remember that ${r.keep.length > 1 ? 'they are' : 'it is'} out, on this device only, and leave ${r.keep.length > 1 ? 'them' : 'it'} out of your next rituals until you say ${r.keep.length > 1 ? 'they’re' : 'it’s'} back.</p>${link(next({ out: [...new Set([...s.out, ...r.keep])], you: s.you }, {}), 'Remember, and plan another ritual', { out: r.keep.join('.') })}`}`
   : `<p>${s.kind === 'clear' ? 'Let each quarter go quiet before you move on.' : 'Then let the wish go and think of something else.'} Gather the cards, the last one laid first, and shuffle them back.</p>`);
 
 const closing = s => ({ spirit: 'Asking, and gathering up', reach: 'Being together, and gathering up' }[s.kind] ?? 'Gathering up');
@@ -326,6 +335,7 @@ function result(m, s) {
     ${warn.map(w => `<p class="warn"><b>Worth knowing:</b> ${w.text}${w.to ? ` <a href="${w.to}">${w.label}</a>` : ''}</p>`).join('')}
     ${care ? '<p class="note">This goes alongside care, not instead of it.</p>' : ''}
     ${otherCard(m, s)}
+    ${inCharm(m, s, r)}
     ${spread_(m, s, t, r)}
     ${whyBox(m, s, t, r)}
     ${link(next(s, { at: 1 }), 'Go through it part by part', { cls: 'go' })}
@@ -348,7 +358,7 @@ function result(m, s) {
 }
 
 function home(m, s) {
-  const you = s.you || m.you || '', base = { ...s, you };
+  const you = [s.you, m.you].find(id => id && !s.out.includes(id)) ?? '', base = { ...s, you };
   const kinds = Object.entries(KIND).map(([kind, k]) => {
     const blocked = kind === 'clear' && s.out.some(id => tens(table(m)).includes(id)), body = `<span><b>${k.name}</b><small>${k.short}</small></span>`;
     return blocked ? off(body, 'It needs all four Tens, and one is in your charm', 'wide') : link(next({ ...(SWAPS.includes(kind) ? s : { out: s.out, quiet: s.quiet, under: kind === 'spirit' ? [] : s.under }), kind, you, ...(kind === 'charm' && { solo: '' }) }, {}), body, { cls: 'wide' });
@@ -379,7 +389,7 @@ const rulesPage = () => page('The rules of a ritual', `<p class="over"><a href="
 
 export function rituals(m, ...parts) {
   if (parts[0] === 'rules') return rulesPage();
-  const s = read(m, '', parts);
+  const s = { ...read(m, '', parts), ...(m.out && { out: m.out }) }; // what the device remembers is newer than an old address
   return ['you', 'out'].includes(s.ask) ? SCREENS[s.ask](m, s) : home(m, s);
 }
 export function ritual(m, kind, ...parts) {

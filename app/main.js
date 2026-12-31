@@ -1,15 +1,16 @@
-import { model, systemFor } from './model.js';
+import { model, systemFor, outOf } from './model.js';
 import { render, go, searchHash } from './views.js';
 import { withBirth } from './ritual.js';
 
-const $ = id => document.getElementById(id), KEY = 'tarot-by-pattern:set', YOU = 'tarot-by-pattern:you';
+const $ = id => document.getElementById(id), KEY = 'tarot-by-pattern:set', YOU = 'tarot-by-pattern:you', OUT = 'tarot-by-pattern:out';
 const view = $('view'), box = $('q'), zoom = $('zoom');
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch { /* private mode: the choice still works until reload */ } } };
 const here = () => location.hash || '#/';
 
-let data, m, last = '', you = '';
-const setSystem = stored => { m = { ...model(data, systemFor(stored)), you }; };
+let data, m, last = '', you = '', out = [];
+const setSystem = stored => { m = { ...model(data, systemFor(stored)), you, out }; };
 const setYou = id => { you = m.byId[id]?.group === 'court' ? id : ''; m.you = you; store.set(YOU, you); };
+const setOut = list => { m.out = out = outOf(m, list.join('.')); store.set(OUT, out.join('.')); };
 const say = text => { $('say').textContent = text; };
 
 function show() {
@@ -110,11 +111,13 @@ addEventListener('click', e => {
   if (e.target.id === 'share') return share(e.target.dataset.share);
   const mine = e.target.closest('[data-you]');
   if (mine) setYou(mine.dataset.you);
+  const moved = e.target.closest('[data-out], [data-back]'), ids = k => moved.dataset[k]?.split('.') ?? [];
+  if (moved) setOut([...out, ...ids('out')].filter(id => !ids('back').includes(id)));
   const a = e.target.closest('a[href^="#"]');
   if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (a.dataset.section !== 'search') box.blur();
   else { document.body.dataset.section = 'search'; box.focus(); } // focus inside the tap, or a phone won't open its keyboard
-  if (a.hash === here()) { e.preventDefault(); scrollTo(0, 0); }
+  if (a.hash === here() && !moved) { e.preventDefault(); scrollTo(0, 0); }
   else if ('replace' in a.dataset) { // a changed mind about the suit is not a step to go back through
     e.preventDefault();
     history.replaceState(history.state, '', a.hash);
@@ -141,5 +144,5 @@ try {
 } catch {
   view.innerHTML = '<h1>The cards didn’t load</h1><p>Check your connection, then reload the page.</p>';
 }
-if (data) { setSystem(store.get(KEY)); setYou(store.get(YOU)); arrive(true); }
+if (data) { setSystem(store.get(KEY)); setYou(store.get(YOU)); setOut((store.get(OUT) ?? '').split('.')); arrive(true); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* the app still works online */ });

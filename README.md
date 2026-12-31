@@ -32,7 +32,7 @@ The book is in copyright. All card meanings here are newly written, and no text 
 
 Reaching out needs the signs of seven planets on a birth date. `app/chart.js` works them out with Paul Schlyter's published method, and agrees with PyEphem to a tenth of a degree on 200 moments from 1850 to 2050. The chart printed in the book for its worked example doesn't match the sky on that person's birth date, which `test/chart.test.js` records.
 
-Every choice lives in the address. Only your own card is stored, on your device. The spoken lines and the situations are newly written.
+Every choice lives in the address. Your own card and the cards you say are in a charm are stored, on your device only. The spoken lines and the situations are newly written.
 
 ## Where the pictures come from
 

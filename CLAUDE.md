@@ -52,7 +52,7 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - Every state is an address (`#/pick/cups`, `#/search/love`), so Back works.
 - Say "stage" and "theme" for the trump grid, never row and column, because it turns on a phone.
 - A ritual the *must* rules allow is never blocked. A difficult card gets a warning and a gentler offer, not a refusal.
-- The app stores the choice of set and the reader's own card, on the device. Nothing else, and a birth date never reaches an address.
+- The app stores the choice of set, the reader's own card and the cards marked as out in a charm, on the device. Nothing else, and a birth date never reaches an address.
 - Every layout the grammar allows can be reached by links alone.
 - Never rely on color alone.
 - No requests to other sites at run time.
