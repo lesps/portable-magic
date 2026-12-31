@@ -34,10 +34,10 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - `app/buttons.js`: card picker, sign grid and other button groups. They take their own addresses and limits, so the ritual pages reuse them
 - `app/grammar.js`: the grammar of a ritual, shown on the rules page and compiled for the tests
 - `app/rules.js`: the conditions on a ritual, and `build`, which turns choices into a layout (pure functions)
-- `app/ritual.js`: the ritual pages and their addresses. `app/layout.js`: where each card lies. `app/words.js`: what to say
+- `app/ritual.js`: the ritual pages and their addresses. `app/layout.js`: where each card lies. `app/words.js`: what to say. `app/chart.js`: the signs of the planets on a date
 - `app/html.js`: small shared pieces of HTML
 - `app/main.js`: the only file that touches the page
-- `test/fixtures.js`, `test/ritual.fixtures.js`: tables and worked rituals copied by hand from sources
+- `test/fixtures.js`, `test/ritual.fixtures.js`: tables and worked rituals copied by hand from sources. `test/ephemeris.txt`: planet positions from PyEphem
 
 ## Rules
 
@@ -52,7 +52,7 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - Every state is an address (`#/pick/cups`, `#/search/love`), so Back works.
 - Say "stage" and "theme" for the trump grid, never row and column, because it turns on a phone.
 - A ritual the *must* rules allow is never blocked. A difficult card gets a warning and a gentler offer, not a refusal.
-- The app stores the choice of set and the reader's own card, on the device. Nothing else.
+- The app stores the choice of set and the reader's own card, on the device. Nothing else, and a birth date never reaches an address.
 - Never rely on color alone.
 - No requests to other sites at run time.
 - Cache names keep the `tarot-by-pattern-` prefix, because other apps share the same origin.

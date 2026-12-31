@@ -10,7 +10,7 @@ It is a static site with no framework, no dependencies and no build server. It i
 - **Trumps**: the Fool, then 21 cards in three stages of seven that share seven themes, with a second sort by Hebrew letter.
 - **Numbers**: four elements across, one to ten down, each card marked favorable, mixed or difficult.
 - **Browse**: every planet, sign, element and number as a button, the court cards, and situations such as "Mend a quarrel" that lead to a card.
-- **Rituals**: pick a kind of ritual, who is in it and what you want, all by tapping. The app lays out the cards with a reason for each, then gives the steps in order. It covers making something happen, making a charm and clearing a space.
+- **Rituals**: pick a kind of ritual, who is in it and what you want, all by tapping. The app lays out the cards with a reason for each, then gives the steps in order. It covers making something happen, making a charm, clearing a space, calling a card's spirit and reaching out to someone.
 - **Card pages** give the meaning, the harder side, the parts, a "Together" line on how the parts make the meaning, and the same card in the other suits.
 - **Pattern pages** open in plain words, then give the rule, the older tradition, when it was joined to the tarot, and the sources.
 - **Pictures**: Pamela Colman Smith's drawing on every card page, with a description in words for screen readers. Tap to enlarge.
@@ -29,6 +29,8 @@ The book is in copyright. All card meanings here are newly written, and no text 
 `app/grammar.js` holds the grammar of a well-formed ritual, and `app/rules.js` the conditions a grammar can't express, each with its page in the book. Rules marked *must* stop a ritual. Rules marked *should* are advice: the app follows them, and says so when a reader chooses otherwise.
 
 `test/ritual.fixtures.js` has the book's eight worked rituals, copied by hand from its text and diagrams. The rules rebuild each one card by card and touch by touch. The book works no ritual in Tyson's own set, so facing south there is a reading of page 214. The order in which the app ranks places for the planets is its own.
+
+Reaching out needs the signs of seven planets on a birth date. `app/chart.js` works them out with Paul Schlyter's published method, and agrees with PyEphem to a tenth of a degree on 200 moments from 1850 to 2050. The chart printed in the book for its worked example doesn't match the sky on that person's birth date, which `test/chart.test.js` records.
 
 Every choice lives in the address. Only your own card is stored, on your device. The spoken lines and the situations are newly written.
 
@@ -56,5 +58,4 @@ python3 -m http.server    # then open http://localhost:8000
 
 ## Not included
 
-- **Calling a card's spirit and reaching out to a person.** The rules for both are written and tested, but have no pages yet.
 - **Automated layout tests.** The tests cover data, search, links and page content. Layout was checked by eye in WebKit at phone and desktop widths, light and dark.

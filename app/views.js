@@ -307,7 +307,7 @@ function about(m) {
     <p>Pamela Colman Smith drew them for the deck that William Rider &amp; Son published in London in 1909, and they are in the public domain.</p>
     <p>The scans come from the <a href="${SCANS}" rel="noopener">TarotCards</a> collection on GitHub. They are cleaned scans of the 1909 or 1910 printing, originally from Wikimedia Commons, as that collection states. We checked all 78 by eye and found nothing that contradicts it, but we haven’t traced the scans back ourselves.</p>
     <h2>Privacy</h2>
-    <p>The app has no account and no tracking. It remembers two things, on your device only: which set you use, and your own card for rituals if you pick one. Settings can forget the card. A ritual’s choices live in its address and nowhere else.</p>` };
+    <p>The app has no account and no tracking. It remembers two things, on your device only: which set you use, and your own card for rituals if you pick one. Settings can forget the card. A ritual’s choices live in its address and nowhere else. A birth date is used once, on your device, to work out seven signs. The address gets the signs and not the date.</p>` };
 }
 
 const missing = () => ({ title: 'Page not found', html: '<h1>Page not found</h1><p>That address doesn’t match a card or a pattern. <a href="#/">Pick a card</a></p>' });

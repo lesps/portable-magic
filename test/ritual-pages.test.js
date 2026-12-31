@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { model } from '../app/model.js';
 import { render } from '../app/views.js';
-import { read, write, wish, warnings } from '../app/ritual.js';
+import { read, write, wish, warnings, withBirth } from '../app/ritual.js';
 import { build, table, RULES } from '../app/rules.js';
 import { positions } from '../app/layout.js';
 import { GRAMMAR } from '../app/grammar.js';
@@ -165,4 +165,33 @@ test('the layout comes before the list of choices, and a step is listed once whi
   const html = at(ty, BUSINESS);
   assert.ok(html.indexOf('class="spread"') < html.indexOf('class="sofar"'));
   assert.equal(text(at(ty, '#/ritual/happen/you=wands-queen/who=me/steps=cups-2/ask=steps')).match(/A loving bond/g).length, 1);
+});
+
+test('taps alone reach a card’s spirit, for all 36 cards, with a warning on the difficult ones only', () => {
+  assert.equal(follow(gd, '#/rituals', '#/ritual/spirit', /suit=cups$/, /you=cups-queen$/, /suit=swords$/, /steps=swords-2$/), '#/ritual/spirit/you=cups-queen/steps=swords-2');
+  for (const m of sets) for (const c of m.cards.filter(c => c.group === 'number')) {
+    const html = at(m, `#/ritual/spirit/you=cups-queen/steps=${c.id}`), warned = html.match(/class="warn"[^]*?href="([^"]*)"/);
+    assert.equal(Boolean(warned), c.tone === 'difficult', c.id);
+    if (warned) assert.doesNotMatch(at(m, warned[1]), /class="warn"/);
+    assert.equal(html.match(/class="laid"/g).length, 24);
+    assert.ok(html.includes(`Lord or Lady of ${c.title}`));
+  }
+  assert.match(text(at(gd, '#/ritual/spirit/you=cups-queen/steps=swords-2')), /moved a little toward the Ace of Swords\. If you picture light as you go, make it deep yellow/);
+});
+
+test('reaching out takes a birth date, keeps only the signs, and asks when the day can’t settle one', () => {
+  const start = follow(gd, '#/rituals', '#/ritual/reach', /suit=wands$/, /you=wands-queen$/, /suit=swords$/, /with=swords-king$/);
+  assert.match(at(gd, start), /type="date" id="born"/);
+  const sure = withBirth(gd, start, '1970-06-15', 0), unsure = withBirth(gd, start, '2000-03-20', 0);
+  assert.doesNotMatch(sure + unsure, /1970|2000/);
+  let h = unsure, asked = 0;
+  assert.match(h, /maybe=[^/]*Sun-Pisces-Aries/);
+  while (/^Where was/.test(render(gd, h).title)) { h = links(at(gd, h)).filter(l => l.includes('sky=')).at(-1); asked += 1; }
+  assert.ok(asked >= 1 && asked < 7);
+  assert.equal(at(gd, h).match(/class="laid"/g).length, 28);
+  h = tap(gd, tap(gd, start, /ask=sky$/), /sky=/);
+  for (let i = 0; i < 6; i++) h = links(at(gd, h)).find(l => l.split('/sky=')[1]?.split('.').length === i + 2);
+  assert.equal(at(gd, h).match(/class="laid"/g).length, 28);
+  assert.match(text(at(gd, h)), /was in Aries when they were born/);
+  assert.doesNotMatch(at(gd, h), /ask=about|ask=planets/);
 });

@@ -1,5 +1,6 @@
 import { model, systemFor } from './model.js';
 import { render, go, searchHash } from './views.js';
+import { withBirth } from './ritual.js';
 
 const $ = id => document.getElementById(id), KEY = 'tarot-by-pattern:set', YOU = 'tarot-by-pattern:you';
 const view = $('view'), box = $('q'), zoom = $('zoom');
@@ -67,6 +68,12 @@ addEventListener('click', e => {
   const face = e.target.closest('.face');
   if (face) { zoom.innerHTML = face.querySelector('img').outerHTML + '<button type="button">Close</button>'; return zoom.showModal(); }
   if (e.target.id === 'forget') { setYou(''); show(); view.querySelector('h1').focus({ preventScroll: true }); return say('Your card is forgotten.'); }
+  if (e.target.id === 'cast') {
+    const day = $('born').value;
+    if (!day || !$('born').checkValidity()) return $('born').focus(), say('Pick a birth date first.');
+    location.hash = withBirth(m, here(), day, -new Date(`${day}T12:00`).getTimezoneOffset() / 60);
+    return;
+  }
   const mine = e.target.closest('[data-you]');
   if (mine) setYou(mine.dataset.you);
   const a = e.target.closest('a[href^="#"]');
