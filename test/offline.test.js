@@ -17,5 +17,5 @@ test('everything the page loads is cached for offline use', () => {
 });
 
 test('nothing is loaded from another site', () => {
-  for (const f of ['index.html', 'style.css', 'app/main.js', 'app/model.js', 'app/views.js', 'app/ritual.js', 'app/layout.js']) assert.doesNotMatch(read(f), /(?:src|href)="https?:|url\(["']?https?:|fetch\(['"`]https?:/, f);
+  for (const f of ['index.html', 'style.css', 'app/main.js', 'app/model.js', 'app/views.js', 'app/ritual.js', 'app/layout.js', 'app/chart.js']) assert.doesNotMatch(read(f), /(?:src|href)="https?:|url\(["']?https?:|fetch\(['"`]https?:/, f);
 });

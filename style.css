@@ -209,3 +209,5 @@ ol.chosen { counter-reset: step; } ol.chosen li { counter-increment: step; } ol.
 .pair { display: grid; grid-template-columns: 1fr 2fr; gap: .4rem; max-width: 34rem; margin-top: 1rem; } .pair .go { margin: 0; }
 .grammar, .reasons code { font: .875rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; } .grammar { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: .8rem; }
 @media (max-width: 22.5rem) { .tabs a { font-size: .9375rem; } }
+label[for=born] { display: block; margin-bottom: .3rem; } #born { display: block; width: 100%; max-width: 34rem; min-height: 3rem; font: inherit; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--soft); border-radius: 6px; padding: .5rem .85rem; }
+.btn.go { width: 100%; font-size: 1.0625rem; font-family: inherit; cursor: pointer; }

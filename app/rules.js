@@ -63,7 +63,7 @@ export function check(m, s) {
   const gone = [...used, ...(kind === 'clear' ? tens(t) : [])].filter(c => out.includes(c));
   if (gone.length) say('out', gone);
   if (kind === 'reach') { if (people.length !== 1 || t.planets.some(p => !t.signs.includes(sky?.[p]))) say('reach'); }
-  else if (kind === 'spirit') { if (steps.length !== 1) say('spirit'); }
+  else if (kind === 'spirit') { if (steps.length !== 1) say('spirit'); else if (isHard(m, steps[0])) say('hard-outcome', steps); }
   else if (kind !== 'clear') {
     if (steps.length > 3 || !(steps.length || (kind === 'happen' && people.length))) say('three');
     if (people.length && !steps.length) say('focus');
@@ -116,7 +116,8 @@ export function build(m, s) {
     if (placed.length) phase('planets', placed.toSorted(by(1)).map(([p, z]) => ({ card: t.planetCard[p], place: z, role: 'planet', planet: p })), [{ say: 'names', cards: placed.toSorted(by(-1)).map(([p]) => t.planetCard[p]) }]);
     phase('triangle', [...t.door.map(card => ({ card, place: q, role: 'door' })), ...steps.map((card, i) => ({ card, place: q, role: 'step', step: i + 1 })).reverse(), ...people.map(card => ({ card, place: q, role: 'person' })).reverse()],
       [{ say: 'names', cards: t.door }, { say: 'triangle.close', cards: [t.door[0]] }]);
-    phase('send', [], [{ say: 'send.from', cards: [you] }, { say: 'send.to', cards: [people[0] ?? steps[0]] }, ...(kind === 'reach' || kind === 'spirit' || s.stay ? [{ say: 'send.stay', cards: [you] }] : [])]);
+    const linked = kind === 'reach' || kind === 'spirit', voice = linked ? kind : 'send'; // these two are a conversation, so the way stays open
+    phase('send', [], [{ say: `${voice}.from`, cards: [you] }, { say: `${voice}.to`, cards: [people[0] ?? steps[0]] }, ...(linked || s.stay ? [{ say: `${voice}.stay`, cards: [you] }] : [])]);
   }
   const lay = phases.flatMap(p => p.lay), keep = kind === 'charm' ? [...people, ...steps] : [];
   return { ok: true, problems, quarter: q, phases, lay, on, choices, keep, gather: lay.map(l => l.card).reverse().filter(c => !keep.includes(c)) };

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 - 2026-12-31
+
+- Two more rituals: call a card's spirit, for any of the 36 number cards, and reach out to someone
+- Reaching out works out the signs of the seven planets from a birth date, on the device. The date isn't kept, and a day that can't settle a sign asks. A birth chart can be tapped in instead
+
 ## 0.4.1 - 2026-12-31
 
 - Changing an earlier choice from a question screen keeps the ritual you were planning

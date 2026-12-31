@@ -56,7 +56,7 @@ const cards = deck().map(c => {
 });
 const data = { version: 1, system: 'golden-dawn', patterns: GROUPS, elements: ELEMENTS, signs: SIGN_INFO, planets: PLANETS, sephiroth: SEPHIROTH, cards, situations, topics, sources: SOURCES };
 
-const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'app/buttons.js', 'app/html.js', 'app/ritual.js', 'app/layout.js', 'app/rules.js', 'app/grammar.js', 'app/words.js', 'data/tarot.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'app/buttons.js', 'app/html.js', 'app/ritual.js', 'app/layout.js', 'app/rules.js', 'app/grammar.js', 'app/words.js', 'app/chart.js', 'data/tarot.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 // The cache name is a hash of the cached files, so any change reaches installed copies and an unchanged build stays put.
 // The pictures have their own cache, filled as cards are viewed, so an app update doesn't throw them away.
