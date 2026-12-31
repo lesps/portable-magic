@@ -220,5 +220,5 @@ label[for=born] { display: block; margin-bottom: .3rem; } #born { display: block
 .made-for a { display: inline; padding: 0; }
 #share { margin: .75rem 0; }
 /* Part by part: the picture first, and the way on always in reach. */
-.guided .spread { max-width: 26rem; } .pair { position: sticky; bottom: 0; z-index: 3; background: var(--paper); padding: .5rem 0; box-shadow: 0 -.5rem .5rem var(--paper); } .guided .reason { bottom: 4.75rem; }
+.guided .spread { max-width: 26rem; } .pair { position: sticky; bottom: 0; z-index: 3; max-width: none; background: var(--paper); padding: .5rem max(0px, 100% - 34rem) .5rem 0; box-shadow: 0 -.5rem .5rem var(--paper); } .guided .reason { bottom: 4.75rem; }
 @media (max-width: 43.99rem) { .pair { bottom: calc(3.75rem + env(safe-area-inset-bottom)); } .guided .reason { bottom: calc(8.25rem + env(safe-area-inset-bottom)); } }

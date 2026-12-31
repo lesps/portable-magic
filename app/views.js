@@ -217,7 +217,7 @@ function card(m, id) {
       <h1>${esc(c.name)}</h1>
       <p class="keywords">${esc(c.keywords.join(', '))}</p>
       <p class="to-grid"><a href="${grid}">${label}</a></p>${c.group === 'number' ? `
-      <p class="to-grid">${m.out?.includes(c.id) ? 'This card is in your charm. <a href="#/rituals/ask=out">Change that</a>' : `<a href="#/ritual/happen${m.you && !m.out?.includes(m.you) ? `/you=${m.you}` : ''}/steps=${c.id}${m.out?.length ? `/out=${m.out.join('.')}` : ''}/ask=steps">Use this in a ritual</a>`}</p>` : ''}
+      <p class="to-grid">${m.out?.includes(c.id) ? 'This card is in your charm. <a href="#/rituals/ask=out">Change that</a>' : `<a href="#/ritual/happen${m.you && !m.out?.includes(m.you) ? `/you=${m.you}` : ''}/steps=${c.id}/ask=steps">Use this in a ritual</a>`}</p>` : ''}
       <p class="meaning">${esc(c.meaning)}</p>
       <p class="shadow"><b>Harder side:</b> ${esc(c.shadow)}</p>
       ${c.other ? `<p class="differs">${esc(difference(m, c))} <a href="#/settings">Settings</a></p>` : ''}
@@ -279,9 +279,9 @@ function settings(m) {
     <h1>Settings</h1>
     <label class="switch"><input type="checkbox" id="tyson" role="switch"${on ? ' checked' : ''}><span>Use Tyson’s set</span></label>
     <p>${on ? 'On. The app shows the changes Donald Tyson proposes in the appendix to Portable Magic.' : 'Off. The app shows the standard Golden Dawn set, which most modern decks follow.'} Six trumps and two directions differ. ${on ? 'Rituals follow: you face south, the Aces are laid from there, and the ring of signs turns so that Taurus is in the east.' : 'In rituals you face east, and Aries is in the east of the ring. With Tyson’s set you face south, and Taurus is in the east.'} Everything else stays the same.</p>
-    <table class="compare"><thead><tr><th scope="col">Card</th><th scope="col">Tyson</th><th scope="col">Standard</th></tr></thead><tbody>
-      ${differ.map(c => `<tr><th scope="row">${cardLink(c)}</th><td>${on ? here(c) : there(c)}</td><td>${on ? there(c) : here(c)}</td></tr>`).join('')}
-      ${turned.map(([el, e]) => `<tr><th scope="row">${partLink('element', el)}</th><td>${on ? e.direction : e.other}</td><td>${on ? e.other : e.direction}</td></tr>`).join('')}
+    <table class="compare"><thead><tr><th scope="col">Card</th><th scope="col">Standard</th><th scope="col">Tyson</th></tr></thead><tbody>
+      ${differ.map(c => `<tr><th scope="row">${cardLink(c)}</th><td>${on ? there(c) : here(c)}</td><td>${on ? here(c) : there(c)}</td></tr>`).join('')}
+      ${turned.map(([el, e]) => `<tr><th scope="row">${partLink('element', el)}</th><td>${on ? e.other : e.direction}</td><td>${on ? e.direction : e.other}</td></tr>`).join('')}
     </tbody></table>
     <p class="note">The drawings carry the standard numbers. With Tyson’s set on, four cards say so.</p>
     <h2>Your own card</h2>

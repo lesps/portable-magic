@@ -24,11 +24,10 @@ export function positions(t, lay) {
   });
 }
 
-// `r.all` keeps the frame still while a layout is unfinished, and `fresh` marks the cards of the current step.
+// The frame fits the cards laid so far, and `fresh` marks the cards of the current step.
 export function spread(m, t, r, { chosen = '', to, label, fresh = r.lay, numbered = false } = {}) {
   const at = positions(t, r.lay), quarters = Object.keys(COMPASS), turned = d => (COMPASS[d] - COMPASS[t.facing] + 360) % 360;
-  const all = r.all ?? r.lay;
-  const far = d => (all.some(l => l.role === 'ten') ? OUT + H / 2 + .4 : d === r.quarter && all.some(l => l.role === 'door') ? DOOR + H + .5 : EDGE);
+  const far = d => (r.lay.some(l => l.role === 'ten') ? OUT + H / 2 + .4 : d === r.quarter && r.lay.some(l => l.role === 'door') ? DOOR + H + .5 : EDGE);
   const reach = Object.fromEntries(quarters.map(d => [turned(d), far(d) + .3]));
   const wide = reach[90] + reach[270], tall = reach[0] + reach[180], pct = (v, whole) => ((100 * v) / whole).toFixed(2);
   const place = ([x, y]) => `left:${pct(x + reach[270], wide)}%;top:${pct(y + reach[0], tall)}%`;

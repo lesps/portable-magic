@@ -21,7 +21,7 @@ const CARE = ['wands-9b', 'swords-4']; // situations about health
 const MARK = { favorable: '+ favorable', mixed: '± mixed', difficult: '− difficult' };
 
 // Address: #/ritual/happen/you=wands-queen/steps=pentacles-3.wands-4b. A "b" picks a card's second situation.
-const NAMES = { set: 'set', you: 'you', under: 'for', people: 'with', who: 'who', steps: 'steps', solo: 'solo', about: 'about', planets: 'planets', sky: 'sky', maybe: 'maybe', out: 'out', stay: 'stay', quiet: 'quiet', ask: 'ask', trouble: 'trouble', suit: 'suit', by: 'by', pick: 'pick', planet: 'planet', why: 'why', at: 'at' };
+const NAMES = { set: 'set', you: 'you', under: 'for', people: 'with', who: 'who', steps: 'steps', solo: 'solo', about: 'about', planets: 'planets', sky: 'sky', maybe: 'maybe', stay: 'stay', quiet: 'quiet', ask: 'ask', trouble: 'trouble', suit: 'suit', by: 'by', pick: 'pick', planet: 'planet', why: 'why', at: 'at' };
 const bare = raw => raw.replace(/b$/, '');
 const ids = s => s.steps.map(bare);
 const suitOf = id => id.split('-')[0];
@@ -33,7 +33,7 @@ export function read(m, kind, parts) {
   const onto = k => some(k, p => p.includes('-')).map(p => p.split('-')).filter(([p, ...z]) => Object.hasOwn(m.planets, p) && z.every(x => Object.hasOwn(m.signs, x))), pairs = onto('planets');
   return { kind, set: one('set', ['tyson', 'standard']), you: group(get('you')) === 'court' ? get('you') : '', under: some('under', x => group(x) === 'court'), people: some('people', x => group(x) === 'court'), who: one('who', ['me']),
     steps: some('steps', x => group(bare(x)) === 'number'), solo: one('solo', ['1']), about: one('about', suits), planets: get('planets') === 'off' ? 'off' : pairs.length ? Object.fromEntries(pairs) : '', sky: Object.fromEntries(onto('sky').map(([p, z]) => [p, z])), maybe: Object.fromEntries(onto('maybe').map(([p, ...z]) => [p, z])),
-    out: some('out', x => ['number', 'court'].includes(group(x))), stay: one('stay', ['1']), quiet: one('quiet', ['1']), ask: one('ask', ['you', 'who', 'for', 'with', 'steps', 'about', 'planets', 'out', 'date', 'sky', 'help']), trouble: isHard(m, get('trouble')) ? get('trouble') : '',
+    out: m.out ?? [], stay: one('stay', ['1']), quiet: one('quiet', ['1']), ask: one('ask', ['you', 'who', 'for', 'with', 'steps', 'about', 'planets', 'out', 'date', 'sky', 'help', ...(kind ? [] : ['kept'])]), trouble: isHard(m, get('trouble')) ? get('trouble') : '',
     suit: one('suit', suits), by: one('by', ['card']), pick: one('pick', [...suits, ...RANKS, ...Array.from({ length: 10 }, (_, i) => `${i + 1}`)]), planet: one('planet', Object.keys(m.planets)), why: group(get('why')) ? get('why') : '', at: one('at', ['1', '2', '3', '4', '5', '6', '7', '8']) };
 }
 const flat = x => (Array.isArray(x) ? x.join('.') : typeof x === 'object' ? Object.entries(x).map(p => p.flat().join('-')).join('.') : x ?? '');
@@ -46,7 +46,7 @@ const mixed = s => new Set(ids(s).map(suitOf)).size > 1;
 const SEVEN = 7;
 export const question = s => (s.ask === 'help' && !s.trouble ? 'steps' : s.ask) || (!s.kind ? '' : !s.you ? 'you' : s.kind === 'clear' ? '' : s.kind === 'spirit' ? (s.steps.length ? '' : 'steps')
   : s.kind === 'reach' ? (!s.people.length ? 'with' : Object.keys(s.sky).length === SEVEN ? '' : Object.keys(s.sky).length ? 'sky' : 'date') : !(s.who || s.under.length || s.people.length) ? 'who' : !(s.steps.length || s.solo) ? 'steps' : mixed(s) && !s.about ? 'about' : '');
-const spec = s => ({ kind: s.kind, you: s.you, under: s.under, people: s.people, steps: ids(s), about: s.about, planets: s.planets || 'matched', sky: s.sky, out: s.out, stay: s.stay });
+const spec = s => ({ kind: s.kind, you: s.you, under: s.under, people: s.people, steps: ids(s), about: s.about, planets: s.planets || 'matched', sky: s.sky, stay: s.stay });
 
 const situations = (m, id) => m.situations.filter(x => x.card === id);
 const situation = (m, raw) => (x => x[raw.endsWith('b') ? 1 : 0] ?? x[0])(situations(m, bare(raw))).text;
@@ -73,7 +73,7 @@ const small = id => `<img src="cards/small/${id}.webp" width="160" height="274" 
 
 const SWAPS = ['happen', 'charm']; // these two are made of the same cards, so choices carry over
 function soFar(m, s, on = '') {
-  const items = [!on && ['Ritual', KIND[s.kind].name, next({ ...(SWAPS.includes(s.kind) ? s : { out: s.out, you: s.you, under: s.under }), kind: '', set: '' }, {})], s.you && ['You', m.byId[s.you].name, next(s, { ask: 'you' })],
+  const items = [!on && ['Ritual', KIND[s.kind].name, next({ ...(SWAPS.includes(s.kind) ? s : { you: s.you, under: s.under }), kind: '', set: '' }, {})], s.you && ['You', m.byId[s.you].name, next(s, { ask: 'you' })],
     s.under.length && ['For', s.under.map(x => m.byId[x].name).join(', '), next(s, { ask: 'who' })], s.people.length && [s.kind === 'reach' ? 'To' : 'With', s.people.map(x => m.byId[x].name).join(', '), next(s, { ask: s.kind === 'reach' ? 'with' : 'who' })],
     s.who && !s.under.length && !s.people.length && ['Who', 'Only me', next(s, { ask: 'who' })],
     ...(on === 'steps' ? [] : s.steps).map((x, i) => [s.steps.length > 1 ? `Step ${i + 1}` : 'Wish', situation(m, x), next(s, { ask: 'steps' })]), !on && s.kind === 'reach' && ['Signs', 'From their birth', next(s, { ask: 'date' })], s.solo && ['Wish', 'The person alone', next(s, { ask: 'steps' })],
@@ -117,8 +117,8 @@ const SCREENS = {
   date,
   sky,
   out: (m, s) => ask(m, s, 'Which cards are out?', `<p>A charm keeps its cards, so they can’t be used until it ends. Tap each one that is in a charm now. The app remembers them on this device only.</p>
-    ${s.out.length ? `<ul class="chosen">${s.out.map(id => `<li>${small(id)}<span>${name(m, id)}</span>${link(here(s, { out: s.out.filter(x => x !== id) }), 'It’s back', { replace: true, back: id, label: `${m.byId[id].name} is back in the deck` })}</li>`).join('')}</ul>${link(next(s, {}), 'That’s all of them', { cls: 'go' })}` : ''}
-    ${picker(m, s, { allow: c => c.group !== 'ace', taken: c => (s.out.includes(c.id) ? 'Already out' : ''), to: id => here(s, { pick: '', out: [...s.out, id] }), mark: true })}`, { focus: s.pick && '.picker [aria-current]', say: s.out.length ? `Out: ${s.out.map(id => m.byId[id].name).join(', ')}.` : 'No cards are out.' }),
+    ${s.out.length ? `<ul class="chosen">${s.out.map(id => `<li>${small(id)}<span>${name(m, id)}</span>${link(here(s, {}), 'It’s back', { replace: true, back: id, label: `${m.byId[id].name} is back in the deck` })}</li>`).join('')}</ul>${link(next(s, {}), 'That’s all of them', { cls: 'go' })}` : ''}
+    ${picker(m, s, { allow: c => c.group !== 'ace', taken: c => (s.out.includes(c.id) ? 'Already out' : ''), to: id => here(s, { pick: '' }), mark: true })}`, { focus: s.pick && '.picker [aria-current]', say: s.out.length ? `Out: ${s.out.map(id => m.byId[id].name).join(', ')}.` : 'No cards are out.' }),
 };
 
 const picker = (m, s, { allow, taken: why, to, mark }) => {
@@ -143,7 +143,7 @@ function date(m, s) {
   <button type="button" class="btn go" id="cast">Work out the seven signs</button>
   <p class="note">This happens on your device and the date isn’t kept, only the signs. The day is counted in this device’s time zone, so for someone born far away the Moon can be one sign off.</p>
   <p><a href="${next(s, { ask: 'sky', sky: {}, maybe: {} })}">You have their birth chart? Tap the signs instead</a></p>
-  <p>Don’t know it? This ritual needs the seven signs. <a href="${next({ kind: 'happen', you: s.you, under: s.under, people: s.people, out: s.out }, {})}">Turn a simpler one toward them instead</a></p>`, { focus: '#born' });
+  <p>Don’t know it? This ritual needs the seven signs. <a href="${next({ kind: 'happen', you: s.you, under: s.under, people: s.people }, {})}">Turn a simpler one toward them instead</a></p>`, { focus: '#born' });
 }
 export function withBirth(m, hash, day, offset) {
   const [, , kind, ...parts] = hash.split('/'), s = read(m, kind, parts), found = Object.entries(chart(day, { offset })), keep = f => Object.fromEntries(found.filter(f));
@@ -295,7 +295,7 @@ const ending = (m, s, r) => (s.kind === 'spirit' ? `<p>Say in your mind what you
     <p>The book prefers a charm for a single day, and a few weeks at most (page 186). After that the cards go back in the deck.</p>
     <p>Gather the other cards, the last one laid first, and shuffle them back.</p>
     ${isOut(m, r.keep).length === r.keep.length ? `<p>The app remembers that ${r.keep.length > 1 ? 'these cards are' : 'this card is'} out, on this device only. ${putBack(s, r.keep)}</p><p><a href="#/rituals">Plan another ritual</a></p>`
-    : `<p>The app can remember that ${r.keep.length > 1 ? 'they are' : 'it is'} out, on this device only, and leave ${r.keep.length > 1 ? 'them' : 'it'} out of your next rituals until you say ${r.keep.length > 1 ? 'they’re' : 'it’s'} back.</p>${link(next({ out: [...new Set([...s.out, ...r.keep])], you: s.you }, {}), 'Remember, and plan another ritual', { out: r.keep.join('.') })}`}`
+    : `<p>The app can remember that ${r.keep.length > 1 ? 'they are' : 'it is'} out, on this device only, and leave ${r.keep.length > 1 ? 'them' : 'it'} out of your next rituals until you say ${r.keep.length > 1 ? 'they’re' : 'it’s'} back.</p>${link(next({ you: s.you }, { ask: 'kept' }), 'Remember, and plan another ritual', { out: r.keep.join('.') })}`}`
   : `<p>${s.kind === 'clear' ? 'Let each quarter go quiet before you move on.' : 'Then let the wish go and think of something else.'} Gather the cards, the last one laid first, and shuffle them back.</p>`);
 
 const closing = s => ({ spirit: 'Asking, and gathering up', reach: 'Being together, and gathering up' }[s.kind] ?? 'Gathering up');
@@ -309,7 +309,7 @@ function whyBox(m, s, t, r) {
 
 // One part at a time, for doing it at a table.
 function guided(m, s, t, r) {
-  const n = +s.at, last = r.phases.length + 1, p = r.phases[n - 1], title = p ? phaseOf(s, p)[0] : closing(s), laid = { ...r, all: r.lay, lay: r.phases.slice(0, n).flatMap(x => x.lay) };
+  const n = +s.at, last = r.phases.length + 1, p = r.phases[n - 1], title = p ? phaseOf(s, p)[0] : closing(s), laid = { ...r, lay: r.phases.slice(0, n).flatMap(x => x.lay) };
   return page(title, `<p class="over"><a href="${next(s, {})}">${KIND[s.kind].name}</a> Part ${Math.min(n, last)} of ${last}</p><h1>${title}</h1>
     <div class="guided">${p ? spread_(m, s, t, laid, { fresh: p.lay.length ? p.lay : laid.lay, numbered: p.id === 'ring' }) + (s.why ? whyBox(m, s, t, laid) : '') : ''}
     ${p ? `${phase(m, s, t, r, p)}<p>${showWords(s)}</p>` : ending(m, s, r)}</div>
@@ -363,19 +363,21 @@ function home(m, s) {
   const you = [s.you, m.you].find(id => id && !s.out.includes(id)) ?? '', base = { ...s, you };
   const kinds = Object.entries(KIND).map(([kind, k]) => {
     const blocked = kind === 'clear' && s.out.some(id => tens(table(m)).includes(id)), body = `<span><b>${k.name}</b><small>${k.short}</small></span>`;
-    return blocked ? off(body, 'It needs all four Tens, and one is in your charm', 'wide') : link(next({ ...(SWAPS.includes(kind) ? s : { out: s.out, quiet: s.quiet, under: kind === 'spirit' ? [] : s.under }), kind, you, ...(kind === 'charm' && { solo: '' }) }, {}), body, { cls: 'wide' });
+    return blocked ? off(body, 'It needs all four Tens, and one is in your charm', 'wide') : link(next({ ...(SWAPS.includes(kind) ? s : { quiet: s.quiet, under: kind === 'spirit' ? [] : s.under }), kind, you, ...(kind === 'charm' && { solo: '' }) }, {}), body, { cls: 'wide' });
   });
+  const kept = s.ask === 'kept' && s.out.length ? `Remembered: the ${list(m, s.out)} ${s.out.length > 1 ? 'are' : 'is'} out.` : '';
   return page('Rituals', `<h1>Rituals</h1>
+    ${kept ? `<p class="warn">${kept}</p>` : ''}
     <p>Pick what you want and the app lays out the cards for it, by the rules of Donald Tyson’s Portable Magic, with a reason for each one. You need the cards on a table and nothing else.</p>
     ${s.steps.length + s.people.length ? '<p class="hint">Your people and steps come along if you pick one of the first two.</p>' : ''}
     <div class="areas kinds">${kinds.join('')}</div>
     <h2>Before you start</h2>
     <ul class="chosen">
       <li>${you ? small(you) : ''}<span>${you ? `You are the ${name(m, you)}` : 'Your own card'}<small>${you ? 'It stands at the center of every ritual.' : 'One of the sixteen people. It stands at the center of every ritual.'}</small></span>${link(next(base, { ask: 'you' }), you ? 'Change' : 'Pick it')}</li>
-      <li><span>${s.out.length ? `Out of the deck: ${list(m, s.out)}` : 'Is a charm out?'}<small>Its cards can’t be used until it ends.</small></span>${link(next(base, { ask: 'out' }), s.out.length ? 'Change' : 'Tell the app')}</li>
+      <li><span>${s.out.length ? `Out of the deck: ${list(m, s.out)}` : 'Is a charm out?'}<small>${!s.out.length ? 'Its cards can’t be used until it ends.' : s.out.length > 1 ? 'They’re in your charm until you say they’re back.' : 'It’s in your charm until you say it’s back.'}</small></span>${link(next(base, { ask: 'out' }), s.out.length ? 'Change' : 'Tell the app')}</li>
     </ul>
     <h2>How it works</h2>
-    <p>Every ritual has the same shape: an altar of four Aces with you on top, a ring of the twelve signs, and, except for clearing a space, a triangle that your wish goes out by. <a href="#/rituals/rules">The rules, written as a grammar</a></p>`);
+    <p>Every ritual has the same shape: an altar of four Aces with you on top, a ring of the twelve signs, and, except for clearing a space, a triangle that your wish goes out by. <a href="#/rituals/rules">The rules, written as a grammar</a></p>`, { say: kept });
 }
 
 const rulesPage = () => page('The rules of a ritual', `<p class="over"><a href="#/rituals">Rituals</a></p><h1>The rules of a ritual</h1>
@@ -391,7 +393,7 @@ const rulesPage = () => page('The rules of a ritual', `<p class="over"><a href="
 
 export function rituals(m, ...parts) {
   if (parts[0] === 'rules') return rulesPage();
-  const s = { ...read(m, '', parts), ...(m.out && { out: m.out }) }; // what the device remembers is newer than an old address
+  const s = read(m, '', parts);
   return ['you', 'out'].includes(s.ask) ? SCREENS[s.ask](m, s) : home(m, s);
 }
 export function ritual(mine, kind, ...parts) {

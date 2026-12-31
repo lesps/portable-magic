@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.1 - 2026-12-31
+
+- Which cards are in a charm comes from the device alone. Addresses and shared links no longer carry it, and old ones that do still open
+- After "Remember, and plan another ritual" the first line says which cards are out
+- Until the triangle is laid the picture is only as big as the ring, so all of it fits on a phone
+- Settings puts the standard set first
+- On a wide screen the bar with Next covers the text behind it
+
 ## 0.8.0 - 2026-12-31
 
 - The standard Golden Dawn set is the default. Tyson's set is a choice in Settings, and stays on for anyone who turned it on

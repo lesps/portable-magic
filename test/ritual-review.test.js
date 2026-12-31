@@ -129,6 +129,7 @@ test('11. the birth date page shows its message and has a way on without a date'
 });
 
 test('small things: Settings tells of the facing, search knows more words, and a number card leads to a ritual', () => {
+  assert.match(at(gd, '#/settings'), /<th scope="col">Standard<\/th><th scope="col">Tyson<\/th>/);
   assert.match(at(ty, '#/settings'), /you face south, .*Taurus is in the east/);
   assert.match(at(gd, '#/settings'), /you face east, .*Aries is in the east/);
   for (const q of ['ritual', 'charm', 'spell', 'talisman', 'banish', 'spirit']) assert.ok(search(ty, q).pages.some(p => p.href === '#/rituals'), q);
@@ -154,4 +155,14 @@ test('a shared plan opens in the set it was made in, whichever set the reader us
 test('the ring starts at the quarter you face, and says so', () => {
   assert.match(text(at(ty, WHOLE[0])), /Start in the south and go with the sun: 1 Strength, .* 10 The Hierophant, .* 12 Temperance/);
   assert.match(text(at(gd, WHOLE[0])), /Start in the east and go with the sun: 1 The Emperor, .* 12 The Moon/);
+});
+
+test('until the triangle is laid the picture is only as big as the ring, whichever way the triangle goes', () => {
+  const frame = html => html.match(/aspect-ratio:([\d.]+)\/([\d.]+)/).slice(1).map(Number);
+  for (const m of sets) for (const suit of ['wands', 'cups', 'swords', 'pentacles']) {
+    const h = `#/ritual/happen/you=wands-king/who=me/steps=${suit}-2`, parts = [1, 2, 3].map(n => frame(at(m, `${h}/at=${n}`)));
+    for (const [w, t] of parts) assert.deepEqual([w, t], parts[0]);
+    assert.equal(parts[0][0], parts[0][1], suit);
+    assert.ok(frame(at(m, `${h}/at=4`)).some(x => x > parts[0][0]));
+  }
 });
