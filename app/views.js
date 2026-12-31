@@ -1,6 +1,7 @@
 import { search, withPart, partInfo, reason, roman } from './model.js';
 import { esc, enc, cap, NUMBER, PLURAL, RANKS, symbol, partHref, cardHref } from './html.js';
 import { cardPicker, signGrid, planetButtons, elementButtons, numberButtons, areaButtons, siblings, AREAS } from './buttons.js';
+import { rituals, ritual } from './ritual.js';
 
 export { esc };
 const SCANS = 'https://github.com/mixvlad/TarotCards';
@@ -281,7 +282,10 @@ function settings(m) {
       ${differ.map(c => `<tr><th scope="row">${cardLink(c)}</th><td>${on ? here(c) : there(c)}</td><td>${on ? there(c) : here(c)}</td></tr>`).join('')}
       ${turned.map(([el, e]) => `<tr><th scope="row">${partLink('element', el)}</th><td>${on ? e.direction : e.other}</td><td>${on ? e.other : e.direction}</td></tr>`).join('')}
     </tbody></table>
-    <p class="note">The drawings carry the standard numbers. With Tyson’s set on, four cards say so.</p>` };
+    <p class="note">The drawings carry the standard numbers. With Tyson’s set on, four cards say so.</p>
+    <h2>Your own card</h2>
+    ${m.you ? `<p>In rituals you are the ${esc(m.byId[m.you].name)}. This is kept on this device only.</p><p><button type="button" class="btn" id="forget">Forget it</button></p>` : '<p>None is remembered. A ritual asks for it the first time.</p>'}
+    <p><a href="#/rituals/ask=you">${m.you ? 'Pick another card' : 'Pick your card'}</a></p>` };
 }
 
 function about(m) {
@@ -293,14 +297,17 @@ function about(m) {
     <h2>Old and new</h2>
     <p>Many of the traditions are ancient. Joining them to the tarot was mostly the work of the 18th, 19th and 20th centuries, and each pattern gives both dates.</p>
     <h2>This app’s own wording</h2>
-    <p>These parts are newly written and are not part of any tradition: the card meanings, the “Together” lines, the theme names in the trump grid, the marks for favorable and difficult, the situations under Browse, and the everyday words that search understands.</p>
+    <p>These parts are newly written and are not part of any tradition: the card meanings, the “Together” lines, the theme names in the trump grid, the marks for favorable and difficult, the situations under Browse, the everyday words that search understands, and the lines to say in a ritual.</p>
+    <h2>Rituals</h2>
+    <p>The ritual pages follow the method of Portable Magic. The app explains how each layout is worked out and takes no side on whether magic works. A ritual about health goes alongside care, not instead of it.</p>
+    <p>The app allows any layout the rules allow. Where a choice goes against the book’s advice, such as a difficult card on a person, it says so and offers a gentler way. The app differs from the book in three places: it ranks the places for the planets, it doesn’t repeat the book’s ideas for changing someone’s mind without their knowing, and it stops at three steps, where the book says both three and more.</p>
     <h2>Credits</h2>
     <p>The idea for this app came from reading Donald Tyson’s Portable Magic (Llewellyn, 2006). The app isn’t connected with the author or publisher.</p>
     <h2>The pictures</h2>
     <p>Pamela Colman Smith drew them for the deck that William Rider &amp; Son published in London in 1909, and they are in the public domain.</p>
     <p>The scans come from the <a href="${SCANS}" rel="noopener">TarotCards</a> collection on GitHub. They are cleaned scans of the 1909 or 1910 printing, originally from Wikimedia Commons, as that collection states. We checked all 78 by eye and found nothing that contradicts it, but we haven’t traced the scans back ourselves.</p>
     <h2>Privacy</h2>
-    <p>The app has no account and no tracking. It remembers one choice, on your device only: which set you use.</p>` };
+    <p>The app has no account and no tracking. It remembers two things, on your device only: which set you use, and your own card for rituals if you pick one. Settings can forget the card. A ritual’s choices live in its address and nowhere else.</p>` };
 }
 
 const missing = () => ({ title: 'Page not found', html: '<h1>Page not found</h1><p>That address doesn’t match a card or a pattern. <a href="#/">Pick a card</a></p>' });
@@ -308,7 +315,7 @@ const missing = () => ({ title: 'Page not found', html: '<h1>Page not found</h1>
 export function render(m, hash) {
   let path;
   try { path = hash.replace(/^#?\/?/, '').split('/').map(decodeURIComponent); } catch { return missing(); }
-  const [page, a, b] = path, pages = { '': x => pick(x), pick, trumps, numbers, courts, browse, topic, search: searchPage, settings, about, card, part, pattern };
-  return Object.hasOwn(pages, page) ? pages[page](m, a, b) : missing();
+  const [page, ...rest] = path, pages = { '': x => pick(x), pick, trumps, numbers, courts, browse, topic, search: searchPage, settings, about, card, part, pattern, rituals, ritual };
+  return (Object.hasOwn(pages, page) && pages[page](m, ...rest)) || missing();
 }
 export const searchHash = text => `#/search${text ? `/${enc(text)}` : ''}`;

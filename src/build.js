@@ -30,10 +30,10 @@ const lines = f => readFileSync(here(f), 'utf8').trim().split('\n').map(l => l.s
 // How readers of the drawings differ, kept apart from the meaning: what is drawn, then what they read in it.
 const pictures = Object.fromEntries(lines('pictures.txt').map(([id, t]) => [id, t.split(', so they read ')]));
 const together = Object.fromEntries(lines('together.txt'));
-// Situations are shared with the ritual generator's file. Each one leads to a number card, and `words` helps search find it.
+// Each situation leads to a number card, and `words` helps search find it.
 const situations = readFileSync(here('intents.txt'), 'utf8').split('# Troubles').flatMap((half, i) => half.split('\n').filter(l => l.includes('|') && /^\w+-\d/.test(l)).flatMap(l => {
-  const [id, uses, words] = l.split('|').map(x => x.trim());
-  return uses.split(';').map(text => ({ text: text.trim(), card: id, trouble: i === 1, words }));
+  const [id, uses, words, last] = l.split('|').map(x => x.trim());
+  return uses.split(';').map(text => ({ text: text.trim(), card: id, trouble: i === 1, words, ...(i === 1 && { answers: last.split(' ') }) }));
 }));
 const topics = lines('topics.txt').map(([words, ids]) => ({ words: words.split(', '), cards: ids.split(', ') }));
 
@@ -56,7 +56,7 @@ const cards = deck().map(c => {
 });
 const data = { version: 1, system: 'golden-dawn', patterns: GROUPS, elements: ELEMENTS, signs: SIGN_INFO, planets: PLANETS, sephiroth: SEPHIROTH, cards, situations, topics, sources: SOURCES };
 
-const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'app/buttons.js', 'app/html.js', 'data/tarot.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'app/buttons.js', 'app/html.js', 'app/ritual.js', 'app/layout.js', 'app/rules.js', 'app/grammar.js', 'app/words.js', 'data/tarot.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 // The cache name is a hash of the cached files, so any change reaches installed copies and an unchanged build stays put.
 // The pictures have their own cache, filled as cards are viewed, so an app update doesn't throw them away.

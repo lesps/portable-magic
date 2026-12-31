@@ -4452,79 +4452,131 @@
    "text": "A quarrel that keeps being fed",
    "card": "wands-5",
    "trouble": true,
-   "words": "quarrel fight conflict strife rivalry argue argument feud"
+   "words": "quarrel fight conflict strife rivalry argue argument feud",
+   "answers": [
+    "swords-2",
+    "wands-4"
+   ]
   },
   {
    "text": "Pressure or revenge from someone with power",
    "card": "wands-10",
    "trouble": true,
-   "words": "bully pressure revenge oppression abuse cruel boss force overwork burden"
+   "words": "bully pressure revenge oppression abuse cruel boss force overwork burden",
+   "answers": [
+    "wands-7",
+    "wands-9"
+   ]
   },
   {
    "text": "A letdown in love or friendship",
    "card": "cups-5",
    "trouble": true,
-   "words": "breakup heartbreak disappointed disappointment grief betrayal betrayed split divorce loss"
+   "words": "breakup heartbreak disappointed disappointment grief betrayal betrayed split divorce loss",
+   "answers": [
+    "cups-2",
+    "cups-6"
+   ]
   },
   {
    "text": "A promise that looks better than it is",
    "card": "cups-7",
    "trouble": true,
-   "words": "illusion temptation scam fantasy deceive tempting mistake"
+   "words": "illusion temptation scam fantasy deceive tempting mistake",
+   "answers": [
+    "pentacles-8",
+    "swords-6"
+   ]
   },
   {
    "text": "Losing heart just as it goes well",
    "card": "cups-8",
    "trouble": true,
-   "words": "quit abandon bored motivation interest leaving"
+   "words": "quit abandon bored motivation interest leaving",
+   "answers": [
+    "cups-10",
+    "wands-9"
+   ]
   },
   {
    "text": "A source of sorrow or separation",
    "card": "swords-3",
    "trouble": true,
-   "words": "sad sorrow tears separation upset grief hurt"
+   "words": "sad sorrow tears separation upset grief hurt",
+   "answers": [
+    "swords-2",
+    "swords-4"
+   ]
   },
   {
    "text": "A defeat or lost standing",
    "card": "swords-5",
    "trouble": true,
-   "words": "lose losing lost defeat failure fail demoted fired"
+   "words": "lose losing lost defeat failure fail demoted fired",
+   "answers": [
+    "wands-6",
+    "wands-3"
+   ]
   },
   {
    "text": "Stopping just short",
    "card": "swords-7",
    "trouble": true,
-   "words": "quit procrastinate procrastinating waver stuck almost"
+   "words": "quit procrastinate procrastinating waver stuck almost",
+   "answers": [
+    "wands-9",
+    "wands-4"
+   ]
   },
   {
    "text": "Being boxed in by small things",
    "card": "swords-8",
    "trouble": true,
-   "words": "stuck trapped restricted restriction blocked paperwork details overwhelmed"
+   "words": "stuck trapped restricted restriction blocked paperwork details overwhelmed",
+   "answers": [
+    "wands-8",
+    "pentacles-2"
+   ]
   },
   {
    "text": "Despair or cruelty",
    "card": "swords-9",
    "trouble": true,
-   "words": "despair cruelty anxiety nightmare dread fear misery"
+   "words": "despair cruelty anxiety nightmare dread fear misery",
+   "answers": [
+    "swords-4",
+    "wands-7"
+   ]
   },
   {
    "text": "Work falling apart",
    "card": "swords-10",
    "trouble": true,
-   "words": "ruin collapse disaster disruption broken failure over"
+   "words": "ruin collapse disaster disruption broken failure over",
+   "answers": [
+    "wands-4",
+    "cups-6"
+   ]
   },
   {
    "text": "Money or job trouble",
    "card": "pentacles-5",
    "trouble": true,
-   "words": "broke poor debt unemployed laid fired bills rent money worry"
+   "words": "broke poor debt unemployed laid fired bills rent money worry",
+   "answers": [
+    "pentacles-3",
+    "pentacles-6"
+   ]
   },
   {
    "text": "Much work for little return",
    "card": "pentacles-7",
    "trouble": true,
-   "words": "unprofitable underpaid pointless wasted return slow invest"
+   "words": "unprofitable underpaid pointless wasted return slow invest",
+   "answers": [
+    "swords-6",
+    "pentacles-6"
+   ]
   }
  ],
  "topics": [
