@@ -17,17 +17,23 @@
 <header>
   <div class="bar">
     <a class="brand" href="#/">Tarot by Pattern</a>
-    <label class="switch"><input type="checkbox" id="tyson" role="switch"><span>Tyson’s changes</span></label>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/" data-section="cards">Cards</a>
+      <a href="#/trumps" data-section="trumps">Trumps</a>
+      <a href="#/numbers" data-section="numbers">Numbers</a>
+      <a href="#/browse" data-section="browse">Browse</a>
+    </nav>
+    <a class="icon find" href="#/search" data-section="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+    <a class="icon" href="#/settings" data-section="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10m6 0h2M3 17h2m6 0h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></a>
   </div>
   <form id="search" role="search">
-    <label for="q">Find a card, a keyword or a part</label>
-    <input id="q" type="search" placeholder="3 swords, grief, Saturn" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    <label for="q">Search cards, keywords, planets or signs</label>
+    <input id="q" type="search" placeholder="grief, dominion, Saturn in Libra" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
   </form>
 </header>
-<main>
-  <div id="results" aria-live="polite"></div>
-  <div id="view" tabindex="-1"><noscript>This app needs JavaScript.</noscript></div>
-</main>
-<footer><a href="#/trumps">Trumps</a><a href="#/numbers">Numbers</a><a href="#/courts">Courts</a><a href="#/about">About</a></footer>
+<main id="view"><noscript>This app needs JavaScript.</noscript></main>
+<p id="say" class="sr" role="status"></p>
+<dialog id="zoom" aria-label="The picture, enlarged"></dialog>
+<footer><a href="#/about" data-section="about">About</a></footer>
 </body>
 </html>

@@ -1,40 +1,99 @@
-import { model } from './model.js';
-import { render, results } from './views.js';
+import { model, systemFor } from './model.js';
+import { render, go, searchHash } from './views.js';
 
-const $ = id => document.getElementById(id), KEY = 'tarot-by-pattern:system';
-const view = $('view'), found = $('results'), box = $('q'), tyson = $('tyson');
-const store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } }, set: v => { try { localStorage.setItem(KEY, v); } catch { /* private mode: the switch still works until reload */ } } };
+const $ = id => document.getElementById(id), KEY = 'tarot-by-pattern:set';
+const view = $('view'), box = $('q'), zoom = $('zoom');
+const store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } }, set: v => { try { localStorage.setItem(KEY, v); } catch { /* private mode: the choice still works until reload */ } } };
+const here = () => location.hash || '#/';
 
-let data, m;
-const setSystem = () => { m = model(data, tyson.checked ? 'tyson' : 'golden-dawn'); };
+let data, m, last = '';
+const setSystem = stored => { m = model(data, systemFor(stored)); };
+const say = text => { $('say').textContent = text; };
 
 function show() {
-  const { title, html } = render(m, location.hash);
-  view.innerHTML = html;
-  document.title = title === 'Tarot by Pattern' ? title : `${title} · Tarot by Pattern`;
-}
-function find() {
-  const q = box.value.trim();
-  found.innerHTML = q ? results(m, q) : '';
-  view.hidden = Boolean(q);
+  const page = render(m, here());
+  view.innerHTML = page.html;
+  document.title = page.title === 'Tarot by Pattern' ? page.title : `${page.title} · Tarot by Pattern`;
+  document.body.dataset.section = page.section ?? '';
+  for (const a of document.querySelectorAll('[data-section]:not(body)')) {
+    if (a.dataset.section === page.section) a.setAttribute('aria-current', a.hash === here() ? 'page' : 'true');
+    else a.removeAttribute('aria-current');
+  }
+  view.querySelector('h1').tabIndex = -1;
+  last = here();
+  return page;
 }
 
-addEventListener('hashchange', () => { box.value = ''; find(); show(); scrollTo(0, 0); view.focus({ preventScroll: true }); });
-box.addEventListener('input', find);
+// Each history entry keeps its own scroll position, so Back returns to the same place.
+let entry, count = 0;
+let places = {};
+try { places = JSON.parse(sessionStorage.getItem('places')) ?? {}; } catch { /* nothing saved */ }
+history.scrollRestoration = 'manual';
+addEventListener('scroll', () => { places[entry] = scrollY; }, { passive: true });
+addEventListener('pagehide', () => { try { sessionStorage.setItem('places', JSON.stringify(places)); } catch { /* private mode */ } });
+
+function arrive(first) {
+  const from = last, seen = history.state?.entry;
+  entry = seen ?? `${Date.now()}-${count += 1}`;
+  if (!seen) history.replaceState({ entry }, '');
+  zoom.close();
+  const typed = here().match(/^#\/search\/(.*)$/);
+  try { box.value = typed ? decodeURIComponent(typed[1]) : ''; } catch { box.value = ''; }
+  const page = show();
+  scrollTo(0, seen ? places[seen] ?? 0 : 0);
+  if (first === true || document.activeElement === box) return;
+  const back = seen && [...view.querySelectorAll('a')].find(a => a.hash === from);
+  (back || (page.focus && view.querySelector(page.focus)) || view.querySelector('h1')).focus({ preventScroll: true });
+  say(page.say ?? '');
+}
+addEventListener('hashchange', arrive);
+
+// Typing adds one history entry on the first letter and rewrites it after that, so one Back leaves the search.
+let pause;
+box.addEventListener('input', () => {
+  const hash = searchHash(box.value.trim());
+  if (here().startsWith('#/search')) { try { history.replaceState(history.state, '', hash); } catch { /* too many in a row: the results still update */ } }
+  else { entry = `${Date.now()}-${count += 1}`; history.pushState({ entry }, '', hash); }
+  const page = show();
+  scrollTo(0, 0);
+  clearTimeout(pause);
+  pause = setTimeout(() => say(page.say ?? ''), 700);
+});
+$('search').addEventListener('submit', e => { e.preventDefault(); const to = box.value.trim() && go(m, box.value); if (to) { box.blur(); location.hash = to; } });
+
+addEventListener('click', e => {
+  if (e.target.closest('#zoom')) return zoom.close();
+  const face = e.target.closest('.face');
+  if (face) { zoom.innerHTML = face.querySelector('img').outerHTML + '<button type="button">Close</button>'; return zoom.showModal(); }
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.dataset.section !== 'search') box.blur();
+  else { document.body.dataset.section = 'search'; box.focus(); } // focus inside the tap, or a phone won't open its keyboard
+  if (a.hash === here()) { e.preventDefault(); scrollTo(0, 0); }
+  else if ('replace' in a.dataset) { // a changed mind about the suit is not a step to go back through
+    e.preventDefault();
+    history.replaceState(history.state, '', a.hash);
+    const page = show();
+    view.querySelector(page.focus)?.focus({ preventScroll: true });
+    say(page.say ?? '');
+  }
+});
+view.addEventListener('change', e => {
+  if (e.target.id !== 'tyson') return;
+  const stored = e.target.checked ? 'tyson' : 'standard';
+  store.set(stored); setSystem(stored); show();
+  $('tyson').focus();
+  say(stored === 'tyson' ? 'Tyson’s set is on. Six trumps and two directions changed.' : 'The standard set is on. Six trumps and two directions changed.');
+});
 // Offline, a picture that was never opened can't load. The page reads fine without it.
-view.addEventListener('error', e => { if (e.target.matches('.face')) e.target.remove(); }, true);
-$('search').addEventListener('submit', e => { e.preventDefault(); found.querySelector('.rows a, a')?.click(); });
-// A result can point at the page already behind the search, which fires no hashchange.
-found.addEventListener('click', e => { if (e.target.closest('a')?.hash === location.hash) { box.value = ''; find(); } });
-tyson.addEventListener('change', () => { store.set(tyson.checked ? 'tyson' : 'golden-dawn'); setSystem(); show(); find(); });
+view.addEventListener('error', e => { (e.target.closest('.face') ?? e.target).remove(); }, true);
 
 try {
   const res = await fetch('data/tarot.json');
   if (!res.ok) throw new Error(res.status);
   data = await res.json();
-  tyson.checked = store.get() === 'tyson';
-  setSystem(); show(); find();
 } catch {
   view.innerHTML = '<h1>The cards didn’t load</h1><p>Check your connection, then reload the page.</p>';
 }
+if (data) { setSystem(store.get()); arrive(true); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* the app still works online */ });

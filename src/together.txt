@@ -1,0 +1,88 @@
+wands-2|Mars pushes and Aries starts. Fire at its first impulse takes command.
+wands-3|The Sun gives Aries a steady center, and Three turns fire into a settled position.
+wands-4|Venus brings harmony to what Aries started, and Four makes the agreement solid.
+wands-5|Saturn restricts the pride of Leo, and Five cuts back. Fire that can't shine starts a fight.
+wands-6|Jupiter brings fortune to Leo's wish to lead, and Six puts it in balance. The will wins and is seen to win.
+wands-7|Mars contests and Leo leads from the front. Seven wants the win before it can count the odds, so nerve decides.
+wands-8|Mercury carries messages and Sagittarius aims far. Fire on the move becomes speed.
+wands-9|The Moon renews itself and Sagittarius keeps aiming. Nine gathers the fire into strength that lasts.
+wands-10|Saturn weighs on the reach of Sagittarius, and Ten leaves fire nowhere further to go. Force turns into pressure.
+cups-2|Venus brings affection and Cancer makes a home for it. Water at its first impulse is love between two people.
+cups-3|Mercury gets people talking and Cancer opens the door. Three gives feeling a form that can be shared.
+cups-4|The Moon is at home in Cancer, so feeling is sheltered and kept. Four makes the pleasure solid, and solid things can go flat.
+cups-5|Mars fights inside the intensity of Scorpio, and Five cuts back. In water, the loss falls on love and friendship.
+cups-6|The Sun brings vitality to the deep water of Scorpio, and Six balances it. Feeling grows and does well.
+cups-7|Venus wants harmony and Scorpio wants everything. In Seven, desire outruns judgment, so the prize isn't real.
+cups-8|Saturn restricts and Pisces dissolves. Water drains away, and the interest goes with it.
+cups-9|Jupiter is generous and Pisces longs for something. Nine gathers the feeling until the wish is granted.
+cups-10|Mars gives force to the longing of Pisces, and Ten brings water to completion. The happiness holds.
+swords-2|Libra weighs both sides and the Moon lets the quarrel ebb. Air at its first impulse finds a truce.
+swords-3|Saturn restricts, Libra weighs what is shared, and air knows it plainly. What was joined comes apart.
+swords-4|Jupiter is generous and Libra seeks balance. Four makes the calm solid, so the mind can rest.
+swords-5|Venus wants harmony, but Aquarius stays detached, and Five cuts back. In air, what is lost is the argument.
+swords-6|Mercury rules thought and travel, and Aquarius holds to a principle. Six balances them, so clear thinking gets through.
+swords-7|The Moon keeps changing while Aquarius stays detached. Seven wants the win, but the mind doesn't hold its course.
+swords-8|Jupiter expands whatever it touches, and Gemini splits it into small pieces. Eight narrows the mind until details fence it in.
+swords-9|Mars attacks and Gemini keeps talking. Nine gathers the thoughts, and they turn against the thinker.
+swords-10|Gemini splits what the Sun would hold together. Ten leaves air nowhere further to go, and the plan breaks up.
+pentacles-2|Jupiter expands and Capricorn climbs. Earth at its first impulse moves, and the change is a pleasant one.
+pentacles-3|Mars brings force and Capricorn brings structure. Three gives the work a form you can use.
+pentacles-4|The Sun shines on the ambition of Capricorn, and Four makes the gain solid. In earth, that means property and standing.
+pentacles-5|Mercury unsettles what Taurus wants to hold, and Five cuts back. In earth, that means money and work.
+pentacles-6|The Moon brings steady growth and Taurus builds with it. Six keeps what comes in and goes out in balance.
+pentacles-7|Saturn delays and Taurus holds on. Seven wants a harvest that earth isn't ready to give.
+pentacles-8|The Sun lights up what Virgo sorts and refines. Eight narrows the work to careful detail.
+pentacles-9|Venus makes things thrive and Virgo tends them well. Nine gathers the goods until they are nearly complete.
+pentacles-10|Mercury trades and Virgo keeps good accounts. Ten completes what earth can give, and that is wealth.
+wands-1|One is the source, and fire is will. This is will before it has chosen anything.
+cups-1|One is the source, and water is feeling. This is love before it has found someone to love.
+swords-1|One is the source, and air is thought. This is a clear idea before anyone argues with it.
+pentacles-1|One is the source, and earth is what you can hold. This is a solid beginning that hasn't grown yet.
+wands-king|Fire acts through fire: will with nothing to slow it. It starts fast and burns out fast.
+wands-queen|Water acts through fire: feeling gives the will patience, so the warmth lasts.
+wands-knight|Air acts through fire: ideas feed the flame, so this person loves a cause and an argument.
+wands-page|Earth acts through fire: the body throws itself behind the will and holds nothing back.
+cups-king|Fire acts through water: quick enthusiasm in a world of feeling. It comes easily and cools easily.
+cups-queen|Water acts through water: feeling reflects feeling, like a still pool.
+cups-knight|Air acts through water: thought works under the surface of feeling, so the passion is planned and kept quiet.
+cups-page|Earth acts through water: feeling has ground under it, so the kindness can be relied on.
+swords-king|Fire acts through air: will drives the mind, so it moves quickly and sometimes too soon.
+swords-queen|Water acts through air: reflection steadies thought, so this person sees clearly and judges fairly.
+swords-knight|Air acts through air: thought feeds on thought, so there are always more ideas than conclusions.
+swords-page|Earth acts through air: thought is put to practical use, so ideas become firm decisions.
+pentacles-king|Fire acts through earth: will moves heavy ground. It is slow to start and hard to stop.
+pentacles-queen|Water acts through earth: feeling goes into practical care, so everything nearby grows.
+pentacles-knight|Air acts through earth: thought is applied to work, so the job is planned and then done properly.
+pentacles-page|Earth acts through earth: solid ground on solid ground. It is steady and quietly strong.
+fool|Air is thought and breath, and Aleph is where the alphabet starts. The Fool has nothing behind him yet, so any direction is open.
+magician|Mercury communicates and trades, and the theme is power. Power here is skill with words and tools.
+magician@tyson|Mercury communicates and trades, and the theme is knowledge. Here knowledge is skill, with the tools out and in use.
+high-priestess|The Moon rules dreams and hidden growth, and the theme is hidden knowledge. This card keeps what isn't ready to be said.
+high-priestess@tyson|The Moon rules dreams and hidden growth, and the theme is instinct. This card senses what isn't ready to be said.
+empress|Venus gives affection and nurture, and the theme is cycles. What is loved grows in its season.
+emperor|Aries starts and asserts, and the theme is order. Someone makes the rule and stands behind it.
+hierophant|Taurus holds and builds, and the theme is faith. Belief is kept by handing it down.
+lovers|Gemini splits and compares, and the theme is becoming. Choosing between two things shapes who you are.
+chariot|Cancer shelters what belongs together, and the theme is wholeness. Opposed forces travel inside one shell.
+chariot@tyson|Sagittarius aims at something far off, and the theme is wholeness. Opposed forces are held on one course to reach it.
+strength|Leo leads and shines, and the theme is power. Here power is gentle, because it has nothing to prove.
+strength@tyson|Leo leads and shines, and the theme is instinct. The lion is befriended, not beaten.
+hermit|Virgo sorts and refines, and the theme is hidden knowledge. The Hermit goes looking for it alone.
+hermit@tyson|Virgo sorts and refines, and the theme is knowledge. The Hermit goes looking for it alone.
+wheel-of-fortune|Jupiter brings expansion and fortune, and the theme is cycles. Luck turns, so it has to be met in time.
+wheel-of-fortune@tyson|The Sun is the center, and the theme is cycles. Fortune rises and sets around it.
+justice|Libra weighs, and the theme is order. Every cause is balanced against its effect.
+hanged-man|Water reflects and gives way, and the theme is faith. Letting go shows what holding on could not.
+death|Scorpio is intensity and letting go, and the theme is becoming. One form ends so that another can begin.
+temperance|Sagittarius aims at something far off, and the theme is wholeness. Two unlike things are mixed until they serve one aim.
+temperance@tyson|Cancer is a water sign that shelters, and the theme is wholeness. Two streams are kept together until they blend.
+devil|Capricorn is ambition and structure, and the theme is power. Here the power belongs to what you want.
+devil@tyson|Capricorn is ambition and structure, and the theme is instinct. Here appetite gives the orders.
+tower|Mars is force, and the theme is hidden knowledge. The truth breaks in and doesn't ask.
+tower@tyson|Mars is force, and the theme is knowledge. The truth breaks in and doesn't ask.
+star|Aquarius is detached and thinks of the whole group, and the theme is cycles. After the upheaval, things renew themselves.
+moon|Pisces dissolves and longs, and the theme is order. Here order drops out of sight, so the path is hard to read.
+sun|The Sun is wholeness and vitality, and the theme is faith. What was taught and waited for is now seen directly.
+sun@tyson|Jupiter brings expansion and good fortune, and the theme is faith. What was trusted is now seen in full light.
+judgement|Fire is will, and the theme is becoming. A call goes out and you rise to answer it.
+world|Saturn is discipline and limits, and the theme is wholeness. The work is complete because its limits were kept.

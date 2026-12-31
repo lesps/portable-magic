@@ -1,0 +1,38 @@
+# Wishes. id | situations it can stand for, in this app's words | everyday words, for search only | step it suits best
+wands-2 | Take the lead on something new; Be heard from the start | lead leader start new manager charge influence authority power begin heard serious command | first
+wands-3 | Make a position secure; Grow into a role you already hold | secure position role promotion establish authority respect serious settle hold foothold manager | middle
+wands-4 | Finish a piece of work well; Reach an agreement and close it | finish complete done close agree agreement sign lease contract deal project novel book settle deliver publish work | middle
+wands-6 | Win after a struggle; Be recognized for the effort | win victory match game race compete contest award recognition exam pass struggle | last
+wands-7 | Find the nerve; Stand up to opposition | courage brave nerve confidence speak stand oppose opposition fear bully confront defend pressure meeting temper ask | first
+wands-8 | Get things moving now; Hear back quickly | fast quick soon hurry speed reply email message call news answer urgent moving start | first
+wands-9 | Hold steady; Get your strength back | steady strength strong stamina endure energy health recover sick illness flu tired temper discipline habit pressure patient patience sober train marathon protect | middle
+cups-2 | A loving bond; Harmony at home | love marriage marry partner romance relationship couple wedding home family harmony calm date bond baby | last
+cups-3 | Good company; A gathering that goes well | party friends friend celebrate feast dinner guests social hospitality birthday clothes fun company lonely picnic wedding | middle
+cups-4 | Make a good thing last; Enjoy comfort | enjoy comfort pleasure relax luxury holiday vacation longer extend savor treat rest | last
+cups-6 | Start a stretch of steady growth; See things go well | growth grow steady success improve thrive progress better begin well afterwards followers creativity | last
+cups-9 | Have a wish granted; Be satisfied with what you get | wish happy happiness satisfied satisfaction true want dream delight content | last
+cups-10 | Good fortune that lasts; Keep a success going | lasting last forever fortune luck lucky success happiness permanent secure stable family | last
+swords-2 | Mend a quarrel; Call a truce | peace quarrel argument fight argue reconcile friend friendship truce mend apologize forgive neighbor calm dispute family brother sister inlaws lawsuit | middle
+swords-4 | Recover and rest; Let a worry ease | rest sleep nap recover recovery heal healing sick illness surgery flu worry anxiety stress relief calm peace better | middle
+swords-6 | Earn a result you worked for; Travel safely | travel trip journey flight fly safe search looking study exam pass test earn earned deserve school passage effort drive | first
+pentacles-2 | A welcome change of scene; Bring a visitor | change move moving visit visitor travel nicer place somewhere trip guest new house relocate variety | first
+pentacles-3 | Get the job; Close the deal | job work hire hired interview contract client deal business career employer win commission transaction sign lease sell sale | first
+pentacles-4 | Receive money or a gift; Gain useful influence | money gift cash receive raise pay paid loan income influence grant refund bonus funding lottery | first
+pentacles-6 | A business that prospers; Practical matters go well | business shop company prosper prosperity profit sales customers success material trade debts bills startup | middle
+pentacles-8 | Handle money with care; Find something hidden or lost | save saving savings careful thrift budget prudent wise spend bargain hidden lost find found missing search ring keys debts repair fix | middle
+pentacles-9 | Build up what you own; Come into property | possessions property own goods inherit inheritance house collect increase accumulate build savings garden buy | last
+pentacles-10 | Lasting wealth; Succeed with money at full scale | wealth rich wealthy fortune invest investment money debts retire retirement legacy financial secure | last
+# Troubles. id | the trouble it can stand for | everyday words, for search only | cards that answer it
+wands-5 | A quarrel that keeps being fed | quarrel fight conflict strife rivalry argue argument feud | swords-2 wands-4
+wands-10 | Pressure or revenge from someone with power | bully pressure revenge oppression abuse cruel boss force overwork burden | wands-7 wands-9
+cups-5 | A letdown in love or friendship | breakup heartbreak disappointed disappointment grief betrayal betrayed split divorce loss | cups-2 cups-6
+cups-7 | A promise that looks better than it is | illusion temptation scam fantasy deceive tempting mistake | pentacles-8 swords-6
+cups-8 | Losing heart just as it goes well | quit abandon bored motivation interest leaving | cups-10 wands-9
+swords-3 | A source of sorrow or separation | sad sorrow tears separation upset grief hurt | swords-2 swords-4
+swords-5 | A defeat or lost standing | lose losing lost defeat failure fail demoted fired | wands-6 wands-3
+swords-7 | Stopping just short | quit procrastinate procrastinating waver stuck almost | wands-9 wands-4
+swords-8 | Being boxed in by small things | stuck trapped restricted restriction blocked paperwork details overwhelmed | wands-8 pentacles-2
+swords-9 | Despair or cruelty | despair cruelty anxiety nightmare dread fear misery | swords-4 wands-7
+swords-10 | Work falling apart | ruin collapse disaster disruption broken failure over | wands-4 cups-6
+pentacles-5 | Money or job trouble | broke poor debt unemployed laid fired bills rent money worry | pentacles-3 pentacles-6
+pentacles-7 | Much work for little return | unprofitable underpaid pointless wasted return slow invest | swords-6 pentacles-6

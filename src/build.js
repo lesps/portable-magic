@@ -26,12 +26,21 @@ function parts(c) {
 }
 
 const scenes = Object.fromEntries(readFileSync(here('scenes.txt'), 'utf8').trim().split('\n').map(l => l.split('|')));
-const pictures = Object.fromEntries(readFileSync(here('pictures.txt'), 'utf8').trim().split('\n').map(l => l.split('|')));
+const lines = f => readFileSync(here(f), 'utf8').trim().split('\n').map(l => l.split('|').map(x => x.trim()));
+// How readers of the drawings differ, kept apart from the meaning: what is drawn, then what they read in it.
+const pictures = Object.fromEntries(lines('pictures.txt').map(([id, t]) => [id, t.split(', so they read ')]));
+const together = Object.fromEntries(lines('together.txt'));
+// Situations are shared with the ritual generator's file. Each one leads to a number card, and `words` helps search find it.
+const situations = readFileSync(here('intents.txt'), 'utf8').split('# Troubles').flatMap((half, i) => half.split('\n').filter(l => l.includes('|') && /^\w+-\d/.test(l)).flatMap(l => {
+  const [id, uses, words] = l.split('|').map(x => x.trim());
+  return uses.split(';').map(text => ({ text: text.trim(), card: id, trouble: i === 1, words }));
+}));
+const topics = lines('topics.txt').map(([words, ids]) => ({ words: words.split(', '), cards: ids.split(', ') }));
 
 // Every place where the sources disagree is stored with the card, never silently resolved.
 const VARIANTS = {
-  strength: { note: 'Older decks number this card 11 and Justice 8. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the Order column to the Power column.' },
-  justice: { note: 'Older decks number this card 8 and Strength 11. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the Power column to the Order column.' },
+  strength: { note: 'Older decks number this card 11 and Justice 8. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the {theme 4} theme to the {theme 1} theme.' },
+  justice: { note: 'Older decks number this card 8 and Strength 11. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the {theme 1} theme to the {theme 4} theme.' },
   world: { note: 'Some Golden Dawn papers also give this card the element earth.' },
   star: { note: 'Crowley trades the Hebrew letters of The Star and The Emperor.' },
   emperor: { note: 'Crowley trades the Hebrew letters of The Star and The Emperor.' },
@@ -42,18 +51,18 @@ const COURT_NOTE = 'Matched by rank, as in Portable Magic. Others match by pictu
 
 const cards = deck().map(c => {
   const name = c.name ?? `${c.rank ? cap(c.rank) : WORDS[c.number]} of ${cap(c.suit)}`;
-  const variants = [...(pictures[c.id] ? [`Readers who go by the Rider-Waite picture see ${pictures[c.id]}.`] : []), ...(VARIANTS[c.id] ? [VARIANTS[c.id].note] : []), ...(['king', 'knight'].includes(c.rank) ? [COURT_NOTE] : [])];
-  return { ...c, name, ...(titles[c.id] && { title: titles[c.id], tone: toneOf(c) }), ...text[c.id], scene: scenes[c.id], parts: parts(c), ...(variants.length && { variants }) };
+  const variants = [...(VARIANTS[c.id] ? [VARIANTS[c.id].note] : []), ...(['king', 'knight'].includes(c.rank) ? [COURT_NOTE] : [])];
+  return { ...c, name, ...(titles[c.id] && { title: titles[c.id], tone: toneOf(c) }), ...text[c.id], scene: scenes[c.id], ...(pictures[c.id] && { picture: { shows: pictures[c.id][0], read: pictures[c.id][1] } }), together: together[c.id], parts: parts(c), ...(variants.length && { variants }), ...(together[`${c.id}@tyson`] && { togetherTyson: together[`${c.id}@tyson`] }) };
 });
-const data = { version: 1, system: 'golden-dawn', patterns: GROUPS, elements: ELEMENTS, signs: SIGN_INFO, planets: PLANETS, sephiroth: SEPHIROTH, cards, sources: SOURCES };
+const data = { version: 1, system: 'golden-dawn', patterns: GROUPS, elements: ELEMENTS, signs: SIGN_INFO, planets: PLANETS, sephiroth: SEPHIROTH, cards, situations, topics, sources: SOURCES };
 
-const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'data/tarot.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'app/buttons.js', 'app/html.js', 'data/tarot.json', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 // The cache name is a hash of the cached files, so any change reaches installed copies and an unchanged build stays put.
 // The pictures have their own cache, filled as cards are viewed, so an app update doesn't throw them away.
 const hashOf = files => files.reduce((h, f) => h.update(f).update(readFileSync(here(`../${f}`))), createHash('sha256')).digest('hex').slice(0, 12);
 export function worker() {
-  return readFileSync(here('sw.template.js'), 'utf8').replace("'__NAME__'", `'tarot-by-pattern-${hashOf(CACHED)}'`).replace("'__PICTURES__'", `'tarot-by-pattern-pictures-${hashOf(readdirSync(here('../cards/')).sort().map(f => `cards/${f}`))}'`).replace('[/*__FILES__*/]', JSON.stringify(CACHED));
+  return readFileSync(here('sw.template.js'), 'utf8').replace("'__NAME__'", `'tarot-by-pattern-${hashOf(CACHED)}'`).replace("'__PICTURES__'", `'tarot-by-pattern-pictures-${hashOf(readdirSync(here('../cards/'), { recursive: true }).filter(f => f.endsWith('.webp')).sort().map(f => `cards/${f}`))}'`).replace('[/*__FILES__*/]', JSON.stringify(CACHED));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -6,23 +6,26 @@ It is a static site with no framework, no dependencies and no build server. It i
 
 ## What it does
 
-- **Search** by card (`3 swords`, `XVI`, `queen cups`), keyword (`grief`) or part (`Saturn`).
-- **Trumps**: the Fool, then 21 cards in three rows of seven, with a second sort by Hebrew letter.
+- **Cards**: tap a suit and a number, in either order, to open any of the 56 suit cards. Trumps are one tap further along.
+- **Trumps**: the Fool, then 21 cards in three stages of seven that share seven themes, with a second sort by Hebrew letter.
 - **Numbers**: four elements across, one to ten down, each card marked favorable, mixed or difficult.
-- **Courts**: sixteen people, each made from two elements.
-- **Pattern pages** give the older tradition, when it was joined to the tarot, the rule and the sources.
-- **Pictures**: Pamela Colman Smith's drawing on every card page, with a description in words for screen readers.
-- **Tyson's changes**: a switch that applies the changes from the appendix of *Portable Magic*.
+- **Browse**: every planet, sign, element and number as a button, the court cards, and situations such as "Mend a quarrel" that lead to a card.
+- **Card pages** give the meaning, the harder side, the parts, a "Together" line on how the parts make the meaning, and the same card in the other suits.
+- **Pattern pages** open in plain words, then give the rule, the older tradition, when it was joined to the tarot, and the sources.
+- **Pictures**: Pamela Colman Smith's drawing on every card page, with a description in words for screen readers. Tap to enlarge.
+- **Search** is the second way in. It takes a card (`3 swords`, `VII`), a word (`grief`, `career`), a part (`Saturn in Libra`) or a term (`decan`), and copes with one slip in a long word.
 
-## Which source leads
+## Which set it shows
 
-Correspondences are the Golden Dawn set. Where writers differ, the app leads with the main text of Donald Tyson's *Portable Magic* (Llewellyn, 2006) and shows other readings as notes. Every deliberate departure from the book is listed in `src/departures.js` and checked by `test/book.test.js`.
+The correspondences are the Golden Dawn set with the changes Donald Tyson proposes in the appendix of *Portable Magic* (Llewellyn, 2006). Those changes touch six trumps and two directions. **Settings** has a toggle for the standard set, and every card that differs says what the other set does.
+
+Where writers differ otherwise, the main text of the book leads and other readings appear as notes. Every deliberate departure from it is listed in `src/departures.js` and checked by `test/book.test.js`.
 
 The book is in copyright. All card meanings here are newly written, and no text from it is included.
 
 ## Where the pictures come from
 
-The 78 files in `cards/` are reduced copies (480 by 823, WebP, 6.9 MB together) of the scans in [mixvlad/TarotCards](https://github.com/mixvlad/TarotCards), commit `1017b5b`. `src/scans.txt` lists the source title of each.
+The 78 files in `cards/` are reduced copies (480 by 823, WebP, 6.9 MB together, with small ones for lists in `cards/small/`) of the scans in [mixvlad/TarotCards](https://github.com/mixvlad/TarotCards), commit `1017b5b`. `src/scans.txt` lists the source title of each.
 
 - **What that repository states:** they are cleaned scans of the 1909 or 1910 printing, from the "Geldard" category on Wikimedia Commons, each marked public domain there.
 - **What was checked here:** all 78 are present and match their cards by source title, number and picture. Five cards were also enlarged, and they show the ruled skin tint, the hand-drawn hatching on the Lovers' mountain and the wavy line beside the Sun's numeral that the [World of Playing Cards](https://wopc.co.uk/tarot/rider-waite/rider-waite-early-editions) describes for the early printings.

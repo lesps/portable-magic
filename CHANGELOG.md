@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 - 2026-12-31
+
+- Home is a card picker: a suit and a number, in either order, open the card
+- Browse page with every planet, sign, element and number, plus situations that lead to a card
+- Bar with Cards, Trumps, Numbers and Browse; search and settings are icons on a phone
+- Tyson's set is the default, with a toggle in Settings. Cards that differ say what the other set does and what number is printed on them
+- Two theme names fit the cards Tyson's order puts in them
+- "Together" line on all 78 cards
+- Search understands reversed cards, shorthand, one slip, everyday words, terms, and a planet in a sign, and lives in the address so Back restores it
+- Stages and themes replace rows and columns, which were wrong on a phone
+- Number and court grids show their meanings on a phone, and marks are +, ± and −
+- Each pattern opens in plain words and shows both its dates
+- Lists give a reason and a small picture for each card
+- Focus, announcements and tap sizes improved
+
 ## 0.2.0 - 2026-12-31
 
 - Pamela Colman Smith's drawing on every card page, each with a description in words

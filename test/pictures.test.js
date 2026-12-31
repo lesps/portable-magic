@@ -6,7 +6,7 @@ import { render } from '../app/views.js';
 
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url));
 const data = JSON.parse(read('data/tarot.json')), m = model(data);
-const files = readdirSync(new URL('../cards/', import.meta.url)).sort();
+const files = readdirSync(new URL('../cards/', import.meta.url)).filter(f => f.endsWith('.webp')).sort();
 const table = f => read(f).toString().trim().split('\n').map(l => l.split('|'));
 
 test('every card has exactly one picture, 480 by 823, and all are different', () => {
@@ -16,6 +16,7 @@ test('every card has exactly one picture, 480 by 823, and all are different', ()
     assert.equal(b.toString('latin1', 8, 16), 'WEBPVP8 ', f);
     assert.deepEqual([b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff], [480, 823], f);
   }
+  assert.deepEqual(readdirSync(new URL('../cards/small/', import.meta.url)).sort(), files);
   assert.equal(new Set(files.map(f => read(`cards/${f}`).toString('base64'))).size, 78);
 });
 

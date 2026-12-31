@@ -5,12 +5,18 @@
   {
    "id": "journey",
    "name": "The Fool’s Journey",
-   "cards": "The Fool, then 21 trumps in three rows of seven",
+   "short": "The 21 numbered trumps tell one story in three stages of seven, and the Fool walks through all of it.",
+   "example": "The Devil opens the third stage. It shares a theme with Strength, which opens the second.",
+   "aka": [
+    "fool’s journey",
+    "hero’s journey"
+   ],
+   "cards": "The Fool, then 21 trumps in three stages of seven",
    "tradition": "The order of the trumps, read as a story",
    "origin": "The trumps were ranked for a card game in 15th century Italy. Michael Dummett found three stretches that stay together in every early order: people from the Fool to the Pope, the conditions of life from Love to Death, then the Devil to the World.",
    "joined": "Eden Gray described the Fool passing through the other 21 cards in 1960 and used the name Fool’s Journey in 1970. Rachel Pollack’s reading of three lines of seven followed in 1980.",
-   "rule": "Trumps 1 to 21 fill three rows of seven. The Fool has no fixed place and walks through all of them.",
-   "caution": "Only the last row matches one of Dummett’s stretches exactly. In the old order The Lovers and The Chariot belong with the middle group, and the virtues move about. Tyson considers a split into three sevens in Portable Magic and says the symbolism doesn’t support it.",
+   "rule": "Trumps 1 to 7 are the first stage, 8 to 14 the second and 15 to 21 the third. Cards in the same place in each stage share a theme. The Fool has no fixed place and walks through all of them.",
+   "caution": "Only the last stage matches one of Dummett’s stretches exactly. In the old order The Lovers and The Chariot belong with the middle group, and the virtues move about. Tyson considers a split into three sevens in Portable Magic and says the symbolism doesn’t support it.",
    "rows": [
     {
      "name": "The outer world",
@@ -55,7 +61,21 @@
      "gloss": "steer it, blend it, complete it"
     }
    ],
-   "columnNote": "The column names are this app’s wording. Reading down the columns is a recent habit, and writers agree on some columns more than others.",
+   "tysonColumns": {
+    "1": {
+     "name": "Instinct",
+     "gloss": "sense it, befriend it, be ruled by it"
+    },
+    "2": {
+     "name": "Knowledge",
+     "gloss": "use it, seek it, have it break in"
+    },
+    "7": {
+     "name": "Wholeness",
+     "gloss": "blend it, steer it, complete it"
+    }
+   },
+   "columnNote": "The theme names are this app’s wording. Comparing the three stages card by card is a recent habit, and writers agree on some themes more than others.",
    "layers": {
     "base": "15th century card order",
     "link": "1960 to 1980"
@@ -72,13 +92,19 @@
   {
    "id": "mothers",
    "name": "Three elemental trumps",
+   "short": "Three Hebrew letters stand for three elements, so three trumps are pure element.",
+   "example": "Shin is the letter of fire, and it belongs to Judgement.",
+   "aka": [
+    "hebrew letters",
+    "mother letters"
+   ],
    "cards": "The Fool, The Hanged Man, Judgement",
    "tradition": "Mother letters and the elements",
    "origin": "Sefer Yetzirah: Aleph, Mem and Shin stand for air or breath, water and fire. Date disputed; most scholars say 2nd to 6th century CE, some later.",
    "joined": "Golden Dawn cipher manuscript, in use by 1887. The Fool on Aleph is their choice; Lévi and Papus put The Magician there.",
-   "rule": "Mother letter → element. Earth has no Mother letter, so no trump carries it in this scheme.",
+   "rule": "Each Mother letter gives its element to one trump. Earth has no Mother letter, so no trump carries it.",
    "layers": {
-    "base": "old, explicit in the text",
+    "base": "late antique, date disputed",
     "link": "19th century"
    },
    "sources": [
@@ -91,14 +117,21 @@
   {
    "id": "doubles",
    "name": "Seven planetary trumps",
+   "short": "Seven Hebrew letters stand for the seven planets of old astronomy, so seven trumps each carry a planet.",
+   "example": "Peh is the letter of Mars, and it belongs to The Tower.",
+   "aka": [
+    "hebrew letters",
+    "double letters",
+    "planets"
+   ],
    "cards": "Magician, High Priestess, Empress, Wheel, Tower, Sun, World",
    "tradition": "Double letters and the seven classical planets",
    "origin": "Sefer Yetzirah pairs seven letters with seven planets. The long and Saadia versions run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.",
    "joined": "The Golden Dawn’s order of planets matches none of the older versions compared here. It looks fitted to the pictures.",
-   "rule": "Double letter → planet, by table. This is the one pattern with no rule to derive it from.",
+   "rule": "In Tyson’s set the planets follow the letters from the fastest to the slowest, the Moon first and Saturn last. The standard set uses an order of its own, with no rule you could work out.",
    "layers": {
-    "base": "old",
-    "link": "19th century, and a new arrangement"
+    "base": "late antique, date disputed",
+    "link": "19th century, in a new order"
    },
    "sources": [
     "sy-planets",
@@ -108,11 +141,19 @@
   {
    "id": "singles",
    "name": "Twelve zodiac trumps",
+   "short": "Twelve Hebrew letters stand for the twelve signs of the zodiac, so twelve trumps each carry a sign.",
+   "example": "Teth is the letter of Leo, and it belongs to Strength and its lion.",
+   "aka": [
+    "hebrew letters",
+    "single letters",
+    "zodiac",
+    "astrology"
+   ],
    "cards": "Emperor to Moon, skipping the ten above",
    "tradition": "Single letters and the zodiac",
    "origin": "Twelve equal signs: Babylonian, about 400 BCE. Sefer Yetzirah gives one to each Single letter.",
    "joined": "Golden Dawn cipher manuscript. Strength and Justice trade places so that the lion meets Leo and the scales meet Libra.",
-   "rule": "Single letters in alphabetical order → signs in zodiac order.",
+   "rule": "Take the twelve Single letters in alphabetical order and the signs in zodiac order, and pair them off.",
    "layers": {
     "base": "ancient",
     "link": "19th century"
@@ -126,11 +167,17 @@
   {
    "id": "suits",
    "name": "Four suits",
+   "short": "Each suit is one of the four elements.",
+   "example": "Cups is water, so every Cups card deals with love and feeling.",
+   "aka": [
+    "suits",
+    "elements"
+   ],
    "cards": "All 56 minor cards",
    "tradition": "The four elements",
    "origin": "Empedocles, 5th century BCE: everything is made of four roots.",
    "joined": "Etteilla paired suits with elements around 1789, but with wands as earth and coins as fire. Lévi moved them to the familiar places in the mid 1800s.",
-   "rule": "Wands fire, Cups water, Swords air, Pentacles earth.",
+   "rule": "Wands are fire, Cups are water, Swords are air and Pentacles are earth.",
    "layers": {
     "base": "ancient",
     "link": "18th and 19th century"
@@ -143,11 +190,19 @@
   {
    "id": "courts",
    "name": "Sixteen court cards",
+   "short": "Each court card is one element acting through another.",
+   "example": "The Queen is water and Wands are fire, so the Queen of Wands is water acting through fire: warmth with patience.",
+   "aka": [
+    "court cards",
+    "divine name",
+    "tetragrammaton",
+    "yhvh"
+   ],
    "cards": "King, Queen, Knight, Page in each suit",
    "tradition": "The four letters of the divine name, crossed with the elements",
    "origin": "The four-letter name YHVH is biblical. Reading its letters as a sequence of stages is later kabbalah.",
    "joined": "Papus prints King Yod, Queen Heh, Knight Vav, Knave final Heh in 1889. The Golden Dawn adds an element to each and an arc of the zodiac.",
-   "rule": "Rank element × suit element. King, Queen and Knight also cover three number cards each.",
+   "rule": "The rank gives the first element: King fire, Queen water, Knight air, Page earth. The suit gives the second. Each King, Queen and Knight also covers three number cards.",
    "layers": {
     "base": "ancient name, later reading",
     "link": "19th century"
@@ -161,11 +216,24 @@
   {
    "id": "sephiroth",
    "name": "Numbers one to ten",
+   "short": "The numbers one to ten are ten stages on the way from a pure source to solid matter.",
+   "example": "Five is the stage of limits and cutting back, and all four Fives are difficult cards.",
+   "aka": [
+    "sephiroth",
+    "sephirah",
+    "sefirot",
+    "sephirot",
+    "tree of life",
+    "kabbalah",
+    "qabalah",
+    "cabala",
+    "numerology"
+   ],
    "cards": "Aces to Tens",
    "tradition": "The ten Sephiroth",
    "origin": "Ten sefirot appear in Sefer Yetzirah as numbers. The tree diagram takes its familiar shape in the 14th century.",
    "joined": "Lévi in the mid 1800s, then the Golden Dawn, using a tree close to the one Kircher printed in 1652.",
-   "rule": "Card number → Sephirah of the same number.",
+   "rule": "The number on the card is the number of the stage. Every Three belongs to the third stage, Binah.",
    "layers": {
     "base": "late antique idea, medieval diagram",
     "link": "19th century"
@@ -179,11 +247,17 @@
   {
    "id": "decans",
    "name": "Thirty-six small cards",
+   "short": "A decan is a third of a zodiac sign, and each has its own planet.",
+   "example": "Saturn’s third of Libra is the Three of Swords.",
+   "aka": [
+    "decans",
+    "astrology"
+   ],
    "cards": "Twos to Tens",
    "tradition": "The decans",
    "origin": "Egyptian star groups on coffin lids by about 2100 BCE, later folded into Greek astrology as 10° slices of each sign, with planetary rulers.",
    "joined": "The Golden Dawn, in Book T. The mapping of decans to cards is theirs.",
-   "rule": "Suit gives the element; 2–4, 5–7, 8–10 give cardinal, fixed, mutable; rulers follow the descending planetary order from Mars at Aries.",
+   "rule": "The suit gives the element. Cards 2 to 4 take that element’s cardinal sign, 5 to 7 its fixed sign and 8 to 10 its mutable sign. The ruling planets repeat in one order, from the slowest to the fastest, and the count starts with Mars at the beginning of Aries.",
    "layers": {
     "base": "ancient",
     "link": "19th century"
@@ -434,6 +508,7 @@
    "meaning": "A step taken before the outcome can be known. The card favors curiosity over planning and asks you to travel light.",
    "shadow": "Carelessness, or refusing to learn from the last fall.",
    "scene": "a young traveler in a flowered tunic steps toward a cliff edge with a white rose, a small bundle and a white dog",
+   "together": "Air is thought and breath, and Aleph is where the alphabet starts. The Fool has nothing behind him yet, so any direction is open.",
    "parts": [
     {
      "kind": "element",
@@ -475,6 +550,7 @@
    "meaning": "The tools are on the table and you know how to use them. Say clearly what you want, then act on it.",
    "shadow": "Cleverness used to impress or mislead.",
    "scene": "a robed man raises a wand and points to the ground behind a table that holds a cup, a coin, a sword and a staff",
+   "together": "Mercury communicates and trades, and the theme is power. Power here is skill with words and tools.",
    "parts": [
     {
      "kind": "planet",
@@ -482,7 +558,8 @@
      "gloss": "communication, trade, travel",
      "pattern": "doubles"
     }
-   ]
+   ],
+   "togetherTyson": "Mercury communicates and trades, and the theme is knowledge. Here knowledge is skill, with the tools out and in use."
   },
   {
    "id": "high-priestess",
@@ -516,6 +593,7 @@
    "meaning": "Something is growing out of sight and is not ready to be spoken. Wait, watch and trust the quieter signal.",
    "shadow": "Moodiness, or fantasy taken for knowledge.",
    "scene": "a veiled woman sits between a black pillar and a gray one, with a scroll in her lap and a crescent moon at her feet",
+   "together": "The Moon rules dreams and hidden growth, and the theme is hidden knowledge. This card keeps what isn’t ready to be said.",
    "parts": [
     {
      "kind": "planet",
@@ -523,7 +601,8 @@
      "gloss": "cycles, dreams, hidden growth",
      "pattern": "doubles"
     }
-   ]
+   ],
+   "togetherTyson": "The Moon rules dreams and hidden growth, and the theme is instinct. This card senses what isn’t ready to be said."
   },
   {
    "id": "empress",
@@ -546,6 +625,7 @@
    "meaning": "Things thrive because they are loved and fed. Enjoy the body, the senses and what is already growing.",
    "shadow": "Smothering, or comfort that turns into inertia.",
    "scene": "a crowned woman rests on cushions in a wheat field, with a heart-shaped shield marked with the sign of Venus",
+   "together": "Venus gives affection and nurture, and the theme is cycles. What is loved grows in its season.",
    "parts": [
     {
      "kind": "planet",
@@ -576,6 +656,7 @@
    "meaning": "Order that someone takes responsibility for. Set the boundary, make the rule and stand behind it.",
    "shadow": "Control for its own sake.",
    "scene": "a bearded king in armor sits on a stone throne carved with rams’ heads",
+   "together": "Aries starts and asserts, and the theme is order. Someone makes the rule and stands behind it.",
    "parts": [
     {
      "kind": "sign",
@@ -609,6 +690,7 @@
    "meaning": "Knowledge handed down through a person, a school or a rite. Learn the form before you alter it.",
    "shadow": "Obedience without understanding.",
    "scene": "a crowned priest raises his hand in blessing before two kneeling figures, with crossed keys at his feet",
+   "together": "Taurus holds and builds, and the theme is faith. Belief is kept by handing it down.",
    "parts": [
     {
      "kind": "sign",
@@ -639,6 +721,7 @@
    "meaning": "Two things that could stay apart choose each other. The decision shows what you actually value.",
    "shadow": "Wanting both paths and committing to neither.",
    "scene": "a naked woman and man stand under a red-winged angel, with a fruit tree and a tree of flames behind them",
+   "together": "Gemini splits and compares, and the theme is becoming. Choosing between two things shapes who you are.",
    "parts": [
     {
      "kind": "sign",
@@ -680,6 +763,7 @@
    "meaning": "Opposed forces are held on one course by will. Progress comes from steering, not from pushing harder.",
    "shadow": "Winning the race while losing the reason for it.",
    "scene": "an armored driver stands in a chariot under a starry canopy, behind a black sphinx and a white one",
+   "together": "Cancer shelters what belongs together, and the theme is wholeness. Opposed forces travel inside one shell.",
    "parts": [
     {
      "kind": "sign",
@@ -687,7 +771,8 @@
      "gloss": "sheltering, belonging",
      "pattern": "singles"
     }
-   ]
+   ],
+   "togetherTyson": "Sagittarius aims at something far off, and the theme is wholeness. Opposed forces are held on one course to reach it."
   },
   {
    "id": "strength",
@@ -710,6 +795,7 @@
    "meaning": "Power that does not need to be shown. The strong response is calm contact with what frightens you.",
    "shadow": "Self-doubt, or a temper mistaken for strength.",
    "scene": "a woman in white gently holds the jaws of a red lion, with the sign of infinity above her head",
+   "together": "Leo leads and shines, and the theme is power. Here power is gentle, because it has nothing to prove.",
    "parts": [
     {
      "kind": "sign",
@@ -719,8 +805,9 @@
     }
    ],
    "variants": [
-    "Older decks number this card 11 and Justice 8. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the Order column to the Power column."
-   ]
+    "Older decks number this card 11 and Justice 8. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the {theme 4} theme to the {theme 1} theme."
+   ],
+   "togetherTyson": "Leo leads and shines, and the theme is instinct. The lion is befriended, not beaten."
   },
   {
    "id": "hermit",
@@ -743,6 +830,7 @@
    "meaning": "Step back far enough to see. What you find alone can later guide someone else.",
    "shadow": "Isolation that has stopped being useful.",
    "scene": "an old man in a gray cloak stands on a snowy peak with a lantern and a staff",
+   "together": "Virgo sorts and refines, and the theme is hidden knowledge. The Hermit goes looking for it alone.",
    "parts": [
     {
      "kind": "sign",
@@ -750,7 +838,8 @@
      "gloss": "sorting, refining, serving",
      "pattern": "singles"
     }
-   ]
+   ],
+   "togetherTyson": "Virgo sorts and refines, and the theme is knowledge. The Hermit goes looking for it alone."
   },
   {
    "id": "wheel-of-fortune",
@@ -784,6 +873,7 @@
    "meaning": "Conditions turn and something opens up. Growth and good luck are possible, so notice the moment and move with it.",
    "shadow": "Expecting a good run to last.",
    "scene": "a lettered wheel turns in the clouds with a sphinx on top, a snake and a red figure at its sides, and four winged creatures in the corners",
+   "together": "Jupiter brings expansion and fortune, and the theme is cycles. Luck turns, so it has to be met in time.",
    "parts": [
     {
      "kind": "planet",
@@ -791,7 +881,8 @@
      "gloss": "expansion, fortune, fairness",
      "pattern": "doubles"
     }
-   ]
+   ],
+   "togetherTyson": "The Sun is the center, and the theme is cycles. Fortune rises and sets around it."
   },
   {
    "id": "justice",
@@ -814,6 +905,7 @@
    "meaning": "Causes meet their effects. Weigh the facts, own your part and accept an accurate result.",
    "shadow": "Coldness, or a verdict reached before the evidence.",
    "scene": "a crowned figure in red sits between two pillars with a raised sword and a pair of scales",
+   "together": "Libra weighs, and the theme is order. Every cause is balanced against its effect.",
    "parts": [
     {
      "kind": "sign",
@@ -823,7 +915,7 @@
     }
    ],
    "variants": [
-    "Older decks number this card 8 and Strength 11. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the Power column to the Order column."
+    "Older decks number this card 8 and Strength 11. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the {theme 1} theme to the {theme 4} theme."
    ]
   },
   {
@@ -847,6 +939,7 @@
    "meaning": "Stopping is the action. Give something up for now and the picture rearranges itself.",
    "shadow": "Martyrdom, or a delay with no purpose.",
    "scene": "a man hangs calmly by one foot from a wooden beam, with a glow around his head",
+   "together": "Water reflects and gives way, and the theme is faith. Letting go shows what holding on could not.",
    "parts": [
     {
      "kind": "element",
@@ -877,6 +970,7 @@
    "meaning": "Something is over, and keeping it alive costs more than letting it go. Room appears once it is cleared.",
    "shadow": "Clinging to a form that has already emptied.",
    "scene": "a skeleton in black armor rides a white horse past a fallen king, a bishop, a woman and a child",
+   "together": "Scorpio is intensity and letting go, and the theme is becoming. One form ends so that another can begin.",
    "parts": [
     {
      "kind": "sign",
@@ -918,6 +1012,7 @@
    "meaning": "Two unlike things are mixed in the right measure. Adjust a little at a time and keep pouring.",
    "shadow": "Compromise that pleases nobody, or impatience with slow work.",
    "scene": "a red-winged angel pours water between two cups, with one foot in a pool",
+   "together": "Sagittarius aims at something far off, and the theme is wholeness. Two unlike things are mixed until they serve one aim.",
    "parts": [
     {
      "kind": "sign",
@@ -925,7 +1020,8 @@
      "gloss": "aiming, ranging, believing",
      "pattern": "singles"
     }
-   ]
+   ],
+   "togetherTyson": "Cancer is a water sign that shelters, and the theme is wholeness. Two streams are kept together until they blend."
   },
   {
    "id": "devil",
@@ -948,6 +1044,7 @@
    "meaning": "A tie that feels stronger than it is. Name what holds you and what you get from staying.",
    "shadow": "Denying the appetite, which gives it more room.",
    "scene": "a horned, winged figure crouches above a man and a woman who are loosely chained",
+   "together": "Capricorn is ambition and structure, and the theme is power. Here the power belongs to what you want.",
    "parts": [
     {
      "kind": "sign",
@@ -955,7 +1052,8 @@
      "gloss": "climbing, structure, ambition",
      "pattern": "singles"
     }
-   ]
+   ],
+   "togetherTyson": "Capricorn is ambition and structure, and the theme is instinct. Here appetite gives the orders."
   },
   {
    "id": "tower",
@@ -978,6 +1076,7 @@
    "meaning": "A structure built on something false is broken open. The blow is real, and so is the clear view after it.",
    "shadow": "Propping up what is already falling.",
    "scene": "lightning knocks the crown from a burning tower and two people fall",
+   "together": "Mars is force, and the theme is hidden knowledge. The truth breaks in and doesn’t ask.",
    "parts": [
     {
      "kind": "planet",
@@ -985,7 +1084,8 @@
      "gloss": "assertion, contest, force",
      "pattern": "doubles"
     }
-   ]
+   ],
+   "togetherTyson": "Mars is force, and the theme is knowledge. The truth breaks in and doesn’t ask."
   },
   {
    "id": "star",
@@ -1008,6 +1108,7 @@
    "meaning": "Calm after upheaval. Nothing is hidden and nothing is forced, and trust slowly returns.",
    "shadow": "Wishing in place of doing.",
    "scene": "a naked woman pours water onto the land and into a pool under one large star and seven small ones",
+   "together": "Aquarius is detached and thinks of the whole group, and the theme is cycles. After the upheaval, things renew themselves.",
    "parts": [
     {
      "kind": "sign",
@@ -1041,6 +1142,7 @@
    "meaning": "The path is there but the light distorts it. Go slowly and question what fear is adding.",
    "shadow": "Mistaking the fear for the fact.",
    "scene": "a dog and a wolf howl at the moon between two towers while a crayfish climbs out of a pool",
+   "together": "Pisces dissolves and longs, and the theme is order. Here order drops out of sight, so the path is hard to read.",
    "parts": [
     {
      "kind": "sign",
@@ -1082,6 +1184,7 @@
    "meaning": "Everything comes together around its center. You can see the whole of it, and it is good.",
    "shadow": "Glare: optimism that will not look at a problem.",
    "scene": "a naked child rides a white horse in front of sunflowers under a large sun with a face",
+   "together": "The Sun is wholeness and vitality, and the theme is faith. What was taught and waited for is now seen directly.",
    "parts": [
     {
      "kind": "planet",
@@ -1089,7 +1192,8 @@
      "gloss": "wholeness, vitality, the center",
      "pattern": "doubles"
     }
-   ]
+   ],
+   "togetherTyson": "Jupiter brings expansion and good fortune, and the theme is faith. What was trusted is now seen in full light."
   },
   {
    "id": "judgement",
@@ -1112,6 +1216,7 @@
    "meaning": "The past is reviewed and you are asked to answer for it, then rise from it. A summons, not a sentence.",
    "shadow": "Harsh self-judgment, or pretending not to hear.",
    "scene": "an angel blows a trumpet and people rise from their coffins with open arms",
+   "together": "Fire is will, and the theme is becoming. A call goes out and you rise to answer it.",
    "parts": [
     {
      "kind": "element",
@@ -1142,6 +1247,7 @@
    "meaning": "A long cycle closes because the work was carried through to the end. The limits you accepted are what gave it shape.",
    "shadow": "Stopping just short, or being weighed down by duty.",
    "scene": "a dancer with two wands floats inside a green wreath, with a face or animal head in each corner",
+   "together": "Saturn is discipline and limits, and the theme is wholeness. The work is complete because its limits were kept.",
    "parts": [
     {
      "kind": "planet",
@@ -1170,6 +1276,7 @@
    "meaning": "Raw will before it has a target. Energy is available, so give it something to do.",
    "shadow": "Heat with no direction.",
    "scene": "a hand reaches out of a cloud and holds up a sprouting staff",
+   "together": "One is the source, and fire is will. This is will before it has chosen anything.",
    "parts": [
     {
      "kind": "element",
@@ -1201,6 +1308,7 @@
    "meaning": "Feeling at its source. Receive it first, and it will find its own way out.",
    "shadow": "Emotion poured out with nothing kept back.",
    "scene": "a hand reaches out of a cloud with an overflowing cup, and a dove comes down to it",
+   "together": "One is the source, and water is feeling. This is love before it has found someone to love.",
    "parts": [
     {
      "kind": "element",
@@ -1232,6 +1340,7 @@
    "meaning": "The mind at its sharpest. One clean idea can cut through the whole confusion.",
    "shadow": "Being right in a way that wounds.",
    "scene": "a hand reaches out of a cloud and holds up a sword with a crown on its point",
+   "together": "One is the source, and air is thought. This is a clear idea before anyone argues with it.",
    "parts": [
     {
      "kind": "element",
@@ -1263,6 +1372,7 @@
    "meaning": "A solid beginning you can hold in your hand. Plant it somewhere it can grow.",
    "shadow": "Counting the harvest before planting.",
    "scene": "a hand reaches out of a cloud and holds a large coin over a garden",
+   "together": "One is the source, and earth is what you can hold. This is a solid beginning that hasn’t grown yet.",
    "parts": [
     {
      "kind": "element",
@@ -1304,6 +1414,7 @@
    "meaning": "The first use of power over others. Make your authority felt early and decide how far it should reach.",
    "shadow": "Dominating because you can.",
    "scene": "a man on a castle wall holds a small globe and looks out to sea, between two staffs",
+   "together": "Mars pushes and Aries starts. Fire at its first impulse takes command.",
    "parts": [
     {
      "kind": "element",
@@ -1357,6 +1468,11 @@
    "meaning": "Influence you already have becomes settled. Make the position secure before you reach further.",
    "shadow": "Resting on the title and neglecting the work.",
    "scene": "a man seen from behind stands among three staffs and looks out over the water",
+   "picture": {
+    "shows": "a man watching ships leave",
+    "read": "foresight and enterprise"
+   },
+   "together": "The Sun gives Aries a steady center, and Three turns fire into a settled position.",
    "parts": [
     {
      "kind": "element",
@@ -1382,9 +1498,6 @@
      "gloss": "starting, asserting",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a man watching ships leave, so they read foresight and enterprise."
    ]
   },
   {
@@ -1413,6 +1526,11 @@
    "meaning": "Terms are reached and the arrangement holds. Close it properly so that everyone knows it is done.",
    "shadow": "A deal that papers over an old dispute.",
    "scene": "a garland hangs between four staffs while two people raise bouquets in front of a castle",
+   "picture": {
+    "shows": "a garland and a welcome",
+    "read": "homecoming and celebration"
+   },
+   "together": "Venus brings harmony to what Aries started, and Four makes the agreement solid.",
    "parts": [
     {
      "kind": "element",
@@ -1438,9 +1556,6 @@
      "gloss": "starting, asserting",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a garland and a welcome, so they read homecoming and celebration."
    ]
   },
   {
@@ -1469,6 +1584,7 @@
    "meaning": "Many wills in one space, none giving way. A conflict is starting, or someone is feeding one.",
    "shadow": "Fighting because fighting has become the habit.",
    "scene": "five youths swing their staffs at one another",
+   "together": "Saturn restricts the pride of Leo, and Five cuts back. Fire that can’t shine starts a fight.",
    "parts": [
     {
      "kind": "element",
@@ -1522,6 +1638,7 @@
    "meaning": "The struggle paid off and the benefit is yours to collect. Success comes after difficulty, not instead of it.",
    "shadow": "Needing the applause more than the win.",
    "scene": "a rider crowned with laurel carries a wreathed staff past people on foot",
+   "together": "Jupiter brings fortune to Leo’s wish to lead, and Six puts it in balance. The will wins and is seen to win.",
    "parts": [
     {
      "kind": "element",
@@ -1575,6 +1692,7 @@
    "meaning": "Opposition is in front of you, and it can be beaten by facing it. Nerve matters more here than advantage.",
    "shadow": "Defending a position out of stubbornness.",
    "scene": "a man on high ground fends off six staffs with his own",
+   "together": "Mars contests and Leo leads from the front. Seven wants the win before it can count the odds, so nerve decides.",
    "parts": [
     {
      "kind": "element",
@@ -1628,6 +1746,7 @@
    "meaning": "Everything speeds up and news travels fast. Reply, travel or act while the way is open.",
    "shadow": "Haste that burns out before landing.",
    "scene": "eight staffs fly side by side across an open sky",
+   "together": "Mercury carries messages and Sagittarius aims far. Fire on the move becomes speed.",
    "parts": [
     {
      "kind": "element",
@@ -1681,6 +1800,11 @@
    "meaning": "Force that does not waver and can be kept up as long as it is needed. Weakness is driven out.",
    "shadow": "Rigidity: holding firm after the need has passed.",
    "scene": "a man with a bandaged head leans on his staff in front of eight others",
+   "picture": {
+    "shows": "a bandaged man on guard",
+    "read": "weariness and wariness"
+   },
+   "together": "The Moon renews itself and Sagittarius keeps aiming. Nine gathers the fire into strength that lasts.",
    "parts": [
     {
      "kind": "element",
@@ -1706,9 +1830,6 @@
      "gloss": "aiming, ranging, believing",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a bandaged man on guard, so they read weariness and wariness."
    ]
   },
   {
@@ -1737,6 +1858,11 @@
    "meaning": "Power presses on people past any good purpose. Whether you hold it or feel it, the force has lost its reason.",
    "shadow": "Revenge dressed up as strength.",
    "scene": "a man bends under a bundle of ten staffs on his way to a town",
+   "picture": {
+    "shows": "a man bent under a load",
+    "read": "burden and overwork"
+   },
+   "together": "Saturn weighs on the reach of Sagittarius, and Ten leaves fire nowhere further to go. Force turns into pressure.",
    "parts": [
     {
      "kind": "element",
@@ -1762,9 +1888,6 @@
      "gloss": "aiming, ranging, believing",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a man bent under a load, so they read burden and overwork."
    ]
   },
   {
@@ -1793,6 +1916,7 @@
    "meaning": "Two people meet as equals and a bond is made. A happy union and a peaceful home are within reach.",
    "shadow": "Mistaking intensity for agreement.",
    "scene": "a woman and a man exchange cups under a winged lion’s head",
+   "together": "Venus brings affection and Cancer makes a home for it. Water at its first impulse is love between two people.",
    "parts": [
     {
      "kind": "element",
@@ -1846,6 +1970,7 @@
    "meaning": "Good company, good food and an open door. Pleasure grows when it is shared.",
    "shadow": "Excess, or company used to avoid a quiet truth.",
    "scene": "three women raise their cups together in a dance among fruit",
+   "together": "Mercury gets people talking and Cancer opens the door. Three gives feeling a form that can be shared.",
    "parts": [
     {
      "kind": "element",
@@ -1899,6 +2024,11 @@
    "meaning": "A pleasure is prolonged and well kept. Enjoy it, and notice that something else is mixed in.",
    "shadow": "Comfort that slowly goes flat.",
    "scene": "a man sits under a tree with folded arms while a hand from a cloud offers him a fourth cup",
+   "picture": {
+    "shows": "a youth ignoring an offered cup",
+    "read": "boredom and withdrawal"
+   },
+   "together": "The Moon is at home in Cancer, so feeling is sheltered and kept. Four makes the pleasure solid, and solid things can go flat.",
    "parts": [
     {
      "kind": "element",
@@ -1924,9 +2054,6 @@
      "gloss": "sheltering, belonging",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a youth ignoring an offered cup, so they read boredom and withdrawal."
    ]
   },
   {
@@ -1955,6 +2082,7 @@
    "meaning": "Love or friendship lets you down, and people draw apart. Mourn what is lost before deciding what to repair.",
    "shadow": "Making a home in the regret.",
    "scene": "a figure in a black cloak looks down at three spilled cups, with two still standing behind",
+   "together": "Mars fights inside the intensity of Scorpio, and Five cuts back. In water, the loss falls on love and friendship.",
    "parts": [
     {
      "kind": "element",
@@ -2008,6 +2136,11 @@
    "meaning": "A steady increase begins and feels easy. Let it build at its own pace.",
    "shadow": "Taking the good stretch for granted.",
    "scene": "a child hands a cup of flowers to a smaller child in the yard of an old house",
+   "picture": {
+    "shows": "children sharing flowers",
+    "read": "memory and childhood"
+   },
+   "together": "The Sun brings vitality to the deep water of Scorpio, and Six balances it. Feeling grows and does well.",
    "parts": [
     {
      "kind": "element",
@@ -2033,9 +2166,6 @@
      "gloss": "intensity, letting go, power",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see children sharing flowers, so they read memory and childhood."
    ]
   },
   {
@@ -2064,6 +2194,7 @@
    "meaning": "The goal looks close and is not. Desire is choosing before judgment has looked.",
    "shadow": "Living in the version that never gets tested.",
    "scene": "a dark figure faces seven cups in the clouds, each filled with a different vision",
+   "together": "Venus wants harmony and Scorpio wants everything. In Seven, desire outruns judgment, so the prize isn’t real.",
    "parts": [
     {
      "kind": "element",
@@ -2117,6 +2248,11 @@
    "meaning": "Something already won is let go before it is enjoyed. Ask whether you are finished with it or only tired.",
    "shadow": "Throwing away a victory each time the feeling fades.",
    "scene": "a figure in red walks away from eight stacked cups under the moon",
+   "picture": {
+    "shows": "a figure walking away at night",
+    "read": "a search for something deeper"
+   },
+   "together": "Saturn restricts and Pisces dissolves. Water drains away, and the interest goes with it.",
    "parts": [
     {
      "kind": "element",
@@ -2142,9 +2278,6 @@
      "gloss": "dissolving, longing, compassion",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a figure walking away at night, so they read a search for something deeper."
    ]
   },
   {
@@ -2173,6 +2306,7 @@
    "meaning": "You have what you wanted, fully. Enjoy it without apologizing for it.",
    "shadow": "Smugness, or pleasure that needs an audience.",
    "scene": "a contented man sits with folded arms in front of a curved row of nine cups",
+   "together": "Jupiter is generous and Pisces longs for something. Nine gathers the feeling until the wish is granted.",
    "parts": [
     {
      "kind": "element",
@@ -2226,6 +2360,11 @@
    "meaning": "Happiness that has settled in and stays. What was hoped for has become ordinary life.",
    "shadow": "Fearing any change to it.",
    "scene": "a couple raise their arms to a rainbow of ten cups while two children dance beside them",
+   "picture": {
+    "shows": "a family under a rainbow",
+    "read": "home and belonging"
+   },
+   "together": "Mars gives force to the longing of Pisces, and Ten brings water to completion. The happiness holds.",
    "parts": [
     {
      "kind": "element",
@@ -2251,9 +2390,6 @@
      "gloss": "dissolving, longing, compassion",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a family under a rainbow, so they read home and belonging."
    ]
   },
   {
@@ -2282,6 +2418,7 @@
    "meaning": "A quarrel is mended, or at least set down. Two sides are held level and can speak again.",
    "shadow": "Peace kept by refusing to look.",
    "scene": "a blindfolded woman sits by the sea with two swords crossed over her chest",
+   "together": "Libra weighs both sides and the Moon lets the quarrel ebb. Air at its first impulse finds a truce.",
    "parts": [
     {
      "kind": "element",
@@ -2335,6 +2472,7 @@
    "meaning": "Understanding arrives and it hurts. Something that was joined is divided.",
    "shadow": "Going back over the wound to keep it open.",
    "scene": "three swords pierce a red heart in front of rain clouds",
+   "together": "Saturn restricts, Libra weighs what is shared, and air knows it plainly. What was joined comes apart.",
    "parts": [
     {
      "kind": "element",
@@ -2388,6 +2526,7 @@
    "meaning": "Sickness, worry or conflict eases. Peace holds after the struggle, so use it to heal.",
    "shadow": "Withdrawal that outlasts the need for it.",
    "scene": "the figure of a knight lies on a tomb with hands together in prayer, under three hanging swords",
+   "together": "Jupiter is generous and Libra seeks balance. Four makes the calm solid, so the mind can rest.",
    "parts": [
     {
      "kind": "element",
@@ -2441,6 +2580,7 @@
    "meaning": "The contest is lost, and some authority or position goes with it. Ask what is still worth defending.",
    "shadow": "Losing the person as well as the argument.",
    "scene": "a man gathers up swords and looks back at two people who are walking away",
+   "together": "Venus wants harmony, but Aquarius stays detached, and Five cuts back. In air, what is lost is the argument.",
    "parts": [
     {
      "kind": "element",
@@ -2494,6 +2634,7 @@
    "meaning": "Hard work with the mind gets its reward. The way is clear, and a journey goes safely.",
    "shadow": "Taking the same trouble along.",
    "scene": "a man poles a boat that carries two huddled passengers and six upright swords",
+   "together": "Mercury rules thought and travel, and Aquarius holds to a principle. Six balances them, so clear thinking gets through.",
    "parts": [
     {
      "kind": "element",
@@ -2547,6 +2688,11 @@
    "meaning": "The effort stops just short of winning. Something unsteady in the plan or the will lets it go.",
    "shadow": "Quitting early and calling it strategy.",
    "scene": "a man tiptoes away from a camp with five swords in his arms and leaves two behind",
+   "picture": {
+    "shows": "a man slipping off with stolen swords",
+    "read": "deceit and cunning"
+   },
+   "together": "The Moon keeps changing while Aquarius stays detached. Seven wants the win, but the mind doesn’t hold its course.",
    "parts": [
     {
      "kind": "element",
@@ -2572,9 +2718,6 @@
      "gloss": "principle, detachment, the group",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a man slipping off with stolen swords, so they read deceit and cunning."
    ]
   },
   {
@@ -2603,6 +2746,7 @@
    "meaning": "Boxed in, largely by small things that take all the attention. Find the one restriction that matters.",
    "shadow": "Using helplessness as an excuse.",
    "scene": "a bound and blindfolded woman stands among eight upright swords",
+   "together": "Jupiter expands whatever it touches, and Gemini splits it into small pieces. Eight narrows the mind until details fence it in.",
    "parts": [
     {
      "kind": "element",
@@ -2656,6 +2800,7 @@
    "meaning": "The mind turns to torment, whether from others or from itself. Say the fear aloud to someone, because it shrinks in company.",
    "shadow": "Passing the cruelty along.",
    "scene": "a person sits up in bed with their face in their hands, under nine swords on a black wall",
+   "together": "Mars attacks and Gemini keeps talking. Nine gathers the thoughts, and they turn against the thinker.",
    "parts": [
     {
      "kind": "element",
@@ -2709,6 +2854,7 @@
    "meaning": "The plan is broken and this contest is over. What has ended can now be left.",
    "shadow": "Dramatizing the fall.",
    "scene": "a man lies face down by the water with ten swords in his back",
+   "together": "Gemini splits what the Sun would hold together. Ten leaves air nowhere further to go, and the plan breaks up.",
    "parts": [
     {
      "kind": "element",
@@ -2762,6 +2908,11 @@
    "meaning": "Circumstances shift in a way you can enjoy. Go somewhere, or let someone come to you.",
    "shadow": "Being busy in place of choosing.",
    "scene": "a man in a tall hat juggles two coins joined by a loop, with ships on the waves behind him",
+   "picture": {
+    "shows": "a man juggling two coins",
+    "read": "balancing demands"
+   },
+   "together": "Jupiter expands and Capricorn climbs. Earth at its first impulse moves, and the change is a pleasant one.",
    "parts": [
     {
      "kind": "element",
@@ -2787,9 +2938,6 @@
      "gloss": "climbing, structure, ambition",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a man juggling two coins, so they read balancing demands."
    ]
   },
   {
@@ -2818,6 +2966,11 @@
    "meaning": "Effort turns into something practical: a job, a deal, a thing built. The transaction goes through.",
    "shadow": "Work done only for show.",
    "scene": "a craftsman on a bench talks with two people who hold a plan, under a carved arch with three coins",
+   "picture": {
+    "shows": "a craftsman at work in a church",
+    "read": "teamwork and skill"
+   },
+   "together": "Mars brings force and Capricorn brings structure. Three gives the work a form you can use.",
    "parts": [
     {
      "kind": "element",
@@ -2843,9 +2996,6 @@
      "gloss": "climbing, structure, ambition",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a craftsman at work in a church, so they read teamwork and skill."
    ]
   },
   {
@@ -2874,6 +3024,11 @@
    "meaning": "Money or standing comes into your hands, and with it some power to act. Hold it well.",
    "shadow": "Gripping so hard that nothing new can enter.",
    "scene": "a crowned man clutches one coin, with another on his head and one under each foot",
+   "picture": {
+    "shows": "a man clutching his coins",
+    "read": "possessiveness"
+   },
+   "together": "The Sun shines on the ambition of Capricorn, and Four makes the gain solid. In earth, that means property and standing.",
    "parts": [
     {
      "kind": "element",
@@ -2899,9 +3054,6 @@
      "gloss": "climbing, structure, ambition",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a man clutching his coins, so they read possessiveness."
    ]
   },
   {
@@ -2930,6 +3082,7 @@
    "meaning": "Money or employment is under strain. Help may be nearer than it looks, and asking is allowed.",
    "shadow": "Letting worry take the place of a plan.",
    "scene": "two poor people walk through the snow past a lit church window",
+   "together": "Mercury unsettles what Taurus wants to hold, and Five cuts back. In earth, that means money and work.",
    "parts": [
     {
      "kind": "element",
@@ -2983,6 +3136,11 @@
    "meaning": "Material matters go well and the results can be counted. It is a good time to trade, invest or give.",
    "shadow": "Measuring everything by the ledger.",
    "scene": "a merchant with a pair of scales gives coins to two kneeling people",
+   "picture": {
+    "shows": "a merchant giving to beggars",
+    "read": "charity and exchange"
+   },
+   "together": "The Moon brings steady growth and Taurus builds with it. Six keeps what comes in and goes out in balance.",
    "parts": [
     {
      "kind": "element",
@@ -3008,9 +3166,6 @@
      "gloss": "holding, building, enjoying",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a merchant giving to beggars, so they read charity and exchange."
    ]
   },
   {
@@ -3039,6 +3194,11 @@
    "meaning": "Much labor brings little gain. Judge honestly whether to keep tending this or stop.",
    "shadow": "Pouring in more because of what is already spent.",
    "scene": "a young man leans on his hoe and looks at the coins growing on a vine",
+   "picture": {
+    "shows": "a gardener studying his vine",
+    "read": "patience"
+   },
+   "together": "Saturn delays and Taurus holds on. Seven wants a harvest that earth isn’t ready to give.",
    "parts": [
     {
      "kind": "element",
@@ -3064,9 +3224,6 @@
      "gloss": "holding, building, enjoying",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a gardener studying his vine, so they read patience."
    ]
   },
   {
@@ -3095,6 +3252,11 @@
    "meaning": "Handle money and materials carefully, one small thing at a time. Something of value may turn up on close inspection.",
    "shadow": "Saving pennies and missing the whole.",
    "scene": "a craftsman carves a coin at his bench, with a row of finished ones beside him",
+   "picture": {
+    "shows": "a craftsman carving coin after coin",
+    "read": "practice and mastery"
+   },
+   "together": "The Sun lights up what Virgo sorts and refines. Eight narrows the work to careful detail.",
    "parts": [
     {
      "kind": "element",
@@ -3120,9 +3282,6 @@
      "gloss": "sorting, refining, serving",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a craftsman carving coin after coin, so they read practice and mastery."
    ]
   },
   {
@@ -3151,6 +3310,11 @@
    "meaning": "Goods and possessions increase, through your own care or by coming down to you.",
    "shadow": "Letting what you own decide where you go.",
    "scene": "a woman in a flowered robe stands in a vineyard with a hooded falcon on her hand",
+   "picture": {
+    "shows": "a woman at ease in her garden",
+    "read": "self-reliance"
+   },
+   "together": "Venus makes things thrive and Virgo tends them well. Nine gathers the goods until they are nearly complete.",
    "parts": [
     {
      "kind": "element",
@@ -3176,9 +3340,6 @@
      "gloss": "sorting, refining, serving",
      "pattern": "decans"
     }
-   ],
-   "variants": [
-    "Readers who go by the Rider-Waite picture see a woman at ease in her garden, so they read self-reliance."
    ]
   },
   {
@@ -3207,6 +3368,7 @@
    "meaning": "Money matters succeed at full size. There is enough to last and to pass on.",
    "shadow": "Treating people as part of the estate.",
    "scene": "an old man sits with two dogs under an archway while a couple and a child stand nearby",
+   "together": "Mercury trades and Virgo keeps good accounts. Ten completes what earth can give, and that is wealth.",
    "parts": [
     {
      "kind": "element",
@@ -3267,6 +3429,7 @@
    "meaning": "Someone who acts at once and expects others to follow. Brilliant at starting and hard to predict, with little patience for upkeep.",
    "shadow": "Cruel or intolerant when opposed.",
    "scene": "a king in red and green sits on a throne with a sprouting staff, and a small lizard by his feet",
+   "together": "Fire acts through fire: will with nothing to slow it. It starts fast and burns out fast.",
    "parts": [
     {
      "kind": "element",
@@ -3318,6 +3481,7 @@
    "meaning": "Someone with quiet authority who adapts without giving way. Warm to people, and short with contradiction.",
    "shadow": "Stubborn, and slow to forgive defiance.",
    "scene": "a queen sits facing forward with a staff and a sunflower, and a black cat at her feet",
+   "together": "Water acts through fire: feeling gives the will patience, so the warmth lasts.",
    "parts": [
     {
      "kind": "element",
@@ -3366,6 +3530,7 @@
    "meaning": "Someone honorable and lively who loves a cause, a joke and an argument. Often acts before thinking.",
    "shadow": "Boastful, and gone before the dull part.",
    "scene": "an armored knight with a red plume rides a rearing horse and carries a staff",
+   "together": "Air acts through fire: ideas feed the flame, so this person loves a cause and an argument.",
    "parts": [
     {
      "kind": "element",
@@ -3407,6 +3572,7 @@
    "meaning": "Someone young, or young at this, who throws everything into it. Bold to the point of reckless.",
    "shadow": "Dramatic and shallow, with no staying power.",
    "scene": "a youth in a feathered hat stands in a desert and looks up at a tall staff",
+   "together": "Earth acts through fire: the body throws itself behind the will and holds nothing back.",
    "parts": [
     {
      "kind": "element",
@@ -3455,6 +3621,7 @@
    "meaning": "Someone who responds quickly and gracefully to the mood of a room. Enthusiasm comes easily and does not last.",
    "shadow": "Untruthful, self-indulgent or indifferent.",
    "scene": "a king sits on a stone throne in the middle of the sea with a cup and a scepter",
+   "together": "Fire acts through water: quick enthusiasm in a world of feeling. It comes easily and cools easily.",
    "parts": [
     {
      "kind": "element",
@@ -3506,6 +3673,7 @@
    "meaning": "Someone patient who reflects back what others feel. People meet themselves in that calm.",
    "shadow": "Swayed by poor advice or the wrong company.",
    "scene": "a queen sits at the edge of the water and studies an ornate covered cup",
+   "together": "Water acts through water: feeling reflects feeling, like a still pool.",
    "parts": [
     {
      "kind": "element",
@@ -3554,6 +3722,7 @@
    "meaning": "Someone calm on the surface with strong passion below. Imaginative, and determined to reach the goal.",
    "shadow": "Ruthless, with little conscience about how.",
    "scene": "a knight with a winged helmet rides a calm horse and holds out a cup",
+   "together": "Air acts through water: thought works under the surface of feeling, so the passion is planned and kept quiet.",
    "parts": [
     {
      "kind": "element",
@@ -3595,6 +3764,7 @@
    "meaning": "Someone young and tender who can be counted on when a friend is in need.",
    "shadow": "Lost in daydream, or leaning too hard on others.",
    "scene": "a youth in a blue hat and flowered tunic looks at a fish that rises from a cup",
+   "together": "Earth acts through water: feeling has ground under it, so the kindness can be relied on.",
    "parts": [
     {
      "kind": "element",
@@ -3646,6 +3816,7 @@
    "meaning": "Someone skilled and quick who sees an opening and takes it. Often inspired, always in motion.",
    "shadow": "Energy spent on futile efforts, then indecision.",
    "scene": "a king in a blue robe sits facing forward with a raised sword",
+   "together": "Fire acts through air: will drives the mind, so it moves quickly and sometimes too soon.",
    "parts": [
     {
      "kind": "element",
@@ -3697,6 +3868,7 @@
    "meaning": "Someone confident who sees clearly and reports it honestly. Graceful, and nobody’s fool.",
    "shadow": "Sly and unfeeling, with charm used to deceive.",
    "scene": "a queen sits in profile with an upright sword and holds out her other hand",
+   "together": "Water acts through air: reflection steadies thought, so this person sees clearly and judges fairly.",
    "parts": [
     {
      "kind": "element",
@@ -3745,6 +3917,7 @@
    "meaning": "Someone who lives among ideas and is full of plans. Clever and rational, though rarely settled.",
    "shadow": "Following fads, or arguing for its own sake.",
    "scene": "an armored knight charges on a white horse with a raised sword",
+   "together": "Air acts through air: thought feeds on thought, so there are always more ideas than conclusions.",
    "parts": [
     {
      "kind": "element",
@@ -3786,6 +3959,7 @@
    "meaning": "Someone young with a stern streak who handles real affairs with skill.",
    "shadow": "Unfocused or underhanded when the task gets too big.",
    "scene": "a youth stands on rough ground with a raised sword under a windy sky",
+   "together": "Earth acts through air: thought is put to practical use, so ideas become firm decisions.",
    "parts": [
     {
      "kind": "element",
@@ -3834,6 +4008,7 @@
    "meaning": "Someone heavy to move and impossible to stop. Endless determination in practical matters, and little sparkle.",
    "shadow": "Petty, and resentful of what others achieve.",
    "scene": "a king in a robe covered with grapes sits on a throne carved with bulls’ heads and rests a hand on a coin",
+   "together": "Fire acts through earth: will moves heavy ground. It is slow to start and hard to stop.",
    "parts": [
     {
      "kind": "element",
@@ -3885,6 +4060,7 @@
    "meaning": "Someone big-hearted with good instincts and a practical answer. Makes any place livable.",
    "shadow": "Overindulgence, or serving others past good sense.",
    "scene": "a queen sits in a garden and looks down at the coin in her lap",
+   "together": "Water acts through earth: feeling goes into practical care, so everything nearby grows.",
    "parts": [
     {
      "kind": "element",
@@ -3933,6 +4109,7 @@
    "meaning": "Someone who thinks it through, then does it properly. Slow to anger and built to last.",
    "shadow": "Unfeeling, and scornful of anything not practical.",
    "scene": "an armored knight sits on a standing black horse and holds a coin",
+   "together": "Air acts through earth: thought is applied to work, so the job is planned and then done properly.",
    "parts": [
     {
      "kind": "element",
@@ -3974,6 +4151,7 @@
    "meaning": "Someone young with an inner steadiness, who is brave, patient and good at helping things grow.",
    "shadow": "Wasteful, or carried to excess.",
    "scene": "a youth in a green tunic stands in a field and holds up a coin",
+   "together": "Earth acts through earth: solid ground on solid ground. It is steady and quietly strong.",
    "parts": [
     {
      "kind": "element",
@@ -3990,6 +4168,739 @@
    ],
    "variants": [
     "Portable Magic prints Libra to Capricorn here, trading places with the Page of Cups. Book T puts each Page above the fixed sign of its own element, which gives the signs shown."
+   ]
+  }
+ ],
+ "situations": [
+  {
+   "text": "Take the lead on something new",
+   "card": "wands-2",
+   "trouble": false,
+   "words": "lead leader start new manager charge influence authority power begin heard serious command"
+  },
+  {
+   "text": "Be heard from the start",
+   "card": "wands-2",
+   "trouble": false,
+   "words": "lead leader start new manager charge influence authority power begin heard serious command"
+  },
+  {
+   "text": "Make a position secure",
+   "card": "wands-3",
+   "trouble": false,
+   "words": "secure position role promotion establish authority respect serious settle hold foothold manager"
+  },
+  {
+   "text": "Grow into a role you already hold",
+   "card": "wands-3",
+   "trouble": false,
+   "words": "secure position role promotion establish authority respect serious settle hold foothold manager"
+  },
+  {
+   "text": "Finish a piece of work well",
+   "card": "wands-4",
+   "trouble": false,
+   "words": "finish complete done close agree agreement sign lease contract deal project novel book settle deliver publish work"
+  },
+  {
+   "text": "Reach an agreement and close it",
+   "card": "wands-4",
+   "trouble": false,
+   "words": "finish complete done close agree agreement sign lease contract deal project novel book settle deliver publish work"
+  },
+  {
+   "text": "Win after a struggle",
+   "card": "wands-6",
+   "trouble": false,
+   "words": "win victory match game race compete contest award recognition exam pass struggle"
+  },
+  {
+   "text": "Be recognized for the effort",
+   "card": "wands-6",
+   "trouble": false,
+   "words": "win victory match game race compete contest award recognition exam pass struggle"
+  },
+  {
+   "text": "Find the nerve",
+   "card": "wands-7",
+   "trouble": false,
+   "words": "courage brave nerve confidence speak stand oppose opposition fear bully confront defend pressure meeting temper ask"
+  },
+  {
+   "text": "Stand up to opposition",
+   "card": "wands-7",
+   "trouble": false,
+   "words": "courage brave nerve confidence speak stand oppose opposition fear bully confront defend pressure meeting temper ask"
+  },
+  {
+   "text": "Get things moving now",
+   "card": "wands-8",
+   "trouble": false,
+   "words": "fast quick soon hurry speed reply email message call news answer urgent moving start"
+  },
+  {
+   "text": "Hear back quickly",
+   "card": "wands-8",
+   "trouble": false,
+   "words": "fast quick soon hurry speed reply email message call news answer urgent moving start"
+  },
+  {
+   "text": "Hold steady",
+   "card": "wands-9",
+   "trouble": false,
+   "words": "steady strength strong stamina endure energy health recover sick illness flu tired temper discipline habit pressure patient patience sober train marathon protect"
+  },
+  {
+   "text": "Get your strength back",
+   "card": "wands-9",
+   "trouble": false,
+   "words": "steady strength strong stamina endure energy health recover sick illness flu tired temper discipline habit pressure patient patience sober train marathon protect"
+  },
+  {
+   "text": "A loving bond",
+   "card": "cups-2",
+   "trouble": false,
+   "words": "love marriage marry partner romance relationship couple wedding home family harmony calm date bond baby"
+  },
+  {
+   "text": "Harmony at home",
+   "card": "cups-2",
+   "trouble": false,
+   "words": "love marriage marry partner romance relationship couple wedding home family harmony calm date bond baby"
+  },
+  {
+   "text": "Good company",
+   "card": "cups-3",
+   "trouble": false,
+   "words": "party friends friend celebrate feast dinner guests social hospitality birthday clothes fun company lonely picnic wedding"
+  },
+  {
+   "text": "A gathering that goes well",
+   "card": "cups-3",
+   "trouble": false,
+   "words": "party friends friend celebrate feast dinner guests social hospitality birthday clothes fun company lonely picnic wedding"
+  },
+  {
+   "text": "Make a good thing last",
+   "card": "cups-4",
+   "trouble": false,
+   "words": "enjoy comfort pleasure relax luxury holiday vacation longer extend savor treat rest"
+  },
+  {
+   "text": "Enjoy comfort",
+   "card": "cups-4",
+   "trouble": false,
+   "words": "enjoy comfort pleasure relax luxury holiday vacation longer extend savor treat rest"
+  },
+  {
+   "text": "Start a stretch of steady growth",
+   "card": "cups-6",
+   "trouble": false,
+   "words": "growth grow steady success improve thrive progress better begin well afterwards followers creativity"
+  },
+  {
+   "text": "See things go well",
+   "card": "cups-6",
+   "trouble": false,
+   "words": "growth grow steady success improve thrive progress better begin well afterwards followers creativity"
+  },
+  {
+   "text": "Have a wish granted",
+   "card": "cups-9",
+   "trouble": false,
+   "words": "wish happy happiness satisfied satisfaction true want dream delight content"
+  },
+  {
+   "text": "Be satisfied with what you get",
+   "card": "cups-9",
+   "trouble": false,
+   "words": "wish happy happiness satisfied satisfaction true want dream delight content"
+  },
+  {
+   "text": "Good fortune that lasts",
+   "card": "cups-10",
+   "trouble": false,
+   "words": "lasting last forever fortune luck lucky success happiness permanent secure stable family"
+  },
+  {
+   "text": "Keep a success going",
+   "card": "cups-10",
+   "trouble": false,
+   "words": "lasting last forever fortune luck lucky success happiness permanent secure stable family"
+  },
+  {
+   "text": "Mend a quarrel",
+   "card": "swords-2",
+   "trouble": false,
+   "words": "peace quarrel argument fight argue reconcile friend friendship truce mend apologize forgive neighbor calm dispute family brother sister inlaws lawsuit"
+  },
+  {
+   "text": "Call a truce",
+   "card": "swords-2",
+   "trouble": false,
+   "words": "peace quarrel argument fight argue reconcile friend friendship truce mend apologize forgive neighbor calm dispute family brother sister inlaws lawsuit"
+  },
+  {
+   "text": "Recover and rest",
+   "card": "swords-4",
+   "trouble": false,
+   "words": "rest sleep nap recover recovery heal healing sick illness surgery flu worry anxiety stress relief calm peace better"
+  },
+  {
+   "text": "Let a worry ease",
+   "card": "swords-4",
+   "trouble": false,
+   "words": "rest sleep nap recover recovery heal healing sick illness surgery flu worry anxiety stress relief calm peace better"
+  },
+  {
+   "text": "Earn a result you worked for",
+   "card": "swords-6",
+   "trouble": false,
+   "words": "travel trip journey flight fly safe search looking study exam pass test earn earned deserve school passage effort drive"
+  },
+  {
+   "text": "Travel safely",
+   "card": "swords-6",
+   "trouble": false,
+   "words": "travel trip journey flight fly safe search looking study exam pass test earn earned deserve school passage effort drive"
+  },
+  {
+   "text": "A welcome change of scene",
+   "card": "pentacles-2",
+   "trouble": false,
+   "words": "change move moving visit visitor travel nicer place somewhere trip guest new house relocate variety"
+  },
+  {
+   "text": "Bring a visitor",
+   "card": "pentacles-2",
+   "trouble": false,
+   "words": "change move moving visit visitor travel nicer place somewhere trip guest new house relocate variety"
+  },
+  {
+   "text": "Get the job",
+   "card": "pentacles-3",
+   "trouble": false,
+   "words": "job work hire hired interview contract client deal business career employer win commission transaction sign lease sell sale"
+  },
+  {
+   "text": "Close the deal",
+   "card": "pentacles-3",
+   "trouble": false,
+   "words": "job work hire hired interview contract client deal business career employer win commission transaction sign lease sell sale"
+  },
+  {
+   "text": "Receive money or a gift",
+   "card": "pentacles-4",
+   "trouble": false,
+   "words": "money gift cash receive raise pay paid loan income influence grant refund bonus funding lottery"
+  },
+  {
+   "text": "Gain useful influence",
+   "card": "pentacles-4",
+   "trouble": false,
+   "words": "money gift cash receive raise pay paid loan income influence grant refund bonus funding lottery"
+  },
+  {
+   "text": "A business that prospers",
+   "card": "pentacles-6",
+   "trouble": false,
+   "words": "business shop company prosper prosperity profit sales customers success material trade debts bills startup"
+  },
+  {
+   "text": "Practical matters go well",
+   "card": "pentacles-6",
+   "trouble": false,
+   "words": "business shop company prosper prosperity profit sales customers success material trade debts bills startup"
+  },
+  {
+   "text": "Handle money with care",
+   "card": "pentacles-8",
+   "trouble": false,
+   "words": "save saving savings careful thrift budget prudent wise spend bargain hidden lost find found missing search ring keys debts repair fix"
+  },
+  {
+   "text": "Find something hidden or lost",
+   "card": "pentacles-8",
+   "trouble": false,
+   "words": "save saving savings careful thrift budget prudent wise spend bargain hidden lost find found missing search ring keys debts repair fix"
+  },
+  {
+   "text": "Build up what you own",
+   "card": "pentacles-9",
+   "trouble": false,
+   "words": "possessions property own goods inherit inheritance house collect increase accumulate build savings garden buy"
+  },
+  {
+   "text": "Come into property",
+   "card": "pentacles-9",
+   "trouble": false,
+   "words": "possessions property own goods inherit inheritance house collect increase accumulate build savings garden buy"
+  },
+  {
+   "text": "Lasting wealth",
+   "card": "pentacles-10",
+   "trouble": false,
+   "words": "wealth rich wealthy fortune invest investment money debts retire retirement legacy financial secure"
+  },
+  {
+   "text": "Succeed with money at full scale",
+   "card": "pentacles-10",
+   "trouble": false,
+   "words": "wealth rich wealthy fortune invest investment money debts retire retirement legacy financial secure"
+  },
+  {
+   "text": "A quarrel that keeps being fed",
+   "card": "wands-5",
+   "trouble": true,
+   "words": "quarrel fight conflict strife rivalry argue argument feud"
+  },
+  {
+   "text": "Pressure or revenge from someone with power",
+   "card": "wands-10",
+   "trouble": true,
+   "words": "bully pressure revenge oppression abuse cruel boss force overwork burden"
+  },
+  {
+   "text": "A letdown in love or friendship",
+   "card": "cups-5",
+   "trouble": true,
+   "words": "breakup heartbreak disappointed disappointment grief betrayal betrayed split divorce loss"
+  },
+  {
+   "text": "A promise that looks better than it is",
+   "card": "cups-7",
+   "trouble": true,
+   "words": "illusion temptation scam fantasy deceive tempting mistake"
+  },
+  {
+   "text": "Losing heart just as it goes well",
+   "card": "cups-8",
+   "trouble": true,
+   "words": "quit abandon bored motivation interest leaving"
+  },
+  {
+   "text": "A source of sorrow or separation",
+   "card": "swords-3",
+   "trouble": true,
+   "words": "sad sorrow tears separation upset grief hurt"
+  },
+  {
+   "text": "A defeat or lost standing",
+   "card": "swords-5",
+   "trouble": true,
+   "words": "lose losing lost defeat failure fail demoted fired"
+  },
+  {
+   "text": "Stopping just short",
+   "card": "swords-7",
+   "trouble": true,
+   "words": "quit procrastinate procrastinating waver stuck almost"
+  },
+  {
+   "text": "Being boxed in by small things",
+   "card": "swords-8",
+   "trouble": true,
+   "words": "stuck trapped restricted restriction blocked paperwork details overwhelmed"
+  },
+  {
+   "text": "Despair or cruelty",
+   "card": "swords-9",
+   "trouble": true,
+   "words": "despair cruelty anxiety nightmare dread fear misery"
+  },
+  {
+   "text": "Work falling apart",
+   "card": "swords-10",
+   "trouble": true,
+   "words": "ruin collapse disaster disruption broken failure over"
+  },
+  {
+   "text": "Money or job trouble",
+   "card": "pentacles-5",
+   "trouble": true,
+   "words": "broke poor debt unemployed laid fired bills rent money worry"
+  },
+  {
+   "text": "Much work for little return",
+   "card": "pentacles-7",
+   "trouble": true,
+   "words": "unprofitable underpaid pointless wasted return slow invest"
+  }
+ ],
+ "topics": [
+  {
+   "words": [
+    "work",
+    "career",
+    "job",
+    "employment",
+    "workplace",
+    "job search"
+   ],
+   "cards": [
+    "pentacles-3",
+    "pentacles-8",
+    "pentacles-5",
+    "pentacles-6",
+    "emperor"
+   ]
+  },
+  {
+   "words": [
+    "money",
+    "finances",
+    "finance"
+   ],
+   "cards": [
+    "pentacles-4",
+    "pentacles-6",
+    "pentacles-9",
+    "pentacles-10",
+    "pentacles-5"
+   ]
+  },
+  {
+   "words": [
+    "love",
+    "relationship",
+    "relationships",
+    "romance",
+    "dating",
+    "marriage",
+    "partner"
+   ],
+   "cards": [
+    "lovers",
+    "cups-2",
+    "cups-1",
+    "empress",
+    "cups-10",
+    "cups-5"
+   ]
+  },
+  {
+   "words": [
+    "new beginning",
+    "new beginnings",
+    "beginnings",
+    "fresh start",
+    "new start",
+    "starting over"
+   ],
+   "cards": [
+    "fool",
+    "wands-1",
+    "cups-1",
+    "swords-1",
+    "pentacles-1",
+    "death"
+   ]
+  },
+  {
+   "words": [
+    "change",
+    "transition",
+    "transformation"
+   ],
+   "cards": [
+    "death",
+    "wheel-of-fortune",
+    "pentacles-2",
+    "tower",
+    "judgement"
+   ]
+  },
+  {
+   "words": [
+    "conflict",
+    "argument",
+    "fight",
+    "fighting",
+    "disagreement",
+    "anger"
+   ],
+   "cards": [
+    "wands-5",
+    "swords-5",
+    "wands-7",
+    "tower",
+    "swords-2"
+   ]
+  },
+  {
+   "words": [
+    "betrayal",
+    "cheating",
+    "deceit",
+    "lies",
+    "lying",
+    "dishonesty"
+   ],
+   "cards": [
+    "swords-3",
+    "swords-7",
+    "moon",
+    "cups-7",
+    "swords-5"
+   ]
+  },
+  {
+   "words": [
+    "decision",
+    "decisions",
+    "choices",
+    "crossroads"
+   ],
+   "cards": [
+    "lovers",
+    "justice",
+    "swords-1",
+    "swords-2"
+   ]
+  },
+  {
+   "words": [
+    "family",
+    "home",
+    "children"
+   ],
+   "cards": [
+    "cups-10",
+    "empress",
+    "cups-6",
+    "pentacles-10"
+   ]
+  },
+  {
+   "words": [
+    "healing",
+    "recovery",
+    "rest"
+   ],
+   "cards": [
+    "temperance",
+    "swords-4",
+    "star",
+    "wands-9"
+   ]
+  },
+  {
+   "words": [
+    "loss",
+    "breakup",
+    "break up",
+    "heartbreak"
+   ],
+   "cards": [
+    "cups-5",
+    "swords-3",
+    "death",
+    "cups-8",
+    "tower"
+   ]
+  },
+  {
+   "words": [
+    "fear",
+    "anxiety",
+    "worry",
+    "stress",
+    "nightmares"
+   ],
+   "cards": [
+    "swords-9",
+    "moon",
+    "swords-8",
+    "pentacles-5",
+    "devil"
+   ]
+  },
+  {
+   "words": [
+    "success",
+    "achievement",
+    "winning"
+   ],
+   "cards": [
+    "wands-6",
+    "sun",
+    "world",
+    "cups-10",
+    "swords-6"
+   ]
+  },
+  {
+   "words": [
+    "stuck",
+    "trapped",
+    "blocked"
+   ],
+   "cards": [
+    "swords-8",
+    "hanged-man",
+    "devil",
+    "pentacles-7",
+    "cups-4"
+   ]
+  },
+  {
+   "words": [
+    "travel",
+    "trip",
+    "moving"
+   ],
+   "cards": [
+    "pentacles-2",
+    "swords-6",
+    "wands-8",
+    "chariot",
+    "fool"
+   ]
+  },
+  {
+   "words": [
+    "learning",
+    "study",
+    "school",
+    "teacher"
+   ],
+   "cards": [
+    "hierophant",
+    "hermit",
+    "pentacles-8",
+    "magician"
+   ]
+  },
+  {
+   "words": [
+    "creativity",
+    "creative",
+    "inspiration"
+   ],
+   "cards": [
+    "empress",
+    "magician",
+    "wands-1",
+    "cups-knight",
+    "star"
+   ]
+  },
+  {
+   "words": [
+    "spirituality",
+    "psychic"
+   ],
+   "cards": [
+    "high-priestess",
+    "hermit",
+    "moon",
+    "hierophant"
+   ]
+  },
+  {
+   "words": [
+    "patience",
+    "waiting"
+   ],
+   "cards": [
+    "hanged-man",
+    "temperance",
+    "pentacles-7",
+    "strength"
+   ]
+  },
+  {
+   "words": [
+    "friendship",
+    "friends",
+    "community"
+   ],
+   "cards": [
+    "cups-3",
+    "cups-page",
+    "cups-2"
+   ]
+  },
+  {
+   "words": [
+    "luck",
+    "opportunity"
+   ],
+   "cards": [
+    "wheel-of-fortune",
+    "pentacles-1",
+    "sun"
+   ]
+  },
+  {
+   "words": [
+    "addiction",
+    "temptation"
+   ],
+   "cards": [
+    "devil",
+    "cups-7",
+    "temperance"
+   ]
+  },
+  {
+   "words": [
+    "honesty",
+    "legal",
+    "court case",
+    "lawsuit"
+   ],
+   "cards": [
+    "justice",
+    "swords-1",
+    "star",
+    "judgement"
+   ]
+  },
+  {
+   "words": [
+    "leadership",
+    "boss",
+    "authority"
+   ],
+   "cards": [
+    "emperor",
+    "wands-2",
+    "wands-3",
+    "wands-king"
+   ]
+  },
+  {
+   "words": [
+    "pope"
+   ],
+   "cards": [
+    "hierophant"
+   ]
+  },
+  {
+   "words": [
+    "papess",
+    "popess"
+   ],
+   "cards": [
+    "high-priestess"
+   ]
+  },
+  {
+   "words": [
+    "juggler"
+   ],
+   "cards": [
+    "magician"
+   ]
+  },
+  {
+   "words": [
+    "fortitude"
+   ],
+   "cards": [
+    "strength"
    ]
   }
  ],

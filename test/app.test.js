@@ -27,9 +27,7 @@ test('search finds keywords and parts, and copes with nothing', () => {
   const saturn = search(gd, 'saturn');
   assert.deepEqual(saturn.parts.map(p => p.value), ['Saturn']);
   assert.equal(saturn.cards.length, 6);
-  assert.deepEqual(search(gd, '  '), { parts: [], cards: [] });
-  assert.deepEqual(search(gd, 'zzzz'), { parts: [], cards: [] });
-  assert.deepEqual(search(gd, '<img>'), { parts: [], cards: [] });
+  for (const q of ['  ', 'zzzz', '<img>', '...']) assert.deepEqual(search(gd, q), { parts: [], pages: [], cards: [], exact: false }, q);
 });
 
 test('a part gathers every card that carries it', () => {
@@ -40,7 +38,8 @@ test('a part gathers every card that carries it', () => {
 });
 
 test("Tyson's switch changes his six trumps and nothing else", () => {
-  const changed = gd.cards.filter((c, i) => JSON.stringify(c) !== JSON.stringify(ty.cards[i])).map(c => c.name);
+  const facts = c => JSON.stringify([c.number, c.letter, c.value, c.parts, c.journey, c.meaning]);
+  const changed = data.cards.filter(c => facts(gd.byId[c.id]) !== facts(ty.byId[c.id])).map(c => c.name);
   assert.deepEqual(changed, ['The Magician', 'The High Priestess', 'The Chariot', 'Wheel of Fortune', 'Temperance', 'The Sun']);
   assert.equal(ty.byId['wheel-of-fortune'].parts[0].value, 'Sun');
   assert.equal(ty.byId.chariot.number, 14);
