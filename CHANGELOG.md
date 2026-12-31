@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 - 2026-12-31
+
+- Opening a link to one card of a layout shows that card, not only its reason
+
 ## 0.6.0 - 2026-12-31
 
 - Calling a spirit: a trouble now leads to the cards that can help with it, and its own spirit is one link below
