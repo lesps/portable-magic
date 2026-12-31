@@ -28,7 +28,7 @@ The book is in copyright. All card meanings here are newly written, and no text 
 
 `app/grammar.js` holds the grammar of a well-formed ritual, and `app/rules.js` the conditions a grammar can't express, each with its page in the book. Rules marked *must* stop a ritual. Rules marked *should* are advice: the app follows them, and says so when a reader chooses otherwise.
 
-`test/ritual.fixtures.js` has the book's eight worked rituals, copied by hand from its text and diagrams. The rules rebuild each one card by card and touch by touch. The book works no ritual in Tyson's own set, so facing south there is a reading of page 214. The order in which the app ranks places for the planets is its own.
+`test/ritual.fixtures.js` has the book's eight worked rituals, copied by hand from its text and diagrams. The rules rebuild each one card by card and touch by touch. Tyson says on page 214 that his own rituals begin facing south. The book works no ritual in his set, so applying that to the layout is this app's inference. The order in which the app ranks places for the planets is its own.
 
 Reaching out needs the signs of seven planets on a birth date. `app/chart.js` works them out with Paul Schlyter's published method, and agrees with PyEphem to a tenth of a degree on 200 moments from 1850 to 2050. The chart printed in the book for its worked example doesn't match the sky on that person's birth date, which `test/chart.test.js` records.
 

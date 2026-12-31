@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 - 2026-12-31
+
+- Calling a spirit: a trouble now leads to the cards that can help with it, and its own spirit is one link below
+- Part by part shows the picture first, numbers the ring, says what the quoted words are for, keeps Next in reach and keeps the screen on where the browser allows it
+- Clearing a space and reaching out can be done for someone else, so every layout the grammar allows can be reached by tapping
+- A plan made for another card says so and offers yours. "Share or keep this ritual" sends or copies its link
+- After a trouble the cards that answer it come first
+- Steps can move up, and switching between making something happen and making a charm keeps your choices
+- Previous and Next walk through the cards of a layout, and the reason no longer covers the card
+- The gentler version names every card it takes out
+- Clearer wording for one planet, for cards that carry another planet in the other set, for who is in a ritual, and for an unknown birth date
+- Settings and About say which way each set faces. Search finds rituals by talisman, banish and spirit. Number cards link to a ritual
+
 ## 0.5.1 - 2026-12-31
 
 - The reason for a tapped card stays in view under the layout on a phone

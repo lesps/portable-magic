@@ -53,6 +53,7 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - Say "stage" and "theme" for the trump grid, never row and column, because it turns on a phone.
 - A ritual the *must* rules allow is never blocked. A difficult card gets a warning and a gentler offer, not a refusal.
 - The app stores the choice of set and the reader's own card, on the device. Nothing else, and a birth date never reaches an address.
+- Every layout the grammar allows can be reached by links alone.
 - Never rely on color alone.
 - No requests to other sites at run time.
 - Cache names keep the `tarot-by-pattern-` prefix, because other apps share the same origin.
