@@ -9,6 +9,10 @@ Static web app: plain HTML, CSS and ES modules. No dependencies, no bundler. Nod
 
 Run the build after changing anything in `src/`, `app/`, `icons/`, `index.html`, `style.css` or the manifest, because `sw.js` carries a hash of the cached files.
 
+## Publishing
+
+Every push to `main` runs the tests and then publishes to https://lesps.github.io/portable-magic/. The workflow copies only the files the site serves.
+
 ## Layout
 
 - `src/patterns.js`: small tables of elements, signs, planets, Sephiroth and letters

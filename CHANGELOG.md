@@ -8,3 +8,4 @@
 - Search by card, keyword and part
 - Switch for Tyson's appendix changes
 - Installable, works offline, light and dark
+- Published to GitHub Pages after the tests pass
