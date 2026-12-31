@@ -18,7 +18,7 @@ It is a static site with no framework, no dependencies and no build server. It i
 
 ## Which set it shows
 
-The correspondences are the Golden Dawn set with the changes Donald Tyson proposes in the appendix of *Portable Magic* (Llewellyn, 2006). Those changes touch six trumps and two directions. **Settings** has a toggle for the standard set, and every card that differs says what the other set does.
+The correspondences are the standard Golden Dawn set. **Settings** has a toggle for the changes Donald Tyson proposes in the appendix of *Portable Magic* (Llewellyn, 2006). Those changes touch six trumps and two directions, and every card that differs says what the other set does. A shared ritual opens in the set it was made in.
 
 Where writers differ otherwise, the main text of the book leads and other readings appear as notes. Every deliberate departure from it is listed in `src/departures.js` and checked by `test/book.test.js`.
 
@@ -28,7 +28,7 @@ The book is in copyright. All card meanings here are newly written, and no text 
 
 `app/grammar.js` holds the grammar of a well-formed ritual, and `app/rules.js` the conditions a grammar can't express, each with its page in the book. Rules marked *must* stop a ritual. Rules marked *should* are advice: the app follows them, and says so when a reader chooses otherwise.
 
-`test/ritual.fixtures.js` has the book's eight worked rituals, copied by hand from its text and diagrams. The rules rebuild each one card by card and touch by touch. Tyson says on page 214 that his own rituals begin facing south. The book works no ritual in his set, so applying that to the layout is this app's inference. The order in which the app ranks places for the planets is its own.
+`test/ritual.fixtures.js` has the book's eight worked rituals, copied by hand from its text and diagrams. The rules rebuild each one card by card and touch by touch. In Tyson's set the layout faces south (page 214) and the ring turns so that Taurus is east, Leo south, Scorpio west and Aquarius north (page 215). The book works no ritual in that set, so the order the cards go down is this app's inference: from the quarter you face, with the sun, as in the standard set. The order in which the app ranks places for the planets is its own.
 
 Reaching out needs the signs of seven planets on a birth date. `app/chart.js` works them out with Paul Schlyter's published method, and agrees with PyEphem to a tenth of a degree on 200 moments from 1850 to 2050. The chart printed in the book for its worked example doesn't match the sky on that person's birth date, which `test/chart.test.js` records.
 

@@ -8,7 +8,7 @@ const step = ([x, y], angle, far) => [x + Math.sin(rad(angle)) * far, y - Math.c
 
 // Where each card's middle goes, and how far it is turned. A card's foot points to the center, except yours, which is upright to you.
 export function positions(t, lay) {
-  const turn = a => a - COMPASS[t.facing], sign = z => turn(90 + 30 * t.signs.indexOf(z)); // Aries is in the east, then with the sun
+  const turn = a => a - COMPASS[t.facing], sign = z => turn(90 + 30 * (t.signs.indexOf(z) - t.signs.indexOf(t.east))); // from the east, with the sun
   const pile = lay.filter(l => l.role === 'step' || l.role === 'person'), stacked = {};
   return lay.map(l => {
     const a = turn(COMPASS[l.place]), at = (angle, far, extra = 0) => ({ xy: step([0, 0], angle, far), angle: angle + extra });

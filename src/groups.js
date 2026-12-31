@@ -46,7 +46,7 @@ export const GROUPS = [
     cards: 'Magician, High Priestess, Empress, Wheel, Tower, Sun, World', tradition: 'Double letters and the seven classical planets',
     origin: 'Sefer Yetzirah pairs seven letters with seven planets. The long and Saadia versions run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.',
     joined: "The Golden Dawn's order of planets matches none of the older versions compared here. It looks fitted to the pictures.",
-    rule: "In Tyson's set the planets follow the letters from the fastest to the slowest, the Moon first and Saturn last. The standard set uses an order of its own, with no rule you could work out.", layers: { base: 'late antique, date disputed', link: '19th century, in a new order' }, sources: ['sy-planets', 'cipher'] },
+    rule: "The standard set gives the planets to the letters in an order of its own, with no rule you could work out. In Tyson's set they run from the fastest to the slowest, the Moon first and Saturn last.", layers: { base: 'late antique, date disputed', link: '19th century, in a new order' }, sources: ['sy-planets', 'cipher'] },
   { id: 'singles', name: 'Twelve zodiac trumps',
     short: 'Twelve Hebrew letters stand for the twelve signs of the zodiac, so twelve trumps each carry a sign.',
     example: 'Teth is the letter of Leo, and it belongs to Strength and its lion.',

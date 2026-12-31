@@ -14,10 +14,11 @@ const GRIDS = [
 const has = (o, k) => Object.hasOwn(o, k);
 export const roman = n => (n ? ROMAN[n].toUpperCase() : '0');
 
-// Tyson's set is the default. Only an explicit choice of the standard set turns it off.
 // The cards kept in a charm, as stored on the device: ids joined by dots.
 export const outOf = (m, stored) => [...new Set((stored ?? '').split('.'))].filter(id => Object.hasOwn(m.byId, id) && ['number', 'court'].includes(m.byId[id].group));
-export const systemFor = stored => (stored === 'standard' ? 'golden-dawn' : 'tyson');
+
+// The standard set is the default. Only an explicit choice turns Tyson's on.
+export const systemFor = stored => (stored === 'tyson' ? 'tyson' : 'golden-dawn');
 
 // One view of the data for a chosen system. Tyson's differences are laid over the standard set.
 // A card that differs keeps the other set's values in `other`, so its page can name them.
@@ -34,7 +35,7 @@ export function model(data, system = 'golden-dawn') {
   });
   const trumps = cards.filter(c => c.group === 'trump').sort((a, b) => a.number - b.number);
   const patterns = data.patterns.map(p => (tyson && p.tysonColumns ? { ...p, columns: p.columns.map((c, i) => p.tysonColumns[i + 1] ?? c) } : p));
-  return { ...data, system, elements, tables, patterns, cards: [...trumps, ...cards.filter(c => c.group !== 'trump')], byId: Object.fromEntries(cards.map(c => [c.id, c])) };
+  return { ...data, system, inSystem: other => model(data, other), elements, tables, patterns, cards: [...trumps, ...cards.filter(c => c.group !== 'trump')], byId: Object.fromEntries(cards.map(c => [c.id, c])) };
 }
 
 export const partInfo = (m, kind, value) => (has(m.tables, kind) && has(m.tables[kind], value) ? m.tables[kind][value] : undefined);

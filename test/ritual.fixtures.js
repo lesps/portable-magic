@@ -64,15 +64,17 @@ export const TRINES = {                                                         
 
 // The same two rituals under Tyson's appendix (207-215). The book never works one, so these are written out by hand from its tables:
 // Chariot and Temperance trade signs (211-212), the Sun and Jupiter trade trumps (209-210), Swords go north and Pentacles east (213-214),
-// and he starts in the south, facing south (214). The facing and the order of the altar cards are my reading of 214.
-const TY_CIRCLE = CIRCLE.replace('chariot@Cancer', 'temperance@Cancer').replace('temperance@Sagittarius', 'chariot@Sagittarius');
+// he starts in the south, facing south, and calls it the starting point of the circle (214), and the ring turns so that Taurus is east, Leo south, Scorpio west and Aquarius north (215).
+// So the ring is laid from Leo. The order of the cards is my reading of 214 and 215.
+const TY_CIRCLE = 'strength@Leo hermit@Virgo justice@Libra death@Scorpio chariot@Sagittarius devil@Capricorn star@Aquarius moon@Pisces emperor@Aries hierophant@Taurus lovers@Gemini temperance@Cancer';
 const TY_ALTAR = 'wands-1@south cups-1@west swords-1@north pentacles-1@east';
-const tyTouch = s => `${s} wands-1 swords-1 pentacles-1 cups-1 ${s} ${s} ${TY_CIRCLE.replace(/@\w+/g, '')} emperor ${s}`;
+const tyTouch = s => `${s} wands-1 swords-1 pentacles-1 cups-1 ${s} ${s} ${TY_CIRCLE.replace(/@\w+/g, '')} strength ${s}`;
+export const TY_QUARTERS = { hierophant: 'east', strength: 'south', death: 'west', star: 'north' }; // 215
 export const APPENDIX = [
   { name: 'Business ritual', spec: WORKED[2].spec,
-    lay: `${TY_ALTAR} wands-queen@center ${TY_CIRCLE} tower@Aries wheel-of-fortune@Leo empress@Libra ${door('south')} cups-6@south wands-4@south pentacles-3@south cups-king@south`,
-    touch: `${tyTouch('wands-queen')} tower wheel-of-fortune empress ${DOOR} wands-queen cups-king` },
+    lay: `${TY_ALTAR} wands-queen@center ${TY_CIRCLE} wheel-of-fortune@Leo empress@Libra tower@Aries ${door('south')} cups-6@south wands-4@south pentacles-3@south cups-king@south`,
+    touch: `${tyTouch('wands-queen')} wheel-of-fortune empress tower ${DOOR} wands-queen cups-king` },
   { name: 'Good luck charm', spec: WORKED[3].spec,
-    lay: `${TY_ALTAR} pentacles-queen@center ${TY_CIRCLE} magician@Gemini wheel-of-fortune@Leo sun@Sagittarius ${door('east')} cups-9@east pentacles-8@east swords-6@east`,
-    touch: `${tyTouch('pentacles-queen')} magician wheel-of-fortune sun ${DOOR} pentacles-queen swords-6` },
+    lay: `${TY_ALTAR} pentacles-queen@center ${TY_CIRCLE} wheel-of-fortune@Leo sun@Sagittarius magician@Gemini ${door('east')} cups-9@east pentacles-8@east swords-6@east`,
+    touch: `${tyTouch('pentacles-queen')} wheel-of-fortune sun magician ${DOOR} pentacles-queen swords-6` },
 ];

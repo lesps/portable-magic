@@ -7,6 +7,7 @@ import { read, write, wish, warnings, withBirth } from '../app/ritual.js';
 import { build, table, RULES } from '../app/rules.js';
 import { positions } from '../app/layout.js';
 import { GRAMMAR } from '../app/grammar.js';
+import { TY_QUARTERS } from './ritual.fixtures.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/tarot.json', import.meta.url))), ty = model(data, 'tyson'), gd = model(data), sets = [ty, gd];
 const links = html => [...html.matchAll(/href="(#[^"]*)"/g)].map(x => x[1]);
@@ -141,7 +142,10 @@ test('the layout keeps cards apart and inside the frame', () => {
     const t = table(m), r = build(m, { kind: 'happen', you: 'wands-queen', people: ['cups-king'], steps: ['pentacles-3', 'wands-4', 'cups-6'], about: 'wands' }), p = positions(t, r.lay);
     const spot = id => p[r.lay.findIndex(l => l.card === id)];
     const round = xy => xy.map(v => Math.round(v * 10) / 10 + 0);
-    assert.deepEqual(round(spot('emperor').xy), m.system === 'tyson' ? [-2.7, 0] : [0, -2.7]); // east is on the left when you face south
+    // The quarter you face is at the top, so east is on the left when you face south.
+    const side = { [t.facing]: [0, -2.7], ...(m.system === 'tyson' ? { east: [-2.7, 0], west: [2.7, 0], north: [0, 2.7] } : {}) };
+    for (const [id, q] of Object.entries(m.system === 'tyson' ? TY_QUARTERS : { emperor: 'east' })) assert.deepEqual(round(spot(id).xy), side[q], id);
+    assert.deepEqual(round(p[r.lay.findIndex(l => l.role === 'ring')].xy), [0, -2.7]); // the ring starts at the quarter you face
     assert.ok(m.system === 'tyson' ? spot('fool').xy[1] < -5 : spot('fool').xy[0] > 5);     // the triangle for fire is in the south
     const ring = r.lay.flatMap((l, i) => (l.role === 'ring' ? [p[i].xy] : []));
     for (let i = 0; i < 12; i++) assert.ok(Math.hypot(ring[i][0] - ring[(i + 1) % 12][0], ring[i][1] - ring[(i + 1) % 12][1]) > 1.3);

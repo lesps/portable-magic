@@ -6,6 +6,7 @@ import { GRAMMAR } from './grammar.js';
 import { WORDS } from './words.js';
 import { spread } from './layout.js';
 import { chart } from './chart.js';
+import { systemFor } from './model.js';
 
 const KIND = {
   happen: { name: 'Make something happen', short: 'One wish, or a few steps in order', ask: 'What do you want to happen?' },
@@ -20,7 +21,7 @@ const CARE = ['wands-9b', 'swords-4']; // situations about health
 const MARK = { favorable: '+ favorable', mixed: '± mixed', difficult: '− difficult' };
 
 // Address: #/ritual/happen/you=wands-queen/steps=pentacles-3.wands-4b. A "b" picks a card's second situation.
-const NAMES = { you: 'you', under: 'for', people: 'with', who: 'who', steps: 'steps', solo: 'solo', about: 'about', planets: 'planets', sky: 'sky', maybe: 'maybe', out: 'out', stay: 'stay', quiet: 'quiet', ask: 'ask', trouble: 'trouble', suit: 'suit', by: 'by', pick: 'pick', planet: 'planet', why: 'why', at: 'at' };
+const NAMES = { set: 'set', you: 'you', under: 'for', people: 'with', who: 'who', steps: 'steps', solo: 'solo', about: 'about', planets: 'planets', sky: 'sky', maybe: 'maybe', out: 'out', stay: 'stay', quiet: 'quiet', ask: 'ask', trouble: 'trouble', suit: 'suit', by: 'by', pick: 'pick', planet: 'planet', why: 'why', at: 'at' };
 const bare = raw => raw.replace(/b$/, '');
 const ids = s => s.steps.map(bare);
 const suitOf = id => id.split('-')[0];
@@ -30,7 +31,7 @@ export function read(m, kind, parts) {
   const get = k => (Object.hasOwn(v, NAMES[k]) ? v[NAMES[k]] : ''), group = id => Object.hasOwn(m.byId, id) && m.byId[id].group;
   const some = (k, ok) => get(k).split('.').filter(ok), one = (k, xs) => (xs.includes(get(k)) ? get(k) : ''), suits = Object.values(m.elements).map(e => e.suit);
   const onto = k => some(k, p => p.includes('-')).map(p => p.split('-')).filter(([p, ...z]) => Object.hasOwn(m.planets, p) && z.every(x => Object.hasOwn(m.signs, x))), pairs = onto('planets');
-  return { kind, you: group(get('you')) === 'court' ? get('you') : '', under: some('under', x => group(x) === 'court'), people: some('people', x => group(x) === 'court'), who: one('who', ['me']),
+  return { kind, set: one('set', ['tyson', 'standard']), you: group(get('you')) === 'court' ? get('you') : '', under: some('under', x => group(x) === 'court'), people: some('people', x => group(x) === 'court'), who: one('who', ['me']),
     steps: some('steps', x => group(bare(x)) === 'number'), solo: one('solo', ['1']), about: one('about', suits), planets: get('planets') === 'off' ? 'off' : pairs.length ? Object.fromEntries(pairs) : '', sky: Object.fromEntries(onto('sky').map(([p, z]) => [p, z])), maybe: Object.fromEntries(onto('maybe').map(([p, ...z]) => [p, z])),
     out: some('out', x => ['number', 'court'].includes(group(x))), stay: one('stay', ['1']), quiet: one('quiet', ['1']), ask: one('ask', ['you', 'who', 'for', 'with', 'steps', 'about', 'planets', 'out', 'date', 'sky', 'help']), trouble: isHard(m, get('trouble')) ? get('trouble') : '',
     suit: one('suit', suits), by: one('by', ['card']), pick: one('pick', [...suits, ...RANKS, ...Array.from({ length: 10 }, (_, i) => `${i + 1}`)]), planet: one('planet', Object.keys(m.planets)), why: group(get('why')) ? get('why') : '', at: one('at', ['1', '2', '3', '4', '5', '6', '7', '8']) };
@@ -72,7 +73,7 @@ const small = id => `<img src="cards/small/${id}.webp" width="160" height="274" 
 
 const SWAPS = ['happen', 'charm']; // these two are made of the same cards, so choices carry over
 function soFar(m, s, on = '') {
-  const items = [!on && ['Ritual', KIND[s.kind].name, next({ ...(SWAPS.includes(s.kind) ? s : { out: s.out, you: s.you, under: s.under }), kind: '' }, {})], s.you && ['You', m.byId[s.you].name, next(s, { ask: 'you' })],
+  const items = [!on && ['Ritual', KIND[s.kind].name, next({ ...(SWAPS.includes(s.kind) ? s : { out: s.out, you: s.you, under: s.under }), kind: '', set: '' }, {})], s.you && ['You', m.byId[s.you].name, next(s, { ask: 'you' })],
     s.under.length && ['For', s.under.map(x => m.byId[x].name).join(', '), next(s, { ask: 'who' })], s.people.length && [s.kind === 'reach' ? 'To' : 'With', s.people.map(x => m.byId[x].name).join(', '), next(s, { ask: s.kind === 'reach' ? 'with' : 'who' })],
     s.who && !s.under.length && !s.people.length && ['Who', 'Only me', next(s, { ask: 'who' })],
     ...(on === 'steps' ? [] : s.steps).map((x, i) => [s.steps.length > 1 ? `Step ${i + 1}` : 'Wish', situation(m, x), next(s, { ask: 'steps' })]), !on && s.kind === 'reach' && ['Signs', 'From their birth', next(s, { ask: 'date' })], s.solo && ['Wish', 'The person alone', next(s, { ask: 'steps' })],
@@ -243,7 +244,7 @@ export function warnings(m, s) {
 }
 
 function reasonFor(m, s, t, r, l) {
-  const c = m.byId[l.card], el = m.elements[c.element], carries = l.planet && c.other && c.other.value !== c.value ? ` In ${m.system === 'tyson' ? 'Tyson’s' : 'the standard'} set this card carries ${planetName(l.planet)}.` : '';
+  const c = m.byId[l.card], el = m.elements[c.element], carries = l.planet && m.system === 'tyson' && c.other && c.other.value !== c.value ? ` In Tyson’s set this card carries ${planetName(l.planet)}.` : '';
   const rulerOf = ids(s).filter(id => m.byId[id].decan.ruler === l.planet), mine = t.rules[l.planet]?.includes(l.place);
   return {
     altar: () => `The four Aces make the altar. This one is ${c.element}, in the ${el?.direction}.`,
@@ -262,7 +263,7 @@ function reasonFor(m, s, t, r, l) {
 const list = (m, xs) => and(xs.map(id => name(m, id)));
 const PHASE = {
   altar: ['The altar', (m, s, t, l) => `Face ${t.facing}. Lay ${and(l.filter(x => x.role === 'altar').map(x => `the ${name(m, x.card)} in the ${x.place}`))}, each with its foot at the center. ${s.under.length ? `Put the ${list(m, s.under)} in the middle. ` : ''}Lay your card, the ${name(m, s.you)}, on top and upright to you${s.kind === 'spirit' ? `, moved a little toward the ${name(m, `${suitOf(ids(s)[0])}-1`)}. If you picture light as you go, make it ${COLOR[m.byId[ids(s)[0]].element]}` : ''}.`],
-  ring: ['The ring', (m, s, t, l) => `Lay the twelve sign cards around the altar, feet inward. Start in the east and go with the sun: ${l.map((x, i) => `<b>${i + 1}</b> ${name(m, x.card)}`).join(', ')}.`],
+  ring: ['The ring', (m, s, t, l) => `Lay the twelve sign cards around the altar, feet inward. Start in the ${t.facing} and go with the sun: ${l.map((x, i) => `<b>${i + 1}</b> ${name(m, x.card)}`).join(', ')}.`],
   planets: ['The planets', (m, s, t, l) => `Lay ${and(l.map(x => `${name(m, x.card)} on ${name(m, t.signCard[x.place])}`))}.`],
   tens: ['The Tens', (m, s, t, l) => `Lay a Ten outside the ring at each quarter: ${and(l.map(x => `${name(m, x.card)} in the ${x.place}`))}.`],
   triangle: ['The triangle', (m, s, t, l, r) => { const pile = l.filter(x => x.role !== 'door').map(x => x.card); return `Outside the ring in the ${r.quarter}, lay three cards with their feet together. The Fool points outward, The Hanged Man is on the left and Judgement on the right, as you look out from the center. ${pile.length > 1 ? `Pile these on them, in this order, so the last is on top: ${list(m, pile)}.` : `Lay the ${name(m, pile[0])} on them.`}`; }],
@@ -334,6 +335,7 @@ function result(m, s) {
     ${s.kind === 'clear' ? '<p class="meaning">All four quarters are settled, one by one.</p>' : `<p class="meaning">${esc(wish(m, s))}</p>`}
     ${warn.map(w => `<p class="warn"><b>Worth knowing:</b> ${w.text}${w.to ? ` <a href="${w.to}">${w.label}</a>` : ''}</p>`).join('')}
     ${care ? '<p class="note">This goes alongside care, not instead of it.</p>' : ''}
+    ${m.guest ? `<p class="warn made-for">This plan was made in ${m.system === 'tyson' ? 'Tyson’s set. You use the standard set.' : 'the standard set. You use Tyson’s set.'} <a href="${next(s, { set: '' })}">See it in yours</a></p>` : ''}
     ${otherCard(m, s)}
     ${inCharm(m, s, r)}
     ${spread_(m, s, t, r)}
@@ -342,7 +344,7 @@ function result(m, s) {
     <h2>Your choices</h2>
     ${soFar(m, s)}
     ${['clear', 'reach'].includes(s.kind) && !s.under.length ? `<p><a href="${next(s, { ask: 'for' })}">Do this for someone</a></p>` : ''}
-    <button type="button" class="btn" id="share" data-share="${next(s, {})}">Share or keep this ritual</button>
+    <button type="button" class="btn" id="share" data-share="${next(s, { set: m.system === 'tyson' ? 'tyson' : 'standard' })}">Share or keep this ritual</button>
     <p id="shared" class="field-note" hidden></p>
     ${s.kind === 'clear' ? '' : `
     <h2>Why these cards</h2>
@@ -392,9 +394,10 @@ export function rituals(m, ...parts) {
   const s = { ...read(m, '', parts), ...(m.out && { out: m.out }) }; // what the device remembers is newer than an old address
   return ['you', 'out'].includes(s.ask) ? SCREENS[s.ask](m, s) : home(m, s);
 }
-export function ritual(m, kind, ...parts) {
+export function ritual(mine, kind, ...parts) {
   if (!Object.hasOwn(KIND, kind ?? '')) return null;
-  const s = read(m, kind, parts);
+  const s = read(mine, kind, parts), system = s.set ? systemFor(s.set) : mine.system;
+  const m = system === mine.system ? mine : { ...mine.inSystem(system), you: mine.you, out: mine.out, guest: true }; // a shared plan keeps the set it was made in
   if (kind === 'spirit') s.under = []; // the grammar has no room for them there
   if (['clear', 'spirit'].includes(kind)) s.people = [];
   const q = question(s);

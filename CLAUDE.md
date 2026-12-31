@@ -44,10 +44,10 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - Only add pictures with a recorded source. Later recolored editions of the deck may still be in copyright.
 - Tests first. Fixtures come from a published source, never from the code's own output.
 - Derive correspondences. Don't type them into card entries.
-- *Portable Magic*'s main text leads, with the appendix changes on top. A new departure goes in `src/departures.js`, with a note on the card.
+- *Portable Magic*'s main text leads. The appendix changes are Tyson's set, off unless chosen. A new departure goes in `src/departures.js`, with a note on the card.
 - The book is in copyright. Never copy its text or commit the PDF.
 - Meanings and marks are this app's wording. Say so where they appear.
-- Tyson's set is the default. Settings holds the toggle.
+- The standard Golden Dawn set is the default. Settings holds the toggle for Tyson's. A shared ritual carries `set=` and opens in that set.
 - Tapping comes first: no page may need typing to reach a card, part or pattern.
 - Every state is an address (`#/pick/cups`, `#/search/love`), so Back works.
 - Say "stage" and "theme" for the trump grid, never row and column, because it turns on a phone.

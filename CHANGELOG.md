@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 - 2026-12-31
+
+- The standard Golden Dawn set is the default. Tyson's set is a choice in Settings, and stays on for anyone who turned it on
+- In the standard set the trump grid no longer notes what Tyson's set does. The card pages still do
+- A shared ritual carries its set and opens in it, with a link to see it in your own. Links shared before this version open in the reader's set
+- In Tyson's set the ring of signs turns so that Taurus is in the east, Leo in the south, Scorpio in the west and Aquarius in the north, as page 215 says. It is laid from Leo, the sign in the quarter you face
+- Settings and About say which parts of his layout are his and which are worked out by the app
+
 ## 0.7.0 - 2026-12-31
 
 - The app remembers which cards are in a charm, on the device only. A finished charm offers it, and "It's back" clears each card
