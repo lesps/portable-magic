@@ -62,15 +62,15 @@ export function wish(m, s) {
 const page = (title, html, more = {}) => ({ title, section: 'rituals', html, ...more });
 const small = id => `<img src="cards/small/${id}.webp" width="160" height="274" alt="" loading="lazy">`;
 
-function soFar(m, s) {
-  const items = [s.kind && ['Ritual', KIND[s.kind].name, next({ out: s.out, you: s.you }, {})], s.you && ['You', m.byId[s.you].name, next(s, { ask: 'you' })],
+function soFar(m, s, on = '') {
+  const items = [!on && ['Ritual', KIND[s.kind].name, next({ out: s.out, you: s.you }, {})], s.you && ['You', m.byId[s.you].name, next(s, { ask: 'you' })],
     s.under.length && ['For', s.under.map(x => m.byId[x].name).join(', '), next(s, { ask: 'who' })], s.people.length && ['With', s.people.map(x => m.byId[x].name).join(', '), next(s, { ask: 'who' })],
     s.who && !s.under.length && !s.people.length && ['Who', 'Only me', next(s, { ask: 'who' })],
-    ...s.steps.map((x, i) => [s.steps.length > 1 ? `Step ${i + 1}` : 'Wish', situation(m, x), next(s, { ask: 'steps' })]), s.solo && ['Wish', 'The person alone', next(s, { ask: 'steps' })],
+    ...(on === 'steps' ? [] : s.steps).map((x, i) => [s.steps.length > 1 ? `Step ${i + 1}` : 'Wish', situation(m, x), next(s, { ask: 'steps' })]), s.solo && ['Wish', 'The person alone', next(s, { ask: 'steps' })],
     s.about && ['About', AREAS[s.about], next(s, { ask: 'about' })], s.out.length && ['Out', s.out.map(x => m.byId[x].name).join(', '), next(s, { ask: 'out' })]].filter(Boolean);
   return items.length ? `<ul class="sofar" aria-label="Your choices. Tap one to change it.">${items.map(([k, v, to]) => `<li><a href="${to}"><small>${k}</small> ${esc(v)}</a></li>`).join('')}</ul>` : '';
 }
-const ask = (m, s, title, body, more) => page(title, `<p class="over"><a href="#/rituals">Rituals</a> ${s.kind ? KIND[s.kind].name : ''}</p><h1>${title}</h1>${soFar(m, { ...s, kind: '' })}${body}`, more);
+const ask = (m, s, title, body, more) => page(title, `<p class="over"><a href="#/rituals">Rituals</a> ${s.kind ? KIND[s.kind].name : ''}</p><h1>${title}</h1>${s.kind && s.ask !== 'planets' ? soFar(m, s, question(s)) : ''}${body}`, more);
 
 // Four temperaments, then the four people of that suit.
 function person(m, s, { title, intro, pick, taken = () => '', mine = false }) {
@@ -125,10 +125,10 @@ function steps(m, s) {
       return `<li>${small(id)}<span>${esc(situation(m, raw))}<small>${name(m, id)}, ${toneMark(m, id)}</small>${other ? `<a href="${here(s, { steps: at(raw.endsWith('b') ? id : `${id}b`) })}" data-replace data-key="or${i}">Or: ${esc(low(other.text))}</a>` : ''}</span>${link(next(s, { ...change(s.steps.filter((_, j) => j !== i)), ask: 'steps' }), 'Remove', { label: `Remove ${m.byId[id].name}` })}</li>`;
     }).join('')}</ol>${link(next(s, {}), n === 1 ? 'That’s the whole wish' : 'That’s everything', { cls: 'go' })}` : ''}
     ${n === 3 ? '<p class="note">Three steps are the most a ritual takes.</p>' : `
-    ${answers?.length ? `<h2>Cards that answer it</h2>${rows(answers.flatMap(id => situations(m, id)))}` : ''}
+    ${answers?.length && !s.by ? `<h2>Cards that answer it</h2>${rows(answers.flatMap(id => situations(m, id)))}` : ''}
     ${s.by ? `<h2>Pick the card itself</h2><p>Any number card from Two to Ten can be a step.</p>${picker(m, s, { allow: c => c.group === 'number', taken: c => used(c.id), to: add })}<p><a href="${here(s, { by: '', pick: '' })}">Pick from situations instead</a></p>` : `
     ${n ? `<h2>${answers?.length ? 'Or something else' : 'Add another step'}</h2>` : ''}
-    ${areaButtons(m, { to: suit => here(s, { suit, ask: 'steps' }), on: s.suit, replace: Boolean(s.suit) })}
+    ${areaButtons(m, { to: suit => here(s, { suit, ask: 'steps' }), on: s.suit, replace: n > 0 || Boolean(s.suit) })}
     ${own ? `<h3>Something you want</h3>${rows(own.filter(x => !x.trouble))}<h3>Something that’s wrong</h3><p class="hint">A trouble usually comes first, and the step after it is the answer.</p>${rows(own.filter(x => x.trouble))}` : ''}
     <p><a href="${here(s, { by: 'card', suit: '', ask: 'steps' })}">Or pick the card itself</a></p>`}
     ${s.kind === 'happen' && s.people.length && !n ? `<p><a href="${next(s, { solo: '1' })}">No steps, only the person</a></p>` : ''}`}`, { focus: s.pick ? '.picker [aria-current]' : s.suit && '.areas [aria-current]', say: s.suit && AREAS[s.suit] });
@@ -247,12 +247,13 @@ function result(m, s) {
     <p class="over"><a href="#/rituals">Rituals</a></p>
     <h1>${k.name}</h1>
     ${s.kind === 'clear' ? '<p class="meaning">All four quarters are settled, one by one.</p>' : `<p class="meaning">${esc(wish(m, s))}</p>`}
-    ${soFar(m, s)}
     ${warn.map(w => `<p class="warn"><b>Worth knowing:</b> ${w.text} <a href="${w.to}">${w.label}</a></p>`).join('')}
     ${care ? '<p class="note">This goes alongside care, not instead of it.</p>' : ''}
     ${spread_(m, s, t, r)}
     ${whyBox(m, s, t, r)}
     ${link(next(s, { at: 1 }), 'Go through it part by part', { cls: 'go' })}
+    <h2>Your choices</h2>
+    ${soFar(m, s)}
     ${s.kind === 'clear' ? '' : `
     <h2>Why these cards</h2>
     <ul class="reasons">${r.lay.filter(l => ['step', 'person', 'under', 'planet'].includes(l.role)).toSorted((a, b) => ['person', 'step', 'under', 'planet'].indexOf(a.role) - ['person', 'step', 'under', 'planet'].indexOf(b.role) || (a.step ?? 0) - (b.step ?? 0)).map(l => `<li><a href="${cardHref(l.card)}">${name(m, l.card)}</a>${l.role === 'planet' ? ` on ${name(m, t.signCard[l.place])}` : ''}<span>${reasonFor(m, s, t, r, l)}</span></li>`).join('')}

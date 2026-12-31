@@ -154,3 +154,15 @@ test('the rules page shows the grammar and every rule with its page', () => {
   assert.ok(html.includes(GRAMMAR.split('\n')[1]));
   for (const r of RULES) assert.ok(html.includes(r.page) && html.includes(r.text.replace(/'/g, '&#39;')), r.id);
 });
+
+test('a choice shown on a question screen can be changed without losing the ritual', () => {
+  const html = at(ty, '#/ritual/charm/you=wands-queen/with=cups-king/steps=cups-2/ask=about'), chips = links(html.match(/class="sofar"[^]*?<\/ul>/)[0]);
+  assert.deepEqual(chips.map(h => h.split('/ask=')[1]), ['you', 'who', 'steps']);
+  assert.ok(chips.every(h => h.startsWith('#/ritual/charm/')), chips.join(' '));
+});
+
+test('the layout comes before the list of choices, and a step is listed once while steps are picked', () => {
+  const html = at(ty, BUSINESS);
+  assert.ok(html.indexOf('class="spread"') < html.indexOf('class="sofar"'));
+  assert.equal(text(at(ty, '#/ritual/happen/you=wands-queen/who=me/steps=cups-2/ask=steps')).match(/A loving bond/g).length, 1);
+});
