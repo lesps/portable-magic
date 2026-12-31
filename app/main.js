@@ -44,6 +44,7 @@ function arrive(first) {
   try { box.value = typed ? decodeURIComponent(typed[1]) : ''; } catch { box.value = ''; }
   const page = show();
   scrollTo(0, seen ? places[seen] ?? 0 : 0);
+  if (!seen) clearOfBox();
   if (first === true || document.activeElement === box) return;
   const back = seen && [...view.querySelectorAll('a')].find(a => a.hash === from);
   (back || (page.focus && view.querySelector(page.focus)) || view.querySelector('h1')).focus({ preventScroll: true });
