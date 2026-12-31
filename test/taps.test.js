@@ -72,8 +72,8 @@ test('lists say why a card is there when it is not plain', () => {
   for (const kind of ['element', 'sign']) for (const v of Object.keys(ty.tables[kind])) for (const c of withPart(ty, kind, v)) if (c.group === 'court') assert.ok(reason(c, kind, v).includes(v), `${c.id} ${v}`);
 });
 
-test("Tyson's set shows on a first visit and over the old switch's saved value", () => {
-  assert.deepEqual([null, undefined, 'golden-dawn', 'tyson', 'standard'].map(systemFor), ['tyson', 'tyson', 'tyson', 'tyson', 'golden-dawn']);
+test("the standard set shows on a first visit, and Tyson's only when it was chosen", () => {
+  assert.deepEqual([null, undefined, 'golden-dawn', 'tyson', 'standard'].map(systemFor), ['golden-dawn', 'golden-dawn', 'golden-dawn', 'tyson', 'golden-dawn']);
   assert.match(read('app/main.js'), /'tarot-by-pattern:set'/);
   assert.match(render(ty, '#/settings').html, /id="tyson"[^>]* checked/);
   assert.doesNotMatch(render(gd, '#/settings').html, /id="tyson"[^>]* checked/);
@@ -90,19 +90,19 @@ test('exactly six trumps and two directions say what the other set does', () => 
   for (const m of sets) {
     const grid = render(m, '#/trumps').html;
     for (const id of ['sun', 'wheel-of-fortune']) {
-      const note = render(m, `#/card/${id}`).html.match(/class="differs">([^<]*)/)[1].trim(), cell = grid.match(new RegExp(`#/card/${id}">.*?cell-note">([^<]*)`))[1];
+      const note = render(m, `#/card/${id}`).html.match(/class="differs">([^<]*)/)[1].trim(), cell = m === ty && grid.match(new RegExp(`#/card/${id}">.*?cell-note">([^<]*)`))[1];
       assert.equal(note, `Tyson links this card to ${id === 'sun' ? 'Jupiter. Most decks link it to the Sun' : 'the Sun. Most decks link it to Jupiter'}.`);
-      for (const p of ['Sun', 'Jupiter']) assert.ok(cell.includes(p), `${id} ${cell}`);
+      if (cell) for (const p of ['Sun', 'Jupiter']) assert.ok(cell.includes(p), `${id} ${cell}`);
     }
   }
   assert.equal(render(ty, '#/trumps').html.match(/printed as/g).length, 4);
   assert.doesNotMatch(render(gd, '#/trumps').html, /printed as/);
 });
 
-test('the trump grid notes all six changed cards in both sets, and never says the same thing twice', () => {
+test('the trump grid notes all six changed cards in Tyson’s set, none in the standard set, and never says the same thing twice', () => {
   const expected = {
     tyson: { magician: 'printed as I', 'high-priestess': 'printed as II', chariot: 'printed as VII', temperance: 'printed as XIV', sun: 'Jupiter here, the Sun in most decks', 'wheel-of-fortune': 'the Sun here, Jupiter in most decks' },
-    'golden-dawn': { magician: 'II in Tyson’s set', 'high-priestess': 'I in Tyson’s set', chariot: 'XIV in Tyson’s set', temperance: 'VII in Tyson’s set', sun: 'the Sun here, Jupiter in Tyson’s set', 'wheel-of-fortune': 'Jupiter here, the Sun in Tyson’s set' },
+    'golden-dawn': {},
   };
   for (const m of sets) {
     const notes = Object.fromEntries([...render(m, '#/trumps').html.matchAll(/<a class="cell"[^>]*href="#\/card\/([^"]+)">(.*?)<\/a>/g)].flatMap(([, id, html]) => { const n = html.match(/cell-note">([^<]*)/); return n ? [[id, n[1]]] : []; }));

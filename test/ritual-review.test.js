@@ -35,7 +35,7 @@ test('2. each part shows the picture first, says what the words are for, and kee
     assert.match(quiet, /Now touch these in order\.</);
     assert.ok(html.includes('Next part') && html.includes('class="guided"'));
     assert.equal((html.match(/<\/?b>\d+<\/b><\/a>/g) ?? []).length, n === 2 ? 12 : 0);
-    if (n === 2) assert.match(text(html), / 1 The Emperor, 2 The Hierophant.* 12 The Moon/);
+    if (n === 2) assert.match(text(html), m === ty ? / 1 Strength, 2 The Hermit.* 12 Temperance/ : / 1 The Emperor, 2 The Hierophant.* 12 The Moon/);
   }
   assert.match(file('style.css'), /\.pair \{ position: sticky/);
   assert.match(file('app/main.js'), /wakeLock\.request\('screen'\)/);
@@ -64,7 +64,7 @@ test('4. a plan made for another card says so, and the share button carries the 
     const other = at({ ...ty, you: 'pentacles-page' }, h);
     assert.match(text(other), /This plan was made for the .* Use your card, the Page of Pentacles/);
     assert.ok(links(other).includes(h.replace(`you=${s.you}`, 'you=pentacles-page')));
-    assert.ok(at(ty, `${h}/why=emperor`).includes(`id="share" data-share="${h}"`));
+    assert.ok(at(ty, `${h}/why=emperor`).includes(`id="share" data-share="${h.replace(/^(#\/ritual\/[a-z]+)/, '$1/set=tyson')}"`));
   }
   assert.match(text(at({ ...ty, you: 'cups-king' }, WHOLE[0])), /Your card, the King of Cups, is already in it as someone else/);
   assert.doesNotMatch(at({ ...ty, you: 'cups-king' }, WHOLE[0]), /Use your card/);
@@ -102,11 +102,11 @@ test('8. the gentler version names every card it takes out', () => {
   assert.equal(warnings(ty, read(ty, 'happen', 'you=wands-queen/with=cups-king/steps=swords-9.swords-4'.split('/')))[0].label, 'Gentler: without the King of Cups, let the Nine of Swords stand for a trouble, with the Four of Swords as the answer');
 });
 
-test('9. one planet is spoken of as one, and a card that carries another planet always says so', () => {
+test('9. one planet is spoken of as one, and in Tyson’s set a card that carries another planet always says so', () => {
   for (const m of sets) for (const c of m.cards.filter(c => c.group === 'number')) for (const ask of ['', '/ask=planets']) assert.doesNotMatch(text(at(m, `#/ritual/happen/you=wands-queen/who=me/steps=${c.id}${ask}`)), /between them|no angles|The best of/, c.id);
   assert.match(text(at(ty, '#/ritual/happen/you=wands-queen/who=me/steps=pentacles-3')), /Mars on Aries, a sign it rules\. Scorpio would do as well\./);
-  for (const [m, set] of [[ty, 'Tyson’s'], [gd, 'the standard']]) for (const h of ['#/ritual/happen/you=wands-queen/who=me/steps=cups-2/planets=Sun-Leo.Jupiter-Pisces', '#/ritual/charm/you=wands-queen/who=me/steps=cups-2/planets=Sun-Leo.Jupiter-Pisces', '#/ritual/spirit/you=wands-queen/steps=wands-2', WHOLE[4]])
-    for (const card of ['sun', 'wheel-of-fortune']) assert.match(text(at(m, `${h}/why=${card}`).match(/class="reason"[^]*?<nav/)[0]), new RegExp(`In ${set} set this card carries`), `${set} ${h} ${card}`);
+  for (const m of sets) for (const h of ['#/ritual/happen/you=wands-queen/who=me/steps=cups-2/planets=Sun-Leo.Jupiter-Pisces', '#/ritual/charm/you=wands-queen/who=me/steps=cups-2/planets=Sun-Leo.Jupiter-Pisces', '#/ritual/spirit/you=wands-queen/steps=wands-2', WHOLE[4]])
+    for (const card of ['sun', 'wheel-of-fortune']) assert.equal(/In Tyson’s set this card carries/.test(text(at(m, `${h}/why=${card}`).match(/class="reason"[^]*?<nav/)[0])), m === ty, `${m.system} ${h} ${card}`);
 });
 
 test('10. steps can be put in any order, and making something happen turns into a charm with its choices', () => {
@@ -129,8 +129,29 @@ test('11. the birth date page shows its message and has a way on without a date'
 });
 
 test('small things: Settings tells of the facing, search knows more words, and a number card leads to a ritual', () => {
-  assert.match(at(ty, '#/settings'), /face south here and east in the standard set/);
-  assert.match(at(gd, '#/settings'), /face east here and south in Tyson’s set/);
+  assert.match(at(ty, '#/settings'), /you face south, .*Taurus is in the east/);
+  assert.match(at(gd, '#/settings'), /you face east, .*Aries is in the east/);
   for (const q of ['ritual', 'charm', 'spell', 'talisman', 'banish', 'spirit']) assert.ok(search(ty, q).pages.some(p => p.href === '#/rituals'), q);
   for (const c of ty.cards) assert.equal(links(at(ty, `#/card/${c.id}`)).includes(`#/ritual/happen/steps=${c.id}/ask=steps`), c.group === 'number', c.id);
+});
+
+test('a shared plan opens in the set it was made in, whichever set the reader uses', () => {
+  for (const [mine, theirs, name] of [[ty, gd, 'Tyson’s set'], [gd, ty, 'the standard set']]) for (const h of WHOLE) {
+    const shared = at(mine, h).match(/data-share="([^"]+)"/)[1], opened = at(theirs, shared), own = at(mine, h);
+    const table = html => html.match(/class="spread"[^]*?<\/div>/)[0].replace(/ href="[^"]*"/g, '');
+    assert.equal(table(opened), table(own), shared);
+    assert.match(text(opened), new RegExp(`This plan was made in ${name}`));
+    assert.doesNotMatch(text(at(mine, shared)), /This plan was made in/);
+    const swap = links(opened).find(l => l === h);
+    assert.ok(swap, `a way back to your own set from ${shared}`);
+    assert.equal(table(at(theirs, swap)), table(at(theirs, h)));
+    assert.match(at(theirs, `${shared}/at=2`), /class="guided"/);
+    assert.equal(opened.match(/data-share="([^"]+)"/)[1], shared);
+  }
+  assert.ok(links(at({ ...gd, you: 'pentacles-page', out: ['cups-2'] }, at(ty, WHOLE[0]).match(/data-share="([^"]+)"/)[1])).some(l => l.includes('you=pentacles-page')), 'your own card is still known');
+});
+
+test('the ring starts at the quarter you face, and says so', () => {
+  assert.match(text(at(ty, WHOLE[0])), /Start in the south and go with the sun: 1 Strength, .* 10 The Hierophant, .* 12 Temperance/);
+  assert.match(text(at(gd, WHOLE[0])), /Start in the east and go with the sun: 1 The Emperor, .* 12 The Moon/);
 });

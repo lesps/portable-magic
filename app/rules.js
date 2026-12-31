@@ -27,10 +27,13 @@ export function table(m) {
   const trump = (kind, value) => m.cards.find(c => c.group === 'trump' && c.kind === kind && c.value === value).id;
   const quarter = Object.fromEntries(Object.values(m.elements).map(e => [e.suit, e.direction])), at = Object.fromEntries(Object.entries(quarter).map(([s, q]) => [q, s]));
   const rules = Object.fromEntries(planets.map(p => [p, m.planets[p].domicile])), ruler = Object.fromEntries(signs.map(s => [s, planets.find(p => rules[p].includes(s))]));
-  // Lay sunwise from the quarter you face, and touch ahead, behind, left, right. One rule gives the order in both sets. Tyson begins his own rituals facing south (214). The book lays out none in his set, so the order there is inferred.
-  const facing = m.system === 'tyson' ? 'south' : 'east', turn = n => QUARTERS[(QUARTERS.indexOf(facing) + n) % 4];
+  // Lay sunwise from the quarter you face, and touch ahead, behind, left, right. One rule gives the order in both sets.
+  // In his own set Tyson faces south and calls it the start of the circle (214), and each fixed sign lies in the quarter of its element, so Taurus is east (215).
+  // The book lays out no ritual in that set, so the order of the cards there is inferred.
+  const own = m.system === 'tyson', facing = own ? 'south' : 'east', east = own ? signs.find(z => m.signs[z].mode === 'fixed' && m.elements[m.signs[z].element].direction === 'east') : 'Aries';
+  const first = (signs.indexOf(east) + 3 * QUARTERS.indexOf(facing)) % 12, turn = n => QUARTERS[(QUARTERS.indexOf(facing) + n) % 4];
   return {
-    signs, planets, suits, quarter, at, rules, ruler, facing, sunwise: [0, 1, 2, 3].map(turn), cross: [0, 2, 3, 1].map(turn),
+    signs, east, ring: [...signs.slice(first), ...signs.slice(0, first)], planets, suits, quarter, at, rules, ruler, facing, sunwise: [0, 1, 2, 3].map(turn), cross: [0, 2, 3, 1].map(turn),
     planetCard: Object.fromEntries(planets.map(p => [p, trump('planet', p)])), signCard: Object.fromEntries(signs.map(s => [s, trump('sign', s)])),
     door: ['Air', 'Water', 'Fire'].map(e => trump('element', e)), trine: suit => [0, 4, 8].map(d => signs[(TRINE_START[suit] + d) % 12]),
   };
@@ -98,16 +101,16 @@ export function build(m, s) {
   const t = table(m), { kind, you, under = [], people = [], steps = [], planets = 'matched' } = s, q = kind === 'clear' ? undefined : quarterOf(m, s, t);
   if (kind !== 'clear' && !q) return { ok: false, problems, needs: 'about' };
   const phases = [], phase = (id, lay, touches) => phases.push({ id, lay, touches });
-  const ace = d => `${t.at[d]}-1`, ten = d => `${t.at[d]}-10`, ring = t.signs.map(z => t.signCard[z]);
+  const ace = d => `${t.at[d]}-1`, ten = d => `${t.at[d]}-10`, ring = t.ring.map(z => t.signCard[z]);
 
   phase('altar', [...t.sunwise.map(d => ({ card: ace(d), place: d, role: 'altar' })), ...under.map(card => ({ card, place: 'center', role: 'under' })), { card: you, place: kind === 'spirit' ? q : 'center', role: kind === 'spirit' ? 'moved' : 'you' }],
     [{ say: 'altar.open', cards: [you] }, ...t.cross.map(d => ({ say: `altar.${t.at[d]}`, cards: [ace(d)] })), { say: 'altar.close', cards: [you] }]);
-  phase('ring', t.signs.map(z => ({ card: t.signCard[z], place: z, role: 'ring' })), [{ say: 'ring.open', cards: [you] }, { say: 'names', cards: ring }, { say: 'ring.close', cards: [ring[0]] }, { say: 'ring.self', cards: [you] }]);
+  phase('ring', t.ring.map(z => ({ card: t.signCard[z], place: z, role: 'ring' })), [{ say: 'ring.open', cards: [you] }, { say: 'names', cards: ring }, { say: 'ring.close', cards: [ring[0]] }, { say: 'ring.self', cards: [you] }]);
 
   let on = {}, choices;
   if (kind === 'clear') phase('tens', t.sunwise.map(d => ({ card: ten(d), place: d, role: 'ten' })), t.sunwise.map(d => ({ say: `clear.${t.at[d]}`, cards: [ten(d)] })));
   else {
-    let order = t.signs;
+    let order = t.ring;
     if (kind === 'reach') on = s.sky;
     else if (kind === 'spirit') { order = t.trine(m.byId[steps[0]].suit); on = Object.fromEntries(order.map(z => [t.ruler[z], z])); }
     else if (planets === 'matched' && steps.length) { choices = placements(t, steps.map(c => m.byId[c].decan.ruler)); on = choices[0].on; }
