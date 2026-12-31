@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 - 2026-12-31
+
+- With the standard set on, the trump grid shows Tyson's number on the four cards he renumbers
+
 ## 0.3.1 - 2026-12-31
 
 - The notes on The Sun and Wheel of Fortune name the planet in both sets

@@ -111,7 +111,7 @@ export function go(m, text) {
 function trumps(m) {
   const j = m.patterns.find(p => p.id === 'journey');
   const cell = c => {
-    const note = c.printed !== c.number ? `printed as ${roman(c.printed)}` : c.other ? `${called(c.value)} here, ${called(c.other.value)} ${m.system === 'tyson' ? 'in most decks' : 'in Tyson’s set'}` : '';
+    const note = c.printed !== c.number ? `printed as ${roman(c.printed)}` : c.other && c.other.number !== c.number ? `${roman(c.other.number)} in Tyson’s set` : c.other ? `${called(c.value)} here, ${called(c.other.value)} ${m.system === 'tyson' ? 'in most decks' : 'in Tyson’s set'}` : '';
     return `<a class="cell" style="--r:${c.journey.row};--c:${c.journey.column}" href="${cardHref(c.id)}">${small(c)}<span class="num">${roman(c.number)}</span><span class="cell-name">${shy(esc(c.name.replace(/^The /, '')))}</span>${note ? `<span class="cell-note">${note}</span>` : ''}</a>`;
   };
   const all = m.cards.filter(c => c.group === 'trump');

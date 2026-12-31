@@ -99,6 +99,18 @@ test('exactly six trumps and two directions say what the other set does', () => 
   assert.doesNotMatch(render(gd, '#/trumps').html, /printed as/);
 });
 
+test('the trump grid notes all six changed cards in both sets, and never says the same thing twice', () => {
+  const expected = {
+    tyson: { magician: 'printed as I', 'high-priestess': 'printed as II', chariot: 'printed as VII', temperance: 'printed as XIV', sun: 'Jupiter here, the Sun in most decks', 'wheel-of-fortune': 'the Sun here, Jupiter in most decks' },
+    'golden-dawn': { magician: 'II in Tyson’s set', 'high-priestess': 'I in Tyson’s set', chariot: 'XIV in Tyson’s set', temperance: 'VII in Tyson’s set', sun: 'the Sun here, Jupiter in Tyson’s set', 'wheel-of-fortune': 'Jupiter here, the Sun in Tyson’s set' },
+  };
+  for (const m of sets) {
+    const notes = Object.fromEntries([...render(m, '#/trumps').html.matchAll(/<a class="cell"[^>]*href="#\/card\/([^"]+)">(.*?)<\/a>/g)].flatMap(([, id, html]) => { const n = html.match(/cell-note">([^<]*)/); return n ? [[id, n[1]]] : []; }));
+    assert.deepEqual(notes, expected[m.system]);
+    for (const n of Object.values(notes)) { const both = n.match(/^(.+) here, (.+) in /); if (both) assert.notEqual(both[1], both[2], n); }
+  }
+});
+
 test('Next runs through the trumps by number in both sets', () => {
   for (const m of sets) {
     let hash = '#/card/fool';
