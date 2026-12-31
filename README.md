@@ -19,6 +19,10 @@ Correspondences are the Golden Dawn set. Where writers differ, the app leads wit
 
 The book is in copyright. All card meanings here are newly written, and no text from it is included.
 
+## Publishing
+
+A push to `main` runs the tests and then publishes to GitHub Pages at https://lesps.github.io/portable-magic/.
+
 ## Run it
 
 Needs Node 22 for the build and tests. There is nothing to install.
