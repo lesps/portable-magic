@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2 - 2026-12-31
+
+- No text shows between the bar with Next and the tabs on a phone
+
 ## 0.8.1 - 2026-12-31
 
 - Which cards are in a charm comes from the device alone. Addresses and shared links no longer carry it, and old ones that do still open

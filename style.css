@@ -175,7 +175,7 @@ footer a { padding: .7rem 0; }
   article .meaning { font-size: 1.1875rem; } .siblings, article h2 { clear: both; }
   html { scroll-padding-bottom: 5rem; }
   body { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
-  .tabs { position: fixed; z-index: 2; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--sheet); border-top: 1px solid var(--line); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .tabs { position: fixed; z-index: 4; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--sheet); border-top: 1px solid var(--line); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   .tabs a { display: grid; place-items: center; min-height: 3.5rem; border-top: 3px solid transparent; } .tabs a[aria-current] { border-color: var(--link); }
   body:not([data-section=search]) #search { display: none; }
   body:has(#q:focus) .tabs { display: none; }
@@ -220,5 +220,5 @@ label[for=born] { display: block; margin-bottom: .3rem; } #born { display: block
 .made-for a { display: inline; padding: 0; }
 #share { margin: .75rem 0; }
 /* Part by part: the picture first, and the way on always in reach. */
-.guided .spread { max-width: 26rem; } .pair { position: sticky; bottom: 0; z-index: 3; max-width: none; background: var(--paper); padding: .5rem max(0px, 100% - 34rem) .5rem 0; box-shadow: 0 -.5rem .5rem var(--paper); } .guided .reason { bottom: 4.75rem; }
+.guided .spread { max-width: 26rem; } .pair { position: sticky; bottom: 0; z-index: 3; max-width: none; background: var(--paper); padding: .5rem max(0px, 100% - 34rem) .5rem 0; box-shadow: 0 -.5rem .5rem var(--paper), 0 .5rem 0 var(--paper); } .guided .reason { bottom: 4.75rem; }
 @media (max-width: 43.99rem) { .pair { bottom: calc(3.75rem + env(safe-area-inset-bottom)); } .guided .reason { bottom: calc(8.25rem + env(safe-area-inset-bottom)); } }
