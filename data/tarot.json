@@ -550,7 +550,7 @@
    "meaning": "The tools are on the table and you know how to use them. Say clearly what you want, then act on it.",
    "shadow": "Cleverness used to impress or mislead.",
    "scene": "a robed man raises a wand and points to the ground behind a table that holds a cup, a coin, a sword and a staff",
-   "together": "Mercury communicates and trades, and the theme is power. Power here is skill with words and tools.",
+   "together": "Mercury communicates and trades. Here power is skill with words and tools.",
    "parts": [
     {
      "kind": "planet",
@@ -559,7 +559,7 @@
      "pattern": "doubles"
     }
    ],
-   "togetherTyson": "Mercury communicates and trades, and the theme is knowledge. Here knowledge is skill, with the tools out and in use."
+   "togetherTyson": "Mercury communicates and trades. This is knowledge put to use, with the tools out on the table."
   },
   {
    "id": "high-priestess",
@@ -593,7 +593,7 @@
    "meaning": "Something is growing out of sight and is not ready to be spoken. Wait, watch and trust the quieter signal.",
    "shadow": "Moodiness, or fantasy taken for knowledge.",
    "scene": "a veiled woman sits between a black pillar and a gray one, with a scroll in her lap and a crescent moon at her feet",
-   "together": "The Moon rules dreams and hidden growth, and the theme is hidden knowledge. This card keeps what isn’t ready to be said.",
+   "together": "The Moon rules dreams and slow growth. This is hidden knowledge, kept until it is ready to be said.",
    "parts": [
     {
      "kind": "planet",
@@ -602,7 +602,7 @@
      "pattern": "doubles"
     }
    ],
-   "togetherTyson": "The Moon rules dreams and hidden growth, and the theme is instinct. This card senses what isn’t ready to be said."
+   "togetherTyson": "The Moon rules dreams and hidden growth. Instinct senses what can’t be said yet."
   },
   {
    "id": "empress",
@@ -625,7 +625,7 @@
    "meaning": "Things thrive because they are loved and fed. Enjoy the body, the senses and what is already growing.",
    "shadow": "Smothering, or comfort that turns into inertia.",
    "scene": "a crowned woman rests on cushions in a wheat field, with a heart-shaped shield marked with the sign of Venus",
-   "together": "Venus gives affection and nurture, and the theme is cycles. What is loved grows in its season.",
+   "together": "Venus gives affection and nurture. What is loved grows in cycles, season by season.",
    "parts": [
     {
      "kind": "planet",
@@ -656,7 +656,7 @@
    "meaning": "Order that someone takes responsibility for. Set the boundary, make the rule and stand behind it.",
    "shadow": "Control for its own sake.",
    "scene": "a bearded king in armor sits on a stone throne carved with rams’ heads",
-   "together": "Aries starts and asserts, and the theme is order. Someone makes the rule and stands behind it.",
+   "together": "Aries starts and asserts. Someone sets the order of things and stands behind it.",
    "parts": [
     {
      "kind": "sign",
@@ -690,7 +690,7 @@
    "meaning": "Knowledge handed down through a person, a school or a rite. Learn the form before you alter it.",
    "shadow": "Obedience without understanding.",
    "scene": "a crowned priest raises his hand in blessing before two kneeling figures, with crossed keys at his feet",
-   "together": "Taurus holds and builds, and the theme is faith. Belief is kept by handing it down.",
+   "together": "Taurus holds on and builds. A faith lasts because someone hands it down.",
    "parts": [
     {
      "kind": "sign",
@@ -721,7 +721,7 @@
    "meaning": "Two things that could stay apart choose each other. The decision shows what you actually value.",
    "shadow": "Wanting both paths and committing to neither.",
    "scene": "a naked woman and man stand under a red-winged angel, with a fruit tree and a tree of flames behind them",
-   "together": "Gemini splits and compares, and the theme is becoming. Choosing between two things shapes who you are.",
+   "together": "Gemini splits and compares. Choosing between two things is part of becoming who you are.",
    "parts": [
     {
      "kind": "sign",
@@ -763,7 +763,7 @@
    "meaning": "Opposed forces are held on one course by will. Progress comes from steering, not from pushing harder.",
    "shadow": "Winning the race while losing the reason for it.",
    "scene": "an armored driver stands in a chariot under a starry canopy, behind a black sphinx and a white one",
-   "together": "Cancer shelters what belongs together, and the theme is wholeness. Opposed forces travel inside one shell.",
+   "together": "Cancer shelters what belongs together. Opposed forces travel inside one shell, and that is their wholeness.",
    "parts": [
     {
      "kind": "sign",
@@ -772,7 +772,7 @@
      "pattern": "singles"
     }
    ],
-   "togetherTyson": "Sagittarius aims at something far off, and the theme is wholeness. Opposed forces are held on one course to reach it."
+   "togetherTyson": "Sagittarius aims at something far off. Opposed forces find their wholeness in holding one course."
   },
   {
    "id": "strength",
@@ -795,7 +795,7 @@
    "meaning": "Power that does not need to be shown. The strong response is calm contact with what frightens you.",
    "shadow": "Self-doubt, or a temper mistaken for strength.",
    "scene": "a woman in white gently holds the jaws of a red lion, with the sign of infinity above her head",
-   "together": "Leo leads and shines, and the theme is power. Here power is gentle, because it has nothing to prove.",
+   "together": "Leo leads and shines. Real power can be gentle, because it has nothing to prove.",
    "parts": [
     {
      "kind": "sign",
@@ -807,7 +807,7 @@
    "variants": [
     "Older decks number this card 11 and Justice 8. The Golden Dawn swapped them so the lion meets Leo and the scales meet Libra. The swap moves this card from the {theme 4} theme to the {theme 1} theme."
    ],
-   "togetherTyson": "Leo leads and shines, and the theme is instinct. The lion is befriended, not beaten."
+   "togetherTyson": "Leo leads and shines. Instinct is the lion, and it is befriended, not beaten."
   },
   {
    "id": "hermit",
@@ -830,7 +830,7 @@
    "meaning": "Step back far enough to see. What you find alone can later guide someone else.",
    "shadow": "Isolation that has stopped being useful.",
    "scene": "an old man in a gray cloak stands on a snowy peak with a lantern and a staff",
-   "together": "Virgo sorts and refines, and the theme is hidden knowledge. The Hermit goes looking for it alone.",
+   "together": "Virgo sorts and refines. The Hermit goes alone to look for hidden knowledge.",
    "parts": [
     {
      "kind": "sign",
@@ -839,7 +839,7 @@
      "pattern": "singles"
     }
    ],
-   "togetherTyson": "Virgo sorts and refines, and the theme is knowledge. The Hermit goes looking for it alone."
+   "togetherTyson": "Virgo sorts and refines. The Hermit goes alone to look for knowledge."
   },
   {
    "id": "wheel-of-fortune",
@@ -873,7 +873,7 @@
    "meaning": "Conditions turn and something opens up. Growth and good luck are possible, so notice the moment and move with it.",
    "shadow": "Expecting a good run to last.",
    "scene": "a lettered wheel turns in the clouds with a sphinx on top, a snake and a red figure at its sides, and four winged creatures in the corners",
-   "together": "Jupiter brings expansion and fortune, and the theme is cycles. Luck turns, so it has to be met in time.",
+   "together": "Jupiter brings expansion and fortune. Luck runs in cycles, so it has to be met in time.",
    "parts": [
     {
      "kind": "planet",
@@ -882,7 +882,7 @@
      "pattern": "doubles"
     }
    ],
-   "togetherTyson": "The Sun is the center, and the theme is cycles. Fortune rises and sets around it."
+   "togetherTyson": "The Sun is the center, and fortune moves around it in cycles."
   },
   {
    "id": "justice",
@@ -905,7 +905,7 @@
    "meaning": "Causes meet their effects. Weigh the facts, own your part and accept an accurate result.",
    "shadow": "Coldness, or a verdict reached before the evidence.",
    "scene": "a crowned figure in red sits between two pillars with a raised sword and a pair of scales",
-   "together": "Libra weighs, and the theme is order. Every cause is balanced against its effect.",
+   "together": "Libra weighs. Order is kept when every cause meets its effect.",
    "parts": [
     {
      "kind": "sign",
@@ -939,7 +939,7 @@
    "meaning": "Stopping is the action. Give something up for now and the picture rearranges itself.",
    "shadow": "Martyrdom, or a delay with no purpose.",
    "scene": "a man hangs calmly by one foot from a wooden beam, with a glow around his head",
-   "together": "Water reflects and gives way, and the theme is faith. Letting go shows what holding on could not.",
+   "together": "Water reflects and gives way. It takes faith to let go before you can see what comes of it.",
    "parts": [
     {
      "kind": "element",
@@ -970,7 +970,7 @@
    "meaning": "Something is over, and keeping it alive costs more than letting it go. Room appears once it is cleared.",
    "shadow": "Clinging to a form that has already emptied.",
    "scene": "a skeleton in black armor rides a white horse past a fallen king, a bishop, a woman and a child",
-   "together": "Scorpio is intensity and letting go, and the theme is becoming. One form ends so that another can begin.",
+   "together": "Scorpio is intensity and letting go. One form ends, because becoming something else needs the room.",
    "parts": [
     {
      "kind": "sign",
@@ -1012,7 +1012,7 @@
    "meaning": "Two unlike things are mixed in the right measure. Adjust a little at a time and keep pouring.",
    "shadow": "Compromise that pleases nobody, or impatience with slow work.",
    "scene": "a red-winged angel pours water between two cups, with one foot in a pool",
-   "together": "Sagittarius aims at something far off, and the theme is wholeness. Two unlike things are mixed until they serve one aim.",
+   "together": "Sagittarius aims at something far off. Two unlike things are mixed into a wholeness that serves one aim.",
    "parts": [
     {
      "kind": "sign",
@@ -1021,7 +1021,7 @@
      "pattern": "singles"
     }
    ],
-   "togetherTyson": "Cancer is a water sign that shelters, and the theme is wholeness. Two streams are kept together until they blend."
+   "togetherTyson": "Cancer is a water sign that shelters. Two streams are kept together until they blend into wholeness."
   },
   {
    "id": "devil",
@@ -1044,7 +1044,7 @@
    "meaning": "A tie that feels stronger than it is. Name what holds you and what you get from staying.",
    "shadow": "Denying the appetite, which gives it more room.",
    "scene": "a horned, winged figure crouches above a man and a woman who are loosely chained",
-   "together": "Capricorn is ambition and structure, and the theme is power. Here the power belongs to what you want.",
+   "together": "Capricorn is ambition and structure. The power belongs to what you want, and it gives the orders.",
    "parts": [
     {
      "kind": "sign",
@@ -1053,7 +1053,7 @@
      "pattern": "singles"
     }
    ],
-   "togetherTyson": "Capricorn is ambition and structure, and the theme is instinct. Here appetite gives the orders."
+   "togetherTyson": "Capricorn is ambition and structure. Here instinct gives the orders."
   },
   {
    "id": "tower",
@@ -1076,7 +1076,7 @@
    "meaning": "A structure built on something false is broken open. The blow is real, and so is the clear view after it.",
    "shadow": "Propping up what is already falling.",
    "scene": "lightning knocks the crown from a burning tower and two people fall",
-   "together": "Mars is force, and the theme is hidden knowledge. The truth breaks in and doesn’t ask.",
+   "together": "Mars is force. This is hidden knowledge that breaks in and doesn’t ask.",
    "parts": [
     {
      "kind": "planet",
@@ -1085,7 +1085,7 @@
      "pattern": "doubles"
     }
    ],
-   "togetherTyson": "Mars is force, and the theme is knowledge. The truth breaks in and doesn’t ask."
+   "togetherTyson": "Mars is force. This is knowledge that breaks in and doesn’t ask."
   },
   {
    "id": "star",
@@ -1108,7 +1108,7 @@
    "meaning": "Calm after upheaval. Nothing is hidden and nothing is forced, and trust slowly returns.",
    "shadow": "Wishing in place of doing.",
    "scene": "a naked woman pours water onto the land and into a pool under one large star and seven small ones",
-   "together": "Aquarius is detached and thinks of the whole group, and the theme is cycles. After the upheaval, things renew themselves.",
+   "together": "Aquarius is detached and thinks of the whole group. After the upheaval, the cycles start up again.",
    "parts": [
     {
      "kind": "sign",
@@ -1142,7 +1142,7 @@
    "meaning": "The path is there but the light distorts it. Go slowly and question what fear is adding.",
    "shadow": "Mistaking the fear for the fact.",
    "scene": "a dog and a wolf howl at the moon between two towers while a crayfish climbs out of a pool",
-   "together": "Pisces dissolves and longs, and the theme is order. Here order drops out of sight, so the path is hard to read.",
+   "together": "Pisces dissolves and longs. The order of things drops out of sight, so the path is hard to read.",
    "parts": [
     {
      "kind": "sign",
@@ -1184,7 +1184,7 @@
    "meaning": "Everything comes together around its center. You can see the whole of it, and it is good.",
    "shadow": "Glare: optimism that will not look at a problem.",
    "scene": "a naked child rides a white horse in front of sunflowers under a large sun with a face",
-   "together": "The Sun is wholeness and vitality, and the theme is faith. What was taught and waited for is now seen directly.",
+   "together": "The Sun is wholeness and vitality. What faith waited for is now seen directly.",
    "parts": [
     {
      "kind": "planet",
@@ -1193,7 +1193,7 @@
      "pattern": "doubles"
     }
    ],
-   "togetherTyson": "Jupiter brings expansion and good fortune, and the theme is faith. What was trusted is now seen in full light."
+   "togetherTyson": "Jupiter brings expansion and good fortune. What faith trusted is now seen in full light."
   },
   {
    "id": "judgement",
@@ -1216,7 +1216,7 @@
    "meaning": "The past is reviewed and you are asked to answer for it, then rise from it. A summons, not a sentence.",
    "shadow": "Harsh self-judgment, or pretending not to hear.",
    "scene": "an angel blows a trumpet and people rise from their coffins with open arms",
-   "together": "Fire is will, and the theme is becoming. A call goes out and you rise to answer it.",
+   "together": "Fire is will. Becoming someone new starts with a call, and with the will to answer it.",
    "parts": [
     {
      "kind": "element",
@@ -1247,7 +1247,7 @@
    "meaning": "A long cycle closes because the work was carried through to the end. The limits you accepted are what gave it shape.",
    "shadow": "Stopping just short, or being weighed down by duty.",
    "scene": "a dancer with two wands floats inside a green wreath, with a face or animal head in each corner",
-   "together": "Saturn is discipline and limits, and the theme is wholeness. The work is complete because its limits were kept.",
+   "together": "Saturn is discipline and limits. The limits were kept, and they give the work its wholeness.",
    "parts": [
     {
      "kind": "planet",

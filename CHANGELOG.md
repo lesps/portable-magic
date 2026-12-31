@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 - 2026-12-31
+
+- The notes on The Sun and Wheel of Fortune name the planet in both sets
+- "Together" lines on the trumps work the theme into the sentence
+- Search allows two slips in a long word that one name fits, exact three-letter words, and explains Princes
+- Nothing shows through the headings that stay at the top of the number and court grids, and keyboard focus stops clear of them
+- The hidden search box on a phone is out of the keyboard order
+- The Fool has a drawing in the wide trump grid
+- On a phone the meaning starts beside the drawing
+
 ## 0.3.0 - 2026-12-31
 
 - Home is a card picker: a suit and a number, in either order, open the card

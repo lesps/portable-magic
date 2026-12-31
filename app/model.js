@@ -120,24 +120,29 @@ function look(m, words) {
   if (!hits.length && !parts.length && !pages.length) {
     topics = topicScores(m, t => words.includes(plain(t)));
     const uses = c => m.situations.filter(s => s.card === c.id).flatMap(s => tokens(`${s.text} ${s.words}`));
-    hits = m.cards.map((c, i) => ({ c, i, s: topics[c.id] || (one.length > 3 && words.every(w => uses(c).some(u => u.startsWith(w))) ? 10 : 0) })).filter(x => x.s);
+    hits = m.cards.map((c, i) => ({ c, i, s: topics[c.id] || (one.length > 2 && words.every(w => uses(c).some(u => (w.length > 3 ? u.startsWith(w) : u === w))) ? 10 : 0) })).filter(x => x.s);
   }
   hits.sort((a, b) => b.s - a.s || a.i - b.i);
   return { parts, pages, cards: hits.map(x => x.c), exact: hits[0]?.s >= 95 && !(hits[1]?.s >= 95) };
 }
 
-// One slip: a letter added, missed or changed, or two neighbors swapped.
-export function oneSlip(a, b) {
-  if (a === b || Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  while (a[i] === b[i]) i += 1;
-  const x = a.slice(i), y = b.slice(i);
-  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+// How many slips turn one word into another: a letter added, missed or changed, or two neighbors swapped.
+export function slips(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => i || j));
+  for (let i = 1; i <= a.length; i += 1) for (let j = 1; j <= b.length; j += 1) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
 }
 
 function mend(m, words) {
   const known = [...new Set([...m.cards.flatMap(c => tokens(c.name)), ...Object.keys(SUIT_WORDS).map(k => `${k}s`), ...Object.keys(RANK_WORDS), ...Object.values(m.tables).flatMap(t => Object.keys(t).map(fold)), ...m.patterns.flatMap(p => p.aka.flatMap(tokens))])];
-  return words.map(w => (w.length < 5 || known.some(k => k.startsWith(w)) ? w : known.find(k => oneSlip(w, k)) ?? w));
+  return words.map(w => {
+    if (w.length < 5 || known.some(k => k.startsWith(w))) return w;
+    const near = known.map(k => [k, Math.abs(k.length - w.length) > 2 ? 9 : slips(w, k)]), two = near.filter(([, n]) => n === 2);
+    return near.find(([, n]) => n === 1)?.[0] ?? (w.length > 6 && two.length === 1 ? two[0][0] : w); // two slips only in a long word that one name fits
+  });
 }
 
 export function search(m, text) {
@@ -146,6 +151,10 @@ export function search(m, text) {
   const words = kept.length ? kept : raw;
   if (!words.length) return none;
   const flag = r => (reversed ? { ...r, reversed } : r), empty = r => !r.cards.length && !r.parts.length && !r.pages.length;
+  if (words.some(w => singular(w) === 'prince')) {
+    const { suit } = readQuery(words), cards = m.cards.filter(c => ['king', 'knight'].includes(c.rank) && (!suit || c.suit === suit));
+    return flag({ ...none, cards, prince: true });
+  }
   let r = look(m, words);
   if (!empty(r)) return flag(r);
   const mended = mend(m, words);

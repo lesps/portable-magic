@@ -26,9 +26,13 @@ const list = (cards, why = () => '') => `<ul class="rows">${cards.map(c => row(c
 // The other set, for the six trumps and two directions that differ.
 const others = m => (m.system === 'tyson' ? 'Most decks' : 'Tyson');
 const same = (a, b) => a.value === b.value;
+const called = v => (v === 'Sun' || v === 'Moon' ? `the ${v}` : v);
 function difference(m, c) {
   if (!c.other) return '';
-  const o = c.other, linked = [o.letter !== c.letter && o.letter, !same(o, c) && `${o.value === 'Sun' || o.value === 'Moon' ? 'the ' : ''}${o.value}`].filter(Boolean).join(' and ');
+  const o = c.other;
+  // Where only the planet differs, name both, because one of these cards is itself called The Sun.
+  if (o.number === c.number) { const [ty, usual] = m.system === 'tyson' ? [c, o] : [o, c]; return `Tyson links this card to ${called(ty.value)}. Most decks link it to ${called(usual.value)}.`; }
+  const linked = [o.letter !== c.letter && o.letter, !same(o, c) && called(o.value)].filter(Boolean).join(' and ');
   return `${others(m)}: ${o.number !== c.number ? `trump ${roman(o.number)}, ` : ''}linked to ${linked}.${c.printed !== c.number ? ` The picture is printed as ${roman(c.printed)}.` : ''}`;
 }
 
@@ -90,6 +94,7 @@ function searchPage(m, text = '') {
     <h1 class="sr">Results for “${esc(text)}”</h1>
     ${r.corrected ? `<p class="hint">Showing results for ${esc(cap(r.corrected))}.</p>` : ''}
     ${r.reversed ? '<p class="hint">This app has no separate reversed meanings. Start with the harder side.</p>' : ''}
+    ${r.prince ? '<p class="hint">Decks that use Princes match them differently: some to the King, some to the Knight. Here are both.</p>' : ''}
     ${r.apart ? `<p class="hint">No single card joins ${esc(r.parts.map(p => p.value).join(' and '))}. Here is each one.</p>` : ''}
     ${none ? `<p class="hint">Nothing matches “${esc(text)}”. Tap your way there instead.</p><p class="chips"><a class="chip" href="#/">Pick a suit and a number</a><a class="chip" href="#/trumps">Trumps</a><a class="chip" href="#/numbers">Numbers</a><a class="chip" href="#/courts">Courts</a><a class="chip" href="#/browse">Browse</a></p>` : ''}
     ${chips.length ? `<p class="chips">${chips.join('')}</p>` : ''}${n ? list(r.cards) : ''}` };
@@ -106,14 +111,14 @@ export function go(m, text) {
 function trumps(m) {
   const j = m.patterns.find(p => p.id === 'journey');
   const cell = c => {
-    const note = c.printed !== c.number ? `printed as ${roman(c.printed)}` : c.other ? `${others(m).toLowerCase() === 'tyson' ? 'Tyson' : 'most decks'}: ${c.other.value}` : '';
+    const note = c.printed !== c.number ? `printed as ${roman(c.printed)}` : c.other ? `${called(c.value)} here, ${called(c.other.value)} ${m.system === 'tyson' ? 'in most decks' : 'in Tyson’s set'}` : '';
     return `<a class="cell" style="--r:${c.journey.row};--c:${c.journey.column}" href="${cardHref(c.id)}">${small(c)}<span class="num">${roman(c.number)}</span><span class="cell-name">${shy(esc(c.name.replace(/^The /, '')))}</span>${note ? `<span class="cell-note">${note}</span>` : ''}</a>`;
   };
   const all = m.cards.filter(c => c.group === 'trump');
   return { title: 'The trumps', section: 'trumps', html: `
     <h1>The trumps</h1>
     <p>These are the major arcana. The Fool walks through the other 21 cards in three stages of seven. Cards that share a theme answer one another.</p>
-    <a class="fool" href="#/card/fool"><span class="num">0</span><span class="cell-name">The Fool</span><span class="fool-note">outside the grid, passing through all of it</span></a>
+    <a class="fool" href="#/card/fool">${small(m.byId.fool)}<span class="num">0</span><span class="cell-name">The Fool</span><span class="fool-note">outside the grid, passing through all of it</span></a>
     <div class="journey">
       ${j.rows.map((r, i) => `<p class="stage" style="--r:${i + 1}"><b>${esc(r.name)}</b><span>${esc(r.gloss)}</span></p>`).join('')}
       ${j.columns.map((c, i) => `<p class="theme" style="--c:${i + 1}"><b>${esc(c.name)}</b><span>${esc(c.gloss)}</span></p>`).join('')}

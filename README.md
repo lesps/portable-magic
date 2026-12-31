@@ -13,7 +13,7 @@ It is a static site with no framework, no dependencies and no build server. It i
 - **Card pages** give the meaning, the harder side, the parts, a "Together" line on how the parts make the meaning, and the same card in the other suits.
 - **Pattern pages** open in plain words, then give the rule, the older tradition, when it was joined to the tarot, and the sources.
 - **Pictures**: Pamela Colman Smith's drawing on every card page, with a description in words for screen readers. Tap to enlarge.
-- **Search** is the second way in. It takes a card (`3 swords`, `VII`), a word (`grief`, `career`), a part (`Saturn in Libra`) or a term (`decan`), and copes with one slip in a long word.
+- **Search** is the second way in. It takes a card (`3 swords`, `VII`), a word (`grief`, `career`), a part (`Saturn in Libra`) or a term (`decan`), and copes with a slip or two in a long word.
 
 ## Which set it shows
 

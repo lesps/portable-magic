@@ -80,14 +80,21 @@ test("Tyson's set shows on a first visit and over the old switch's saved value",
 });
 
 test('exactly six trumps and two directions say what the other set does', () => {
-  for (const [m, word] of [[ty, 'Most decks:'], [gd, 'Tyson:']]) {
+  for (const [m, word] of [[ty, /Most decks/], [gd, /Tyson/]]) {
     const noted = m.cards.filter(c => render(m, `#/card/${c.id}`).html.includes('class="differs"'));
     assert.deepEqual(noted.map(c => c.id).sort(), ['chariot', 'high-priestess', 'magician', 'sun', 'temperance', 'wheel-of-fortune']);
-    for (const c of noted) assert.ok(render(m, `#/card/${c.id}`).html.includes(word), c.id);
+    for (const c of noted) assert.match(render(m, `#/card/${c.id}`).html.match(/class="differs">([^<]*)/)[1], word, c.id);
     assert.deepEqual(Object.keys(m.elements).filter(e => render(m, `#/part/element/${e}`).html.includes('class="differs"')), ['Air', 'Earth']);
   }
   assert.match(render(ty, '#/card/magician').html, /Most decks: trump I, linked to Beth\. The picture is printed as I\./);
-  assert.match(render(ty, '#/card/wheel-of-fortune').html, /Most decks: linked to Jupiter\./);
+  for (const m of sets) {
+    const grid = render(m, '#/trumps').html;
+    for (const id of ['sun', 'wheel-of-fortune']) {
+      const note = render(m, `#/card/${id}`).html.match(/class="differs">([^<]*)/)[1].trim(), cell = grid.match(new RegExp(`#/card/${id}">.*?cell-note">([^<]*)`))[1];
+      assert.equal(note, `Tyson links this card to ${id === 'sun' ? 'Jupiter. Most decks link it to the Sun' : 'the Sun. Most decks link it to Jupiter'}.`);
+      for (const p of ['Sun', 'Jupiter']) assert.ok(cell.includes(p), `${id} ${cell}`);
+    }
+  }
   assert.equal(render(ty, '#/trumps').html.match(/printed as/g).length, 4);
   assert.doesNotMatch(render(gd, '#/trumps').html, /printed as/);
 });
@@ -111,6 +118,8 @@ test('themes show in both sets, and two are renamed where Tyson changes who shar
   assert.deepEqual(names(ty).map((n, i) => n === names(gd)[i]), [false, false, true, true, true, true, true]);
   for (const m of sets) assert.equal(render(m, '#/trumps').html.match(/class="theme"/g).length, 7);
 });
+
+test('all 22 trumps have a drawing in the grid', () => assert.equal(render(ty, '#/trumps').html.match(/<img/g).length, 22));
 
 test('no page calls a theme a column or a stage a row', () => {
   for (const m of sets) for (const h of ['#/', '#/trumps', '#/pattern/journey', ...m.cards.map(c => `#/card/${c.id}`)]) assert.doesNotMatch(render(m, h).html.replace(/<[^>]+>/g, ' '), /\bcolumns?\b|rows of seven|\{theme/i, h);
@@ -137,8 +146,9 @@ test('every card says how its parts make its meaning, and names at least two of 
   const word = p => [p.value, ...(p.kind === 'sephirah' ? [['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][Object.keys(ty.tables.sephirah).indexOf(p.value)], ...(p.value === 'Chokmah' ? ['first impulse'] : [])] : [])];
   for (const m of sets) for (const c of m.cards) {
     const text = c.together.toLowerCase(), theme = c.journey && m.patterns[0].columns[c.journey.column - 1].name;
-    const found = c.parts.filter(p => word(p).some(w => new RegExp(`\\b${w}\\b`, 'i').test(text))).length + (theme && text.includes(`the theme is ${theme.toLowerCase()}`) ? 1 : 0) + (c.id === 'fool' && text.includes('aleph') ? 1 : 0);
+    const found = c.parts.filter(p => word(p).some(w => new RegExp(`\\b${w}\\b`, 'i').test(text))).length + (theme && new RegExp(`\\b${theme}\\b`, 'i').test(text) ? 1 : 0) + (c.id === 'fool' && text.includes('aleph') ? 1 : 0);
     assert.ok(found >= 2, `${m.system} ${c.id}: ${c.together}`);
+    assert.doesNotMatch(text, /the theme is/, c.id);
     assert.ok(render(m, `#/card/${c.id}`).html.includes('Together:'), c.id);
   }
   assert.equal(new Set(ty.cards.map(c => c.together)).size, 78);

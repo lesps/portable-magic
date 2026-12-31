@@ -55,34 +55,34 @@ pentacles-queen|Water acts through earth: feeling goes into practical care, so e
 pentacles-knight|Air acts through earth: thought is applied to work, so the job is planned and then done properly.
 pentacles-page|Earth acts through earth: solid ground on solid ground. It is steady and quietly strong.
 fool|Air is thought and breath, and Aleph is where the alphabet starts. The Fool has nothing behind him yet, so any direction is open.
-magician|Mercury communicates and trades, and the theme is power. Power here is skill with words and tools.
-magician@tyson|Mercury communicates and trades, and the theme is knowledge. Here knowledge is skill, with the tools out and in use.
-high-priestess|The Moon rules dreams and hidden growth, and the theme is hidden knowledge. This card keeps what isn't ready to be said.
-high-priestess@tyson|The Moon rules dreams and hidden growth, and the theme is instinct. This card senses what isn't ready to be said.
-empress|Venus gives affection and nurture, and the theme is cycles. What is loved grows in its season.
-emperor|Aries starts and asserts, and the theme is order. Someone makes the rule and stands behind it.
-hierophant|Taurus holds and builds, and the theme is faith. Belief is kept by handing it down.
-lovers|Gemini splits and compares, and the theme is becoming. Choosing between two things shapes who you are.
-chariot|Cancer shelters what belongs together, and the theme is wholeness. Opposed forces travel inside one shell.
-chariot@tyson|Sagittarius aims at something far off, and the theme is wholeness. Opposed forces are held on one course to reach it.
-strength|Leo leads and shines, and the theme is power. Here power is gentle, because it has nothing to prove.
-strength@tyson|Leo leads and shines, and the theme is instinct. The lion is befriended, not beaten.
-hermit|Virgo sorts and refines, and the theme is hidden knowledge. The Hermit goes looking for it alone.
-hermit@tyson|Virgo sorts and refines, and the theme is knowledge. The Hermit goes looking for it alone.
-wheel-of-fortune|Jupiter brings expansion and fortune, and the theme is cycles. Luck turns, so it has to be met in time.
-wheel-of-fortune@tyson|The Sun is the center, and the theme is cycles. Fortune rises and sets around it.
-justice|Libra weighs, and the theme is order. Every cause is balanced against its effect.
-hanged-man|Water reflects and gives way, and the theme is faith. Letting go shows what holding on could not.
-death|Scorpio is intensity and letting go, and the theme is becoming. One form ends so that another can begin.
-temperance|Sagittarius aims at something far off, and the theme is wholeness. Two unlike things are mixed until they serve one aim.
-temperance@tyson|Cancer is a water sign that shelters, and the theme is wholeness. Two streams are kept together until they blend.
-devil|Capricorn is ambition and structure, and the theme is power. Here the power belongs to what you want.
-devil@tyson|Capricorn is ambition and structure, and the theme is instinct. Here appetite gives the orders.
-tower|Mars is force, and the theme is hidden knowledge. The truth breaks in and doesn't ask.
-tower@tyson|Mars is force, and the theme is knowledge. The truth breaks in and doesn't ask.
-star|Aquarius is detached and thinks of the whole group, and the theme is cycles. After the upheaval, things renew themselves.
-moon|Pisces dissolves and longs, and the theme is order. Here order drops out of sight, so the path is hard to read.
-sun|The Sun is wholeness and vitality, and the theme is faith. What was taught and waited for is now seen directly.
-sun@tyson|Jupiter brings expansion and good fortune, and the theme is faith. What was trusted is now seen in full light.
-judgement|Fire is will, and the theme is becoming. A call goes out and you rise to answer it.
-world|Saturn is discipline and limits, and the theme is wholeness. The work is complete because its limits were kept.
+magician|Mercury communicates and trades. Here power is skill with words and tools.
+magician@tyson|Mercury communicates and trades. This is knowledge put to use, with the tools out on the table.
+high-priestess|The Moon rules dreams and slow growth. This is hidden knowledge, kept until it is ready to be said.
+high-priestess@tyson|The Moon rules dreams and hidden growth. Instinct senses what can't be said yet.
+empress|Venus gives affection and nurture. What is loved grows in cycles, season by season.
+emperor|Aries starts and asserts. Someone sets the order of things and stands behind it.
+hierophant|Taurus holds on and builds. A faith lasts because someone hands it down.
+lovers|Gemini splits and compares. Choosing between two things is part of becoming who you are.
+chariot|Cancer shelters what belongs together. Opposed forces travel inside one shell, and that is their wholeness.
+chariot@tyson|Sagittarius aims at something far off. Opposed forces find their wholeness in holding one course.
+strength|Leo leads and shines. Real power can be gentle, because it has nothing to prove.
+strength@tyson|Leo leads and shines. Instinct is the lion, and it is befriended, not beaten.
+hermit|Virgo sorts and refines. The Hermit goes alone to look for hidden knowledge.
+hermit@tyson|Virgo sorts and refines. The Hermit goes alone to look for knowledge.
+wheel-of-fortune|Jupiter brings expansion and fortune. Luck runs in cycles, so it has to be met in time.
+wheel-of-fortune@tyson|The Sun is the center, and fortune moves around it in cycles.
+justice|Libra weighs. Order is kept when every cause meets its effect.
+hanged-man|Water reflects and gives way. It takes faith to let go before you can see what comes of it.
+death|Scorpio is intensity and letting go. One form ends, because becoming something else needs the room.
+temperance|Sagittarius aims at something far off. Two unlike things are mixed into a wholeness that serves one aim.
+temperance@tyson|Cancer is a water sign that shelters. Two streams are kept together until they blend into wholeness.
+devil|Capricorn is ambition and structure. The power belongs to what you want, and it gives the orders.
+devil@tyson|Capricorn is ambition and structure. Here instinct gives the orders.
+tower|Mars is force. This is hidden knowledge that breaks in and doesn't ask.
+tower@tyson|Mars is force. This is knowledge that breaks in and doesn't ask.
+star|Aquarius is detached and thinks of the whole group. After the upheaval, the cycles start up again.
+moon|Pisces dissolves and longs. The order of things drops out of sight, so the path is hard to read.
+sun|The Sun is wholeness and vitality. What faith waited for is now seen directly.
+sun@tyson|Jupiter brings expansion and good fortune. What faith trusted is now seen in full light.
+judgement|Fire is will. Becoming someone new starts with a call, and with the will to answer it.
+world|Saturn is discipline and limits. The limits were kept, and they give the work its wholeness.

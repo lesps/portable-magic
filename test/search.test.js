@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { model, search, oneSlip } from '../app/model.js';
+import { model, search, slips } from '../app/model.js';
 import { go, render } from '../app/views.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/tarot.json', import.meta.url)));
@@ -15,7 +15,6 @@ test('everyday phrasing finds the card', () => {
     'saturn in libra': 'Three of Swords', 'saturn in taurus': 'Seven of Pentacles', 'mars in aries': 'Two of Wands',
     'princess of cups': 'Page of Cups', 'jack of cups': 'Page of Cups', 'the death card': 'Death', aleph: 'The Fool', judgment: 'Judgement',
   })) assert.equal(names(q)[0], name, q);
-  assert.equal(search(m, 'prince of cups').exact, false);
 });
 
 test('one slip in a long word still finds it, and says so', () => {
@@ -24,8 +23,20 @@ test('one slip in a long word still finds it, and says so', () => {
     assert.ok(search(m, q).corrected, q);
   }
   assert.match(render(m, '#/search/strenght').html, /Showing results for Strength\./);
-  assert.ok(oneSlip('abcd', 'abdc') && oneSlip('abc', 'abcd') && oneSlip('abcd', 'abxd'));
-  assert.ok(!oneSlip('abcd', 'abcd') && !oneSlip('abcd', 'badc') && !oneSlip('abc', 'abcde'));
+  assert.deepEqual([['abcd', 'abcd'], ['abcd', 'abdc'], ['abc', 'abcd'], ['abcd', 'abxd'], ['abcd', 'badc'], ['abc', 'abcde']].map(p => slips(...p)), [0, 1, 1, 1, 2, 2]);
+});
+
+test('two slips are allowed in a long word that one name fits, and short words must match exactly', () => {
+  assert.equal(names('emporer')[0], 'The Emperor');
+  assert.equal(names('3 of pentacals')[0], 'Three of Pentacles');
+  assert.ok(names('pentacals').every(n => n.endsWith('of Pentacles')) && names('pentacals').length === 14);
+  assert.ok(names('sad').includes('Three of Swords'));
+  assert.deepEqual(names('sax'), []);
+});
+
+test('a Prince leads to both cards it could be, and says why', () => {
+  assert.deepEqual(names('prince of cups'), ['King of Cups', 'Knight of Cups']);
+  assert.match(render(m, '#/search/prince%20of%20cups').html, /Princes match them differently/);
 });
 
 test('everyday words lead to nearby cards', () => {
