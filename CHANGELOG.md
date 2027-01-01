@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.2 - 2027-01-01
+
+- The finished table and each part fit the screen whichever way the triangle points
+- Situations take less room, so more of them show at once
+
 ## 0.10.1 - 2027-01-01
 
 - On a short screen the table on the question pages is smaller, so more answers show below it
