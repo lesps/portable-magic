@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.3 - 2027-01-01
+
+- On a card's page the favorable or difficult mark no longer touches the keywords above it
+
 ## 0.10.2 - 2027-01-01
 
 - The finished table and each part fit the screen whichever way the triangle points

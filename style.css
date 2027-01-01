@@ -84,7 +84,7 @@ svg.emblem { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linejo
 .head.card { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 14fr); gap: 1.1rem; align-items: center; padding-bottom: 1rem; }
 .face { position: relative; z-index: 1; display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1.5px var(--line), 5px 6px 0 1px rgb(32 24 29 / .28); overflow: hidden; cursor: zoom-in; touch-action: pan-y; }
 .face img { display: block; width: 100%; height: auto; }
-.card > div { padding-bottom: 1.75rem; } .card h1 { font-size: 2.125rem; } .card .keywords { font-size: 1.0625rem; line-height: 1.35; margin-bottom: .8rem; }
+.card > div { padding-bottom: 1.75rem; } .card h1 { font-size: 2.125rem; } .head.card .keywords { font-size: 1.0625rem; line-height: 1.35; margin-bottom: .8rem; }
 .tone { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
 .card .tone { padding: .2rem .8rem .2rem .3rem; border: 1.5px solid var(--line); border-radius: 2rem; background: var(--dusk); color: var(--line); font-size: .9375rem; } .card .favorable { background: var(--sunny); } .card .difficult { background: var(--night); color: var(--on-black); border-color: var(--on); }
 .tone > span { display: grid; place-items: center; width: 1.35rem; height: 1.35rem; font-weight: 700; }
