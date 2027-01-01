@@ -8,6 +8,7 @@ const q = new URLSearchParams(location.search), wait = ms => new Promise(ok => {
 for (const k of ['you', 'out', 'set']) if (q.has(k)) localStorage.setItem(`tarot-by-pattern:${k}`, q.get(k));
 for (const f of q.getAll('f')) {
   const [hash, y = 0] = f.split('@'), phone = document.createElement('iframe');
+  phone.ariaHidden = 'true'; // one picture, not several pages to read out
   Object.assign(phone, { width: q.get('w') ?? 390, height: q.get('h') ?? 844, src: `../?${Math.random()}#${hash}` });
   phone.onload = async () => {
     await wait(600);

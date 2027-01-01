@@ -49,7 +49,9 @@ export const numberButtons = m => `<div class="row-of five">${m.sephiroth.map((s
 
 // What a question is about, by suit. The suit's cards then answer it.
 export const AREAS = { wands: 'Courage, drive and standing', cups: 'Love, friends and enjoyment', swords: 'Peace, health and learning', pentacles: 'Work, money and home' };
-export const areaButtons = (m, { to = suit => `#/topic/${suit}`, words = AREAS, on = '', replace = false } = {}) => `<div class="areas">${Object.entries(m.elements).map(([el, e]) => link(to(e.suit), `${symbol('element', el)}<span>${words[e.suit]}</span>`, { cls: 'wide', el, on: on === e.suit, replace })).join('')}</div>`;
+const SHORT = { wands: 'Courage', cups: 'Love', swords: 'Peace', pentacles: 'Work' };
+// Once an area is open (`on`), the four shrink to one row, so what is in it shows right below.
+export const areaButtons = (m, { to = suit => `#/topic/${suit}`, words = AREAS, short = SHORT, on = '', replace = false } = {}) => `<div class="areas${on ? ' row-of four' : ''}">${Object.entries(m.elements).map(([el, e]) => link(to(e.suit), `${symbol('element', el)}<span>${(on ? short : words)[e.suit]}</span>`, { cls: on ? 'tall' : 'wide', el, on: on === e.suit, replace, label: on ? words[e.suit].replace(/<[^>]+>/g, '') : '' })).join('')}</div>`;
 
 export const siblings = (cards, current, label, name) => `<nav class="siblings" aria-label="${esc(label)}"><b>${esc(label)}</b><div class="row-of ${cards.length === 4 ? 'four' : 'three'}">${cards.map(c =>
   link(cardHref(c.id), name(c), { el: c.element ?? '', on: c.id === current })).join('')}</div></nav>`;

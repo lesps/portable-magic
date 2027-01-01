@@ -32,7 +32,7 @@ test('words can be read on every sky, by day and by night', () => {
 test('every page opens with its heading on the sky and the ground below it', () => {
   for (const h of ['#/', '#/pick/cups', '#/trumps', '#/numbers', '#/courts', '#/browse', '#/topic/cups', '#/settings', '#/about', '#/rituals', '#/rituals/rules', '#/ritual/clear', '#/ritual/clear/you=cups-king', '#/part/sign/Leo', '#/pattern/decans', '#/card/fool', '#/card/cups-2', '#/nope']) {
     const { html } = render(m, h);
-    assert.match(html, /^\s*<div class="head[^]*?<h1[^]*?<svg class="land/, h);
+    assert.match(html, h === '#/ritual/clear' ? /^<div class="head drawn[^]*?<svg class="land[^]*?<h1/ : /^\s*<div class="head[^]*?<h1[^]*?<svg class="land/, h); // a question has its table in the sky
   }
 });
 

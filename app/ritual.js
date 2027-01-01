@@ -1,10 +1,10 @@
 // The ritual pages. Every choice lives in the address, one question to a screen, so Back undoes one tap.
-import { esc, cap, symbol, cardHref, head, peek, RANKS } from './html.js';
+import { esc, cap, symbol, cardHref, head, land, peek, RANKS } from './html.js';
 import { cardPicker, signGrid, planetButtons, areaButtons, link, off, AREAS } from './buttons.js';
-import { RULES, table, build, check, placements, angles, score, aspect, isHard, echoes, tens } from './rules.js';
+import { RULES, table, build, draft, check, placements, angles, score, aspect, isHard, echoes, tens } from './rules.js';
 import { GRAMMAR } from './grammar.js';
 import { WORDS } from './words.js';
-import { spread } from './layout.js';
+import { spread, mini } from './layout.js';
 import { chart } from './chart.js';
 import { systemFor } from './model.js';
 
@@ -16,6 +16,7 @@ const KIND = {
   reach: { name: 'Reach out to someone', short: 'Feel close to a person who is far away or has died' },
 };
 const COLOR = { Fire: 'red', Water: 'blue', Air: 'deep yellow', Earth: 'deep green' };
+const TEMPERS = { wands: 'Bold', cups: 'Gentle', swords: 'Sharp', pentacles: 'Steady' };
 const TEMPER = { wands: 'Quick, bold and warm', cups: 'Gentle, feeling and dreamy', swords: 'Sharp, talkative and curious', pentacles: 'Steady, practical and patient' };
 const CARE = ['wands-9b', 'swords-4']; // situations about health
 const MARK = { favorable: '+ favorable', mixed: '± mixed', difficult: '− difficult' };
@@ -80,13 +81,34 @@ function soFar(m, s, on = '') {
     s.about && ['About', AREAS[s.about], next(s, { ask: 'about' })], s.out.length && ['Out', s.out.map(x => m.byId[x].name).join(', '), next(s, { ask: 'out' })]].filter(Boolean);
   return items.length ? `<ul class="sofar" aria-label="Your choices. Tap one to change it.">${items.map(([k, v, to]) => `<li><a href="${to}"><small>${k}</small> ${esc(v)}</a></li>`).join('')}</ul>` : '';
 }
-const ask = (m, s, title, body, more) => page(title, `${head(`<p class="over"><a href="#/rituals">Rituals</a> ${s.kind ? KIND[s.kind].name : ''}</p><h1>${title}</h1>`)}${s.kind && s.ask !== 'planets' ? soFar(m, s, question(s)) : ''}${body}`, more);
+// What the table shows at this point, in one line.
+function soFarSaid(m, s, t, d) {
+  const q = question(s), last = s.steps.at(-1), side = d.quarter && `the ${d.quarter}`, c = last && m.byId[bare(last)];
+  if (!s.you) return 'Every ritual begins with four Aces and a ring of the twelve signs. You go in the middle.';
+  if (q === 'about') return `Your cards wait in the triangle. What you pick now turns it to its side.`;
+  if (c) return `The ${c.name} goes out through the triangle in ${side}.${s.kind !== 'reach' && d.on[c.decan.ruler] ? ` Its planet, ${planetName(c.decan.ruler)}, lies on ${d.on[c.decan.ruler]}.` : ''}`;
+  if (s.people.length) return s.kind === 'reach' ? `The ${m.byId[s.people[0]].name} stands in the door in ${side}. ${Object.keys(s.sky).length ? 'The planets go where they were that day.' : 'Their planets come next, on the ring.'}` : `The ${m.byId[s.people.at(-1)].name} stands in the triangle. Your steps go under them.`;
+  if (s.under.length) return `The ${m.byId[s.under.at(-1)].name} lies under your card.`;
+  return s.kind === 'reach' ? 'You are in the middle. The other person goes in the door across the ring.' : 'You are in the middle. What you want goes out on the side of its suit.';
+}
+const CHANGE = { you: 'you', moved: 'you', under: 'who', person: 'who', step: 'steps', planet: 'planets' };
+// The ritual taking shape: what is chosen lies face up, and the rest is an empty place with its sign.
+function drawing(m, s) {
+  const t = table(m), d = draft(m, { ...spec(s), kind: s.kind });
+  if (!d) return '';
+  const said = soFarSaid(m, s, t, d), who = d.lay.filter(l => l.up && CHANGE[l.role]).map(l => m.byId[l.card].name);
+  const near = question(s) === 'steps' && !s.steps.length ? (s.suit ? t.quarter[s.suit] : 'all') : '';
+  return `<div class="head drawn">${spread(m, t, d, { draft: true, near, label: `The table so far${who.length ? `, with the ${who.join(', ')}` : ', still empty'}. ${said}`, to: (id, l) => CHANGE[l.role] && (l.role !== 'planet' || SWAPS.includes(s.kind)) ? next(s, { ask: l.role === 'person' && s.kind === 'reach' ? 'with' : CHANGE[l.role] }) : '' })}
+    <p class="said">${esc(said)}</p>${land()}</div>`;
+}
+const ask = (m, s, title, body, more) => page(title, `${s.ask === 'out' || !s.kind ? head(`<p class="over"><a href="#/rituals">Rituals</a> ${s.kind ? KIND[s.kind].name : ''}</p><h1>${title}</h1>`)
+  : `${drawing(m, s)}<div class="question"><p class="over"><a href="#/rituals">Rituals</a> ${KIND[s.kind].name}</p><h1>${title}</h1></div>`}${body}${s.kind && s.ask !== 'planets' ? soFar(m, s, question(s)) : ''}`, { ...(s.kind && (s.suit || s.by || s.pick || s.planet) && { near: '.question' }), ...more });
 
 // Four temperaments, then the four people of that suit.
 function person(m, s, { title, intro, pick, taken = () => '', mine = false }) {
   const people = m.cards.filter(c => c.group === 'court' && c.suit === s.suit);
   return ask(m, s, title, `<p>${intro}</p>
-    ${areaButtons(m, { to: suit => here(s, { suit }), words: TEMPER, on: s.suit, replace: Boolean(s.suit) })}
+    ${areaButtons(m, { to: suit => here(s, { suit }), words: TEMPER, short: TEMPERS, on: s.suit, replace: Boolean(s.suit) })}
     ${s.suit ? `<div class="people">${people.toReversed().map(c => {
       const body = `${small(c.id)}<span><b>${esc(c.name)}</b><small>${esc(c.keywords.join(', '))}</small></span>`, why = taken(c.id);
       return why ? off(body, why, 'who') : link(pick(c.id), body, { cls: 'who', you: mine ? c.id : '', on: mine && s.you === c.id });
@@ -310,8 +332,8 @@ function whyBox(m, s, t, r) {
 // One part at a time, for doing it at a table.
 function guided(m, s, t, r) {
   const n = +s.at, last = r.phases.length + 1, p = r.phases[n - 1], title = p ? phaseOf(s, p)[0] : closing(s), laid = { ...r, lay: r.phases.slice(0, n).flatMap(x => x.lay) };
-  return page(title, `${head(`<p class="over"><a href="${next(s, {})}">${KIND[s.kind].name}</a> Part ${Math.min(n, last)} of ${last}</p><h1>${title}</h1>`)}
-    <div class="guided">${p ? spread_(m, s, t, laid, { fresh: p.lay.length ? p.lay : laid.lay, numbered: p.id === 'ring' }) + (s.why ? whyBox(m, s, t, laid) : '') : ''}
+  return page(title, `${head(`<p class="over"><a href="${next(s, {})}">${KIND[s.kind].name}</a> Part ${Math.min(n, last)} of ${last}</p><h1>${title}</h1>${p ? spread_(m, s, t, laid, { fresh: p.lay.length ? p.lay : laid.lay, numbered: p.id === 'ring' }) : ''}`, { cls: 'whole' })}
+    <div class="guided">${p && s.why ? whyBox(m, s, t, laid) : ''}
     ${p ? `${phase(m, s, t, r, p)}<p>${showWords(s)}</p>` : ending(m, s, r)}</div>
     <nav class="pair" aria-label="Parts">${n > 1 ? link(next(s, { at: n - 1 }), 'Back a part') : '<span></span>'}${p ? link(next(s, { at: n + 1 }), 'Next part', { cls: 'go' }) : link('#/rituals', 'Done', { cls: 'go' })}</nav>`);
 }
@@ -332,13 +354,12 @@ function result(m, s) {
   return page(k.name, `
     ${head(`<p class="over"><a href="#/rituals">Rituals</a></p>
     <h1>${k.name}</h1>
-    <p class="meaning">${s.kind === 'clear' ? 'All four quarters are settled, one by one.' : esc(wish(m, s))}</p>`)}
+    <p class="meaning">${s.kind === 'clear' ? 'All four quarters are settled, one by one.' : esc(wish(m, s))}</p>${spread_(m, s, t, r)}`, { cls: 'whole' })}
     ${warn.map(w => `<p class="warn"><b>Worth knowing:</b> ${w.text}${w.to ? ` <a href="${w.to}">${w.label}</a>` : ''}</p>`).join('')}
     ${care ? '<p class="note">This goes alongside care, not instead of it.</p>' : ''}
     ${m.guest ? `<p class="warn made-for">This plan was made in ${m.system === 'tyson' ? 'Tyson’s set. You use the standard set.' : 'the standard set. You use Tyson’s set.'} <a href="${next(s, { set: '' })}">See it in yours</a></p>` : ''}
     ${otherCard(m, s)}
     ${inCharm(m, s, r)}
-    ${spread_(m, s, t, r)}
     ${whyBox(m, s, t, r)}
     ${link(next(s, { at: 1 }), 'Go through it part by part', { cls: 'go' })}
     <h2>Your choices</h2>
@@ -359,10 +380,13 @@ function result(m, s) {
     <p class="note">The words are this app’s own. The book says no power lies in the exact words (page 123), so use yours if you like. <a href="#/rituals/rules">The rules behind this</a></p>`);
 }
 
+// A finished ritual of each kind, only for the small drawing of its shape.
+const shape = (m, kind) => build(m, { kind, you: 'wands-queen', people: kind === 'reach' ? ['cups-king'] : [], steps: ['happen', 'charm', 'spirit'].includes(kind) ? ['happen', 'charm', 'spirit'].indexOf(kind) ? ['wands-4'] : ['wands-4', 'wands-6'] : [], sky: Object.fromEntries(Object.keys(m.planets).map((p, i) => [p, Object.keys(m.signs)[(i * 5) % 12]])) });
+
 function home(m, s) {
   const you = [s.you, m.you].find(id => id && !s.out.includes(id)) ?? '', base = { ...s, you };
   const kinds = Object.entries(KIND).map(([kind, k]) => {
-    const blocked = kind === 'clear' && s.out.some(id => tens(table(m)).includes(id)), body = `<span><b>${k.name}</b><small>${k.short}</small></span>`;
+    const blocked = kind === 'clear' && s.out.some(id => tens(table(m)).includes(id)), body = `${mini(table(m), shape(m, kind))}<span><b>${k.name}</b><small>${k.short}</small></span>`;
     return blocked ? off(body, 'It needs all four Tens, and one is in your charm', 'wide') : link(next({ ...(SWAPS.includes(kind) ? s : { quiet: s.quiet, under: kind === 'spirit' ? [] : s.under }), kind, you, ...(kind === 'charm' && { solo: '' }) }, {}), body, { cls: 'wide' });
   });
   const kept = s.ask === 'kept' && s.out.length ? `Remembered: the ${list(m, s.out)} ${s.out.length > 1 ? 'are' : 'is'} out.` : '';

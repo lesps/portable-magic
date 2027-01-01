@@ -32,7 +32,7 @@ const dot = (x, y, r = 2) => `<circle cx="${x}" cy="${y}" r="${r}"/>`, EMBLEM = 
 };
 export const emblem = id => (EMBLEM[id] ? `<svg class="emblem" viewBox="0 0 32 32" aria-hidden="true">${EMBLEM[id]}</svg>` : `<span class="emblem hebrew" lang="he" aria-hidden="true">${{ mothers: 'א', doubles: 'ב', singles: 'ה' }[id]}</span>`);
 // A card's picture cut to a small window, for buttons and grids.
-export const peek = (id, cls = '') => `<img class="peek ${cls}" src="cards/small/${id}.webp" width="160" height="274" alt="" loading="lazy">`;
+export const peek = (id, cls = '') => `<i class="peek ${cls}"><img src="cards/small/${id}.webp" width="160" height="274" alt="" loading="lazy"></i>`;
 
 export const symbol = (kind, value) => kind === 'element' ? `<svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="${TRIANGLE[value]}"/></svg>`
   : SYMBOL[value] ? `<span class="sym" aria-hidden="true">${SYMBOL[value]}${V}</span>` : '';
