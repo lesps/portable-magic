@@ -1,0 +1,6 @@
+yellow: chariot cups-9 empress fool justice lovers magician pentacles-9 pentacles-king pentacles-knight pentacles-page pentacles-queen strength sun swords-7 wands-3 wands-4
+blue: cups-2 cups-3 cups-4 cups-6 cups-7 cups-10 cups-knight cups-queen high-priestess judgement moon pentacles-2 pentacles-10 star swords-5 swords-king swords-knight swords-page swords-queen wands-5 wands-6 wands-7 wands-8 wands-9 wands-10 wands-king wands-knight wands-page wands-queen wheel-of-fortune world
+grey: cups-1 cups-5 cups-king cups-page death hanged-man hierophant pentacles-1 pentacles-4 pentacles-6 pentacles-7 pentacles-8 swords-1 swords-3 swords-4 swords-6 swords-8 temperance wands-1 wands-2
+slate: cups-8 hermit swords-2
+black: devil pentacles-3 pentacles-5 swords-9 swords-10 tower
+red: emperor

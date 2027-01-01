@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0 - 2027-01-01
+
+- A new look, in the printing inks of the 1909 drawings. Each section has its own sky, and a card's page takes the sky of its drawing
+- A drawn horizon under every heading: pyramids for fire, waves for water, clouds for air, hills for earth
+- Pictures on the buttons: suits, numbers once a suit is chosen, trumps, court cards, situations, and the same card in other suits
+- "Where it comes from" is a set of tiles, one for each part of the card, with its sign
+- In the number grid favorable is daylight and difficult is night, with the same marks as before
+- The tapped picture grows into the card's page where the browser can do it, and a swipe on the picture turns to the next card
+- Headings are set in Goudy Bookletter 1911, served with the site
+- `app/phones.html` shows pages side by side at phone size, for checking the look
+
 ## 0.8.3 - 2027-01-01
 
 - The offline copy answers only for the app's own address, so another page can sit beside it

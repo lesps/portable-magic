@@ -1,5 +1,5 @@
 // The ritual pages. Every choice lives in the address, one question to a screen, so Back undoes one tap.
-import { esc, cap, symbol, cardHref, RANKS } from './html.js';
+import { esc, cap, symbol, cardHref, head, peek, RANKS } from './html.js';
 import { cardPicker, signGrid, planetButtons, areaButtons, link, off, AREAS } from './buttons.js';
 import { RULES, table, build, check, placements, angles, score, aspect, isHard, echoes, tens } from './rules.js';
 import { GRAMMAR } from './grammar.js';
@@ -80,7 +80,7 @@ function soFar(m, s, on = '') {
     s.about && ['About', AREAS[s.about], next(s, { ask: 'about' })], s.out.length && ['Out', s.out.map(x => m.byId[x].name).join(', '), next(s, { ask: 'out' })]].filter(Boolean);
   return items.length ? `<ul class="sofar" aria-label="Your choices. Tap one to change it.">${items.map(([k, v, to]) => `<li><a href="${to}"><small>${k}</small> ${esc(v)}</a></li>`).join('')}</ul>` : '';
 }
-const ask = (m, s, title, body, more) => page(title, `<p class="over"><a href="#/rituals">Rituals</a> ${s.kind ? KIND[s.kind].name : ''}</p><h1>${title}</h1>${s.kind && s.ask !== 'planets' ? soFar(m, s, question(s)) : ''}${body}`, more);
+const ask = (m, s, title, body, more) => page(title, `${head(`<p class="over"><a href="#/rituals">Rituals</a> ${s.kind ? KIND[s.kind].name : ''}</p><h1>${title}</h1>`)}${s.kind && s.ask !== 'planets' ? soFar(m, s, question(s)) : ''}${body}`, more);
 
 // Four temperaments, then the four people of that suit.
 function person(m, s, { title, intro, pick, taken = () => '', mine = false }) {
@@ -130,7 +130,7 @@ const picker = (m, s, { allow, taken: why, to, mark }) => {
 function situationList(m, s, list, to) {
   return `<ul class="situations">${list.map(x => {
     const c = m.byId[x.card], raw = `${x.card}${situations(m, x.card).indexOf(x) ? 'b' : ''}`, why = s.kind !== 'spirit' && ids(s).includes(x.card) ? 'Already in it' : s.out.includes(x.card) ? 'In your charm' : '';
-    const body = `<span>${esc(x.text)}</span><small>${esc(c.name)}, ${toneMark(m, c.id)}</small>`;
+    const body = `${peek(c.id)}<span>${esc(x.text)}<small>${esc(c.name)}, ${toneMark(m, c.id)}</small></span>`;
     return `<li>${why ? off(body, why, 'wide') : link(to(raw), body, { cls: 'wide', el: c.element })}</li>`;
   }).join('')}</ul>`;
 }
@@ -310,7 +310,7 @@ function whyBox(m, s, t, r) {
 // One part at a time, for doing it at a table.
 function guided(m, s, t, r) {
   const n = +s.at, last = r.phases.length + 1, p = r.phases[n - 1], title = p ? phaseOf(s, p)[0] : closing(s), laid = { ...r, lay: r.phases.slice(0, n).flatMap(x => x.lay) };
-  return page(title, `<p class="over"><a href="${next(s, {})}">${KIND[s.kind].name}</a> Part ${Math.min(n, last)} of ${last}</p><h1>${title}</h1>
+  return page(title, `${head(`<p class="over"><a href="${next(s, {})}">${KIND[s.kind].name}</a> Part ${Math.min(n, last)} of ${last}</p><h1>${title}</h1>`)}
     <div class="guided">${p ? spread_(m, s, t, laid, { fresh: p.lay.length ? p.lay : laid.lay, numbered: p.id === 'ring' }) + (s.why ? whyBox(m, s, t, laid) : '') : ''}
     ${p ? `${phase(m, s, t, r, p)}<p>${showWords(s)}</p>` : ending(m, s, r)}</div>
     <nav class="pair" aria-label="Parts">${n > 1 ? link(next(s, { at: n - 1 }), 'Back a part') : '<span></span>'}${p ? link(next(s, { at: n + 1 }), 'Next part', { cls: 'go' }) : link('#/rituals', 'Done', { cls: 'go' })}</nav>`);
@@ -325,14 +325,14 @@ function otherCard(m, s) {
 
 function result(m, s) {
   const r = build(m, spec(s)), t = table(m), k = KIND[s.kind];
-  if (!r.ok) return page('These cards can’t go together', `<p class="over"><a href="#/rituals">Rituals</a> ${k.name}</p><h1>These cards can’t go together</h1>${soFar(m, s)}
+  if (!r.ok) return page('These cards can’t go together', `${head(`<p class="over"><a href="#/rituals">Rituals</a> ${k.name}</p><h1>These cards can’t go together</h1>`)}${soFar(m, s)}
     <ul>${r.problems.filter(p => p.level === 'must').map(p => `<li>${esc(p.text)}${p.cards.length ? ` ${list(m, p.cards)}.` : ''}</li>`).join('')}</ul><p>Tap a choice above to change it.</p>`);
   if (s.at) return guided(m, s, t, r);
   const warn = warnings(m, s), care = s.steps.some(x => CARE.includes(x)), twice = s.kind === 'charm' ? echoes(m, ids(s)) : [], planetsOn = Object.keys(r.on), hand = s.planets && s.planets !== 'off';
   return page(k.name, `
-    <p class="over"><a href="#/rituals">Rituals</a></p>
+    ${head(`<p class="over"><a href="#/rituals">Rituals</a></p>
     <h1>${k.name}</h1>
-    ${s.kind === 'clear' ? '<p class="meaning">All four quarters are settled, one by one.</p>' : `<p class="meaning">${esc(wish(m, s))}</p>`}
+    <p class="meaning">${s.kind === 'clear' ? 'All four quarters are settled, one by one.' : esc(wish(m, s))}</p>`)}
     ${warn.map(w => `<p class="warn"><b>Worth knowing:</b> ${w.text}${w.to ? ` <a href="${w.to}">${w.label}</a>` : ''}</p>`).join('')}
     ${care ? '<p class="note">This goes alongside care, not instead of it.</p>' : ''}
     ${m.guest ? `<p class="warn made-for">This plan was made in ${m.system === 'tyson' ? 'Tyson’s set. You use the standard set.' : 'the standard set. You use Tyson’s set.'} <a href="${next(s, { set: '' })}">See it in yours</a></p>` : ''}
@@ -366,9 +366,9 @@ function home(m, s) {
     return blocked ? off(body, 'It needs all four Tens, and one is in your charm', 'wide') : link(next({ ...(SWAPS.includes(kind) ? s : { quiet: s.quiet, under: kind === 'spirit' ? [] : s.under }), kind, you, ...(kind === 'charm' && { solo: '' }) }, {}), body, { cls: 'wide' });
   });
   const kept = s.ask === 'kept' && s.out.length ? `Remembered: the ${list(m, s.out)} ${s.out.length > 1 ? 'are' : 'is'} out.` : '';
-  return page('Rituals', `<h1>Rituals</h1>
+  return page('Rituals', `${head(`<h1>Rituals</h1>
     ${kept ? `<p class="warn">${kept}</p>` : ''}
-    <p>Pick what you want and the app lays out the cards for it, by the rules of Donald Tyson’s Portable Magic, with a reason for each one. You need the cards on a table and nothing else.</p>
+    <p>Pick what you want and the app lays out the cards for it, by the rules of Donald Tyson’s Portable Magic, with a reason for each one. You need the cards on a table and nothing else.</p>`)}
     ${s.steps.length + s.people.length ? '<p class="hint">Your people and steps come along if you pick one of the first two.</p>' : ''}
     <div class="areas kinds">${kinds.join('')}</div>
     <h2>Before you start</h2>
@@ -380,8 +380,8 @@ function home(m, s) {
     <p>Every ritual has the same shape: an altar of four Aces with you on top, a ring of the twelve signs, and, except for clearing a space, a triangle that your wish goes out by. <a href="#/rituals/rules">The rules, written as a grammar</a></p>`, { say: kept });
 }
 
-const rulesPage = () => page('The rules of a ritual', `<p class="over"><a href="#/rituals">Rituals</a></p><h1>The rules of a ritual</h1>
-  <p>A ritual is a string of cards laid in order, and a small grammar says which strings are well formed. The app’s tests check every layout against this same text.</p>
+const rulesPage = () => page('The rules of a ritual', `${head(`<p class="over"><a href="#/rituals">Rituals</a></p><h1>The rules of a ritual</h1>
+  <p>A ritual is a string of cards laid in order, and a small grammar says which strings are well formed. The app’s tests check every layout against this same text.</p>`)}
   <pre class="grammar" tabindex="0">${esc(GRAMMAR)}</pre>
   <p>Read “=” as “is made of” and “|” as “or”. “?” means it can be left out, “+” one or more, “*” any number, and “{1,3}” one to three. Words in small letters are built from another line. Words in capitals are cards you lay down.</p>
   <p>No line leads back to itself, so the whole grammar unfolds into one regular expression.</p>
