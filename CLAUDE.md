@@ -34,8 +34,8 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - `app/views.js`: pages as HTML strings (pure functions)
 - `app/buttons.js`: card picker, sign grid and other button groups. They take their own addresses and limits, so the ritual pages reuse them
 - `app/grammar.js`: the grammar of a ritual, shown on the rules page and compiled for the tests
-- `app/rules.js`: the conditions on a ritual, and `build`, which turns choices into a layout (pure functions)
-- `app/ritual.js`: the ritual pages and their addresses. `app/layout.js`: where each card lies. `app/words.js`: what to say. `app/chart.js`: the signs of the planets on a date
+- `app/rules.js`: the conditions on a ritual, `build`, which turns choices into a layout, and `draft`, the layout so far while choices are missing (pure functions)
+- `app/ritual.js`: the ritual pages and their addresses. `app/layout.js`: where each card lies, and the drawing of the table, finished (`spread`) or in draft. `app/words.js`: what to say. `app/chart.js`: the signs of the planets on a date
 - `app/html.js`: small shared pieces of HTML, such as `head` (a heading on its sky, with the horizon), `peek` (a card's picture cut to a small window) and the pattern emblems
 - `app/phones.html`: pages side by side at phone size, for checking the look. Not part of the app or its offline copy
 - `fonts/`: Goudy Bookletter 1911 with its license (OFL). Digits use the next face in the stack
@@ -56,6 +56,7 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - Say "stage" and "theme" for the trump grid, never row and column, because it turns on a phone.
 - A ritual the *must* rules allow is never blocked. A difficult card gets a warning and a gentler offer, not a refusal.
 - The app stores the choice of set, the reader's own card and the cards marked as out in a charm, on the device. Nothing else, and a birth date never reaches an address.
+- Every question page of a ritual shows the table so far. Its cards and places come from `draft` and `positions`, never from the page.
 - Every layout the grammar allows can be reached by links alone.
 - Never rely on color alone.
 - Colors are named inks in `style.css`, for day and night. `test/look.test.js` checks that words can be read on each. Text on a flat ink uses `--line`, not `--ink`, because the flats stay light at night.

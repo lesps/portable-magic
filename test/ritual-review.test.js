@@ -79,8 +79,8 @@ test('5. the answers to a trouble come before the way out', () => {
   }
 });
 
-test('6. the captions on who is in it speak of the choice, never of the table', () => {
-  for (const h of ['#/ritual/happen/you=wands-queen', '#/ritual/charm/you=wands-queen', '#/ritual/happen/you=wands-queen/for=cups-king/with=cups-page/ask=who']) assert.doesNotMatch(text(at(ty, h)), /\blies\b|\bunder\b|\babove\b|on top/);
+test('6. the captions on who is in it speak of the choice, never of the table, which the picture above shows', () => {
+  for (const h of ['#/ritual/happen/you=wands-queen', '#/ritual/charm/you=wands-queen', '#/ritual/happen/you=wands-queen/for=cups-king/with=cups-page/ask=who']) assert.doesNotMatch(text(at(ty, h).split('class="question"')[1]), /\blies\b|\bunder\b|\babove\b|on top/);
 });
 
 test('7. Next walks through every card of a layout once', () => {

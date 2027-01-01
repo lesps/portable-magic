@@ -10,7 +10,7 @@ It is a static site with no framework, no dependencies and no build server. It i
 - **Trumps**: the Fool, then 21 cards in three stages of seven that share seven themes, with a second sort by Hebrew letter.
 - **Numbers**: four elements across, one to ten down, each card marked favorable, mixed or difficult.
 - **Browse**: every planet, sign, element and number as a button, the court cards, and situations such as "Mend a quarrel" that lead to a card.
-- **Rituals**: pick a kind of ritual, who is in it and what you want, all by tapping. The app lays out the cards with a reason for each, then gives the steps in order. It covers making something happen, making a charm, clearing a space, calling a card's spirit and reaching out to someone.
+- **Rituals**: pick a kind of ritual, who is in it and what you want, all by tapping. A drawing of the table fills in with each choice. The app then lays out the cards with a reason for each and gives the steps in order. It covers making something happen, making a charm, clearing a space, calling a card's spirit and reaching out to someone.
 - **Card pages** give the meaning, the harder side, the parts, a "Together" line on how the parts make the meaning, and the same card in the other suits.
 - **Pattern pages** open in plain words, then give the rule, the older tradition, when it was joined to the tarot, and the sources.
 - **Pictures**: Pamela Colman Smith's drawing on every card page, with a description in words for screen readers. Tap to enlarge.

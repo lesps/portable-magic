@@ -126,6 +126,19 @@ export function build(m, s) {
   return { ok: true, problems, quarter: q, phases, lay, on, choices, keep, gather: lay.map(l => l.card).reverse().filter(c => !keep.includes(c)) };
 }
 
+// The table so far, while the choices are still being made. It asks `build` for the whole ritual with stand-ins for what is missing, then takes the stand-ins out again.
+// `up` marks a card that is settled and lies face up. The others are empty places. `open` is a place that waits for a choice.
+export function draft(m, s) {
+  const t = table(m), { you, under = [], people = [], steps = [], sky = {} } = s, kind = s.kind === 'charm' ? 'happen' : s.kind, used = [you, ...under, ...people];
+  const [me, them] = m.cards.filter(c => c.group === 'court' && !used.includes(c.id)).map(c => c.id), aimed = kind === 'reach' || (kind && kind !== 'clear' && steps.length + people.length > 0);
+  const r = build(m, { ...s, planets: s.planets || 'matched', kind: aimed ? kind : 'clear', you: you || me, under: [...new Set(under)], people: kind === 'reach' && !people.length ? [them] : aimed ? people : [], steps: aimed ? steps : [],
+    about: s.about || (steps.length ? m.byId[steps[0]].suit : ''), sky: kind === 'reach' ? Object.fromEntries(t.planets.map(p => [p, sky[p] ?? t.east])) : undefined });
+  if (!r.ok) return null;
+  const lay = r.lay.filter(l => (l.role !== 'ten' || kind === 'clear') && !(l.role === 'planet' && kind === 'reach' && !sky[l.planet])), lit = new Set(lay.filter(l => l.role === 'planet').map(l => l.place));
+  const settled = { altar: Boolean(you), you: Boolean(you), moved: Boolean(you), door: steps.length + people.length > 0, person: people.length > 0, ten: false };
+  return { lay: lay.map(l => ({ ...l, up: l.role === 'ring' ? lit.has(l.place) : settled[l.role] ?? true, open: (l.card === me && !you) || (l.card === them && kind === 'reach' && !people.length) })), quarter: aimed ? r.quarter : undefined, on: r.on };
+}
+
 // Planets that come up more than once, counting the planet of each card's ten degrees and the planet of its number.
 export function echoes(m, steps) {
   const seen = {};

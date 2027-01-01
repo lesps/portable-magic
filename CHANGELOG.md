@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 - 2027-01-01
+
+- The ritual takes shape as you choose. Every question page opens with the table: empty places with their signs at first, then your card among the Aces, the triangle swinging to the side of your wish, each step in it, and each planet on its sign. A line under it says what just happened
+- Undoing a choice takes its cards off the table, and tapping a card of yours on the table changes that choice
+- The table is drawn as a wheel, with the element of each side on its label. On the finished page and part by part, cards are laid one after another
+- The Rituals page shows the shape of each ritual as a small drawing
+- Once an area is open its situations show right below, each with its card
+- Your choices, as chips, come after the question instead of before it
+
 ## 0.9.0 - 2027-01-01
 
 - A new look, in the printing inks of the 1909 drawings. Each section has its own sky, and a card's page takes the sky of its drawing

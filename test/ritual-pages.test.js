@@ -189,7 +189,7 @@ test('reaching out takes a birth date, keeps only the signs, and asks when the d
   assert.doesNotMatch(sure + unsure, /1970|2000/);
   let h = unsure, asked = 0;
   assert.match(h, /maybe=[^/]*Sun-Pisces-Aries/);
-  while (/^Where was/.test(render(gd, h).title)) { h = links(at(gd, h)).filter(l => l.includes('sky=')).at(-1); asked += 1; }
+  while (/^Where was/.test(render(gd, h).title)) { h = links(at(gd, h)).filter(l => l.includes('sky=') && !l.includes('/ask=')).at(-1); asked += 1; }
   assert.ok(asked >= 1 && asked < 7);
   assert.equal(at(gd, h).match(/class="laid"/g).length, 28);
   h = tap(gd, tap(gd, start, /ask=sky$/), /sky=/);

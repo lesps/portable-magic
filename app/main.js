@@ -13,9 +13,16 @@ const setYou = id => { you = m.byId[id]?.group === 'court' ? id : ''; m.you = yo
 const setOut = list => { m.out = out = outOf(m, list.join('.')); store.set(OUT, out.join('.')); };
 const say = text => { $('say').textContent = text; };
 
+// Cards that were not on the table a moment ago are laid one after another.
+const laid = () => [...view.querySelectorAll('.spread .laid')];
+function deal(had) {
+  laid().filter(c => !had.has(c.dataset.key)).forEach((c, i) => { c.classList.add('new'); c.style.setProperty('--i', i); });
+}
+
 function show() {
-  const page = render(m, here());
+  const page = render(m, here()), had = view.querySelector('.spread') && new Set(laid().map(c => c.dataset.key));
   view.innerHTML = page.html;
+  if (had) deal(had);
   document.title = page.title === 'Tarot by Pattern' ? page.title : `${page.title} · Tarot by Pattern`;
   document.body.dataset.section = page.section ?? '';
   document.body.dataset.sky = page.sky ?? '';
@@ -39,17 +46,18 @@ history.scrollRestoration = 'manual';
 addEventListener('scroll', () => { places[entry] = scrollY; }, { passive: true });
 addEventListener('pagehide', () => { try { sessionStorage.setItem('places', JSON.stringify(places)); } catch { /* private mode */ } });
 
-// Where the browser can, the picture that was tapped grows into the card's page, and on the way back it shrinks into its place.
+// Where the browser can, the picture that was tapped grows into the card's page or flies to its place on the table. On the way back from a card it shrinks into the list.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let tapped;
 const cardIn = hash => hash.match(/^#\/card\/([\w-]+)$/)?.[1], thumb = id => view.querySelector(`img[src="cards/small/${id}.webp"]`);
 function move(update) {
   if (!document.startViewTransition || still.matches || document.hidden || document.activeElement === box) return update();
   const from = cardIn(last), to = cardIn(here()), name = (el, v) => { if (el) el.style.viewTransitionName = v; };
-  const old = tapped?.isConnected && to ? tapped : from && !to ? view.querySelector('.face') : null;
+  const id = tapped?.src.match(/([\w-]+)\.webp$/)?.[1], table = id && here().startsWith('#/ritual/');
+  const old = tapped?.isConnected && (to || table) ? tapped : from && !to ? view.querySelector('.face') : null;
   let fresh;
   name(old, 'card');
-  const t = document.startViewTransition(() => { update(); fresh = old && (to ? view.querySelector('.face') : thumb(from)); name(fresh, 'card'); });
+  const t = document.startViewTransition(() => { update(); fresh = old && (to ? view.querySelector('.face') : table ? laid().find(c => c.dataset.key === id) : thumb(from)); fresh?.classList.remove('new'); name(fresh, 'card'); });
   t.ready.catch(() => { /* skipped: the page has changed all the same */ });
   t.finished.finally(() => name(fresh, ''));
   tapped = null;
@@ -64,7 +72,8 @@ function enter(first) {
   const typed = here().match(/^#\/search\/(.*)$/);
   try { box.value = typed ? decodeURIComponent(typed[1]) : ''; } catch { box.value = ''; }
   const page = show();
-  scrollTo(0, seen ? places[seen] ?? 0 : 0);
+  const near = page.near && view.querySelector(page.near); // the answers, when a question has been opened further
+  scrollTo(0, seen ? places[seen] ?? 0 : near ? near.getBoundingClientRect().top + scrollY - 8 : 0);
   if (!seen) clearOfBox();
   if (first === true || document.activeElement === box) return;
   const back = seen && [...view.querySelectorAll('a')].find(a => a.hash === from);
