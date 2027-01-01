@@ -1,5 +1,5 @@
-// The cards on the table, as tappable pictures. Measured in card widths, as in the diagrams of Portable Magic (170, 178, 193). The quarter you face is at the top.
-import { esc, cap, symbol } from './html.js';
+// The cards on the table, as tappable symbols. Measured in card widths, as in the diagrams of Portable Magic (170, 178, 193). The quarter you face is at the top.
+import { esc, cap, symbol, token } from './html.js';
 
 const H = 823 / 480, RING = 2.66, OUT = 4.42, DOOR = 5.1, EDGE = 3.95, TIP = 2.42;
 const COMPASS = { north: 0, east: 90, south: 180, west: 270 };
@@ -44,7 +44,7 @@ export function spread(m, t, r, { chosen = '', to, label, fresh = r.lay, numbere
   const place = ([x, y]) => `left:${pct(x + reach[270], wide)}%;top:${pct(y + reach[0], tall)}%`, element = d => Object.keys(m.elements).find(e => m.elements[e].direction === d);
   const sign = l => (l.role === 'ten' ? '10' : l.role === 'ring' ? symbol('sign', l.place) : l.role === 'altar' || l.role === 'door' ? symbol('element', l.role === 'altar' ? m.byId[l.card].element : m.byId[l.card].value) : l.role === 'person' ? 'Them' : 'You');
   const card = (l, i) => {
-    const where = `style="${place(at[i].xy)};--turn:${at[i].angle}deg"`, img = `<img src="cards/small/${l.card}.webp" width="160" height="274" alt="">`, go = to(l.card, l);
+    const where = `style="${place(at[i].xy)};--turn:${at[i].angle}deg"`, img = token(m.byId[l.card]), go = to(l.card, l);
     if (draft && !l.up) return `<span class="slot${l.open ? ' open' : ''}" ${where}><span>${sign(l)}</span></span>`;
     if (draft) return go ? `<a class="laid" href="${go}" tabindex="-1" data-key="${l.card}" ${where}>${img}</a>` : `<span class="laid" data-key="${l.card}" ${where}>${img}</span>`;
     return `<a class="laid${fresh.includes(l) ? '' : ' before'}" href="${go}" data-replace data-key="${l.card}"${l.card === chosen ? ' aria-current="true"' : ''} ${where} aria-label="${esc(m.byId[l.card].name)}">${img}${numbered && l.role === 'ring' ? `<b>${1 + r.lay.filter(x => x.role === 'ring').indexOf(l)}</b>` : ''}</a>`;

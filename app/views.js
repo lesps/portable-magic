@@ -1,5 +1,5 @@
 import { search, withPart, partInfo, reason, roman } from './model.js';
-import { esc, enc, cap, NUMBER, PLURAL, RANKS, symbol, partHref, cardHref, head, land, emblem, glyph, dots, peek } from './html.js';
+import { esc, enc, cap, NUMBER, PLURAL, RANKS, symbol, partHref, cardHref, head, land, emblem, glyph, dots, stamp } from './html.js';
 import { cardPicker, signGrid, planetButtons, elementButtons, numberButtons, areaButtons, siblings, AREAS } from './buttons.js';
 import { rituals, ritual } from './ritual.js';
 
@@ -15,14 +15,13 @@ const LETTERS = { mother: 'three Mother letters, the ones that carry elements', 
 const cardLink = (c, cls = '') => `<a class="${cls}" href="${cardHref(c.id)}">${esc(c.name)}</a>`;
 const partLink = (kind, value, label = value, sign = true) => `<a href="${partHref(kind, value)}">${sign ? symbol(kind, value) : ''}${esc(label)}</a>`;
 const patternLink = (m, id, label = m.patterns.find(p => p.id === id).name) => `<a href="#/pattern/${id}">${esc(label)}</a>`;
-const turn = (c, cls) => `<a class="${cls}" href="${cardHref(c.id)}">${peek(c.id)}<span>${esc(c.name)}</span></a>`;
+const turn = (c, cls) => `<a class="${cls}" href="${cardHref(c.id)}">${stamp(c)}<span>${esc(c.name)}</span></a>`;
 const partName = (m, kind, value) => (kind === 'sephirah' ? `${NUMBER[m.tables.sephirah[value].number]}, ${value}` : value);
 const mark = c => (c.tone ? `<span class="tone ${c.tone}"><span aria-hidden="true">${TONE[c.tone][0]}</span> ${TONE[c.tone][1]}</span>` : '');
 const elementOf = c => c.element ?? (c.kind === 'element' ? c.value : '');
 const dates = p => `<span class="dates">Tradition: ${esc(p.layers.base)}. Joined to tarot: ${esc(p.layers.link)}.</span>`;
 
-const small = (c, cls = '') => `<img class="${cls}" src="cards/small/${c.id}.webp" width="160" height="274" alt="" loading="lazy">`;
-const row = (c, why = '') => `<li><a class="row" data-element="${elementOf(c)}" href="${cardHref(c.id)}">${small(c)}<span class="row-name">${esc(c.name)}${why ? ` <span class="why">${esc(why)}</span>` : ''}</span><span class="row-words">${esc(c.keywords.join(', '))}</span></a></li>`;
+const row = (c, why = '') => `<li><a class="row" data-element="${elementOf(c)}" href="${cardHref(c.id)}">${stamp(c)}<span class="row-name">${esc(c.name)}${why ? ` <span class="why">${esc(why)}</span>` : ''}</span><span class="row-words">${esc(c.keywords.join(', '))}</span></a></li>`;
 const list = (cards, why = () => '') => `<ul class="rows">${cards.map(c => row(c, why(c))).join('')}</ul>`;
 
 // The other set, for the six trumps and two directions that differ.
@@ -66,7 +65,7 @@ function pick(m, choice) {
   const say = suit ? `${cap(suit)}. Now tap a number or a person.` : rank ? `${PLURAL[rank] ?? `${cap(rank)}s`}. Now tap a suit.` : 'Tap a suit and a number, in either order.';
   return { title: choice ? `Which card? ${suit ? cap(suit) : PLURAL[rank] ?? `${cap(rank)}s`}` : 'Tarot by Pattern', section: 'cards', focus: choice && '.picker [aria-current]', say: choice && say, html: `
     ${head(`<h1>Which card?</h1>
-    <a class="btn trumps" href="#/trumps"><span><b>Trumps</b><small>the major arcana</small></span><span class="fan">${['star', 'strength', 'sun', 'fool'].map(id => peek(id)).join('')}</span></a>
+    <a class="btn trumps" href="#/trumps"><span><b>Trumps</b><small>the major arcana</small></span><span class="fan">${['star', 'strength', 'sun', 'fool'].map(id => stamp(m.byId[id])).join('')}</span></a>
     <p class="hint">${say}</p>
     ${cardPicker(m, { suit, rank })}`, { cls: 'table' })}
     <h2>The eight patterns</h2>
@@ -78,7 +77,7 @@ function topic(m, suit) {
   const el = Object.keys(m.elements).find(e => m.elements[e].suit === suit);
   if (!el) return missing();
   const own = m.situations.filter(s => m.byId[s.card].suit === suit);
-  const block = (h, xs) => `<h2>${h}</h2><ul class="situations">${xs.map(s => `<li><a class="btn wide" data-element="${el}" href="${cardHref(s.card)}">${peek(s.card)}<span>${esc(s.text)}<small>${esc(m.byId[s.card].name)}</small></span></a></li>`).join('')}</ul>`;
+  const block = (h, xs) => `<h2>${h}</h2><ul class="situations">${xs.map(s => `<li><a class="btn wide" data-element="${el}" href="${cardHref(s.card)}">${stamp(m.byId[s.card])}<span>${esc(s.text)}<small>${esc(m.byId[s.card].name)}</small></span></a></li>`).join('')}</ul>`;
   return { title: AREAS[suit], section: 'browse', html: `
     ${head(`<p class="over"><a href="#/browse">Browse</a></p>
     <h1>${esc(AREAS[suit])}</h1>
@@ -114,13 +113,13 @@ function trumps(m) {
   const j = m.patterns.find(p => p.id === 'journey');
   const cell = c => {
     const note = c.printed !== c.number ? `printed as ${roman(c.printed)}` : c.other && m.system === 'tyson' ? `${called(c.value)} here, ${called(c.other.value)} in most decks` : '';
-    return `<a class="cell" style="--r:${c.journey.row};--c:${c.journey.column}" href="${cardHref(c.id)}">${peek(c.id)}<span class="num">${roman(c.number)}</span><span class="cell-name">${shy(esc(c.name.replace(/^The /, '')))}</span>${note ? `<span class="cell-note">${note}</span>` : ''}</a>`;
+    return `<a class="cell" style="--r:${c.journey.row};--c:${c.journey.column}" href="${cardHref(c.id)}">${stamp(c)}<span class="num">${roman(c.number)}</span><span class="cell-name">${shy(esc(c.name.replace(/^The /, '')))}</span>${note ? `<span class="cell-note">${note}</span>` : ''}</a>`;
   };
   const all = m.cards.filter(c => c.group === 'trump');
   return { title: 'The trumps', section: 'trumps', html: `
     ${head(`<h1>The trumps</h1>
     <p>These are the major arcana. The Fool walks through the other 21 cards in three stages of seven. Cards that share a theme answer one another.</p>
-    <a class="fool" href="#/card/fool">${small(m.byId.fool)}<span><span class="num">0</span> <span class="cell-name">The Fool</span><span class="fool-note">outside the grid, passing through all of it</span></span></a>`, { cls: 'walk' })}
+    <a class="fool" href="#/card/fool">${stamp(m.byId.fool)}<span><span class="num">0</span> <span class="cell-name">The Fool</span><span class="fool-note">outside the grid, passing through all of it</span></span></a>`, { cls: 'walk' })}
     <div class="journey">
       ${j.rows.map((r, i) => `<p class="stage" style="--r:${i + 1}"><b>${esc(r.name)}</b><span>${esc(r.gloss)}</span></p>`).join('')}
       ${j.columns.map((c, i) => `<p class="theme" style="--c:${i + 1}"><b>${esc(c.name)}</b><span>${esc(c.gloss)}</span></p>`).join('')}
@@ -137,7 +136,7 @@ const elementHeads = m => `<thead><tr>${Object.entries(m.elements).map(([el, e])
 function numbers(m) {
   const els = Object.keys(m.elements), find = (el, n) => m.cards.find(c => c.element === el && c.number === n && c.suit);
   const cell = c => `<td class="cell ${c.tone ?? 'seed'}"><a href="${cardHref(c.id)}" aria-label="${esc(c.name)}, ${c.tone ? `${esc(c.title)}, ${TONE[c.tone][1].toLowerCase()}` : 'the seed of the suit'}">
-    <span class="cell-mark" aria-hidden="true">${c.tone ? TONE[c.tone][0] : '●'}</span><span class="cell-name">${shy(esc(c.title ?? c.keywords[0]))}</span></a></td>`;
+    <span class="cell-mark" aria-hidden="true">${c.tone ? TONE[c.tone][0] : '●'}</span>${stamp(c)}<span class="cell-name">${shy(esc(c.title ?? c.keywords[0]))}</span></a></td>`;
   return { title: 'The number cards', section: 'numbers', html: `
     ${head('<h1>The number cards</h1><p>Each row is a number and each column is an element. Tap a card to see its third part, a planet in a sign.</p>', { el: 'Water' })}
     <ul class="key">
@@ -159,12 +158,12 @@ function numbers(m) {
 function courts(m) {
   const ranks = RANKS.toReversed();
   return { title: 'The court cards', section: 'browse', html: `
-    ${head('<h1>The court cards</h1><p>Each court card is one element acting through another. The rank gives the first and the suit gives the second.</p>', { el: 'Fire' })}
+    ${head('<h1>The court cards</h1><p>Each court card is one element acting through another. The rank gives the first and the suit gives the second. In the symbols a king sits before a tall throne, a queen wears a veil, a knight is his horse, and a page has no crown.</p>', { el: 'Fire' })}
     <table class="courts">
       ${elementHeads(m)}
       ${ranks.map(r => `<tbody><tr><th scope="rowgroup" colspan="4"><b>${cap(r)}</b> ${Object.entries(m.elements).find(([, e]) => e.rank === r)[0].toLowerCase()}, acting through each suit</th></tr><tr>${Object.values(m.elements).map(e => {
         const c = m.byId[`${e.suit}-${r}`];
-        return `<td class="cell"><a href="${cardHref(c.id)}" aria-label="${esc(c.name)}, ${esc(c.keywords[0])}, ${esc(c.pair)}">${peek(c.id, 'face-on')}<span class="cell-name">${shy(esc(c.keywords[0]))}</span><span class="cell-sub">${esc(c.pair)}</span></a></td>`;
+        return `<td class="cell"><a href="${cardHref(c.id)}" aria-label="${esc(c.name)}, ${esc(c.keywords[0])}, ${esc(c.pair)}">${stamp(c)}<span class="cell-name">${shy(esc(c.keywords[0]))}</span><span class="cell-sub">${esc(c.pair)}</span></a></td>`;
       }).join('')}</tr></tbody>`).join('')}
     </table>
     <p class="note">${esc(m.byId['wands-king'].variants[0])}</p>
@@ -198,10 +197,10 @@ const gridOf = c => ({ trump: ['#/trumps', 'See it in the trump grid'], court: [
 const sectionOf = c => ({ trump: 'trumps', court: 'browse' }[c.group] ?? 'numbers');
 
 function alike(m, c) {
-  if (c.suit) return siblings(Object.values(m.elements).map(e => m.byId[`${e.suit}-${c.rank ?? c.number}`]), c.id, c.rank ? `${cap(c.rank)}s` : PLURAL[c.number], x => `${peek(x.id)}<span>${cap(x.suit)}</span>`);
+  if (c.suit) return siblings(Object.values(m.elements).map(e => m.byId[`${e.suit}-${c.rank ?? c.number}`]), c.id, c.rank ? `${cap(c.rank)}s` : PLURAL[c.number], x => `${stamp(x)}<span>${cap(x.suit)}</span>`);
   if (!c.journey) return '';
   const theme = m.patterns.find(p => p.id === 'journey').columns[c.journey.column - 1].name;
-  return siblings(m.cards.filter(x => x.id !== c.id && x.journey?.column === c.journey.column), c.id, `Also about ${theme}`, x => `${peek(x.id)}<span>${esc(x.name)}</span>`);
+  return siblings(m.cards.filter(x => x.id !== c.id && x.journey?.column === c.journey.column), c.id, `Also about ${theme}`, x => `${stamp(x)}<span>${esc(x.name)}</span>`);
 }
 
 function card(m, id) {
@@ -215,13 +214,14 @@ function card(m, id) {
     : `<a class="btn" href="#/ritual/happen${m.you && !m.out?.includes(m.you) ? `/you=${m.you}` : ''}/steps=${c.id}/ask=steps">Use this in a ritual</a>`;
   return { title: c.name, section: sectionOf(c), sky: c.sky, html: `
     <div class="head card"><button class="face" type="button" data-prev="${prev.id}" data-next="${next.id}"><img src="cards/${c.id}.webp" width="480" height="823" alt="${esc(cap(c.scene))}."><span class="sr">Enlarge the picture</span></button>
-      <div><p class="over">${sub}</p>
+      <div><p class="over">${stamp(c)}<span>${sub}</span></p>
       <h1>${shy(esc(c.name))}</h1>
       <p class="keywords">${esc(c.keywords.join(', '))}</p>${mark(c)}</div>
       ${land(c.element ?? m.signs[c.value]?.element ?? (c.kind === 'element' ? c.value : undefined))}</div>
     <article data-element="${elementOf(c)}">
       <p class="meaning">${esc(c.meaning)}</p>
       <p class="shadow"><b>Harder side:</b> ${esc(c.shadow)}</p>
+      <p class="its-symbol"><b>Its symbol:</b> ${esc(c.symbol)}.</p>
       ${c.other ? `<p class="differs">${esc(difference(m, c))} <a href="#/settings">Settings</a></p>` : ''}
       ${c.picture ? `<p class="in-picture"><b>In the picture:</b> ${esc(c.picture.shows)}. Readers who go by it say ${esc(c.picture.read)}.</p>` : ''}
       <div class="to-grid"><a class="btn" href="${grid}">${label}</a>${ritual}</div>
@@ -315,6 +315,8 @@ function about(m) {
     <h2>The pictures</h2>
     <p>Pamela Colman Smith drew them for the deck that William Rider &amp; Son published in London in 1909, and they are in the public domain.</p>
     <p>The scans come from the <a href="${SCANS}" rel="noopener">TarotCards</a> collection on GitHub. They are cleaned scans of the 1909 or 1910 printing, originally from Wikimedia Commons, as that collection states. We checked all 78 by eye and found nothing that contradicts it, but we haven’t traced the scans back ourselves.</p>
+    <h2>The symbols</h2>
+    <p>Where a drawing would be too small to read, the app shows a symbol made for it. Each keeps the one or two things its drawing is known by, on the same color of sky. A number card has as many wands, cups, swords or coins as its number. Every card’s page shows the symbol and the drawing together, and says what the symbol is.</p>
     <h2>Privacy</h2>
     <p>The app has no account and no tracking. It remembers three things, on your device only: which set you use, your own card for rituals if you pick one, and the cards you say are in a charm. Settings can clear the last two. A ritual’s choices live in its address and nowhere else. A birth date is used once, on your device, to work out seven signs. The address gets the signs and not the date.</p>` };
 }

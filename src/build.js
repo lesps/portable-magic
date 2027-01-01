@@ -31,6 +31,7 @@ const lines = f => readFileSync(here(f), 'utf8').trim().split('\n').map(l => l.s
 const pictures = Object.fromEntries(lines('pictures.txt').map(([id, t]) => [id, t.split(', so they read ')]));
 // The sky of each drawing, by eye: the main color behind its figures.
 const skies = Object.fromEntries(readFileSync(here('skies.txt'), 'utf8').trim().split('\n').flatMap(l => { const [sky, ids] = l.split(': '); return ids.split(' ').map(id => [id, sky]); }));
+const symbols = Object.fromEntries(lines('symbols.txt'));
 const together = Object.fromEntries(lines('together.txt'));
 // Each situation leads to a number card, and `words` helps search find it.
 const situations = readFileSync(here('intents.txt'), 'utf8').split('# Troubles').flatMap((half, i) => half.split('\n').filter(l => l.includes('|') && /^\w+-\d/.test(l)).flatMap(l => {
@@ -54,11 +55,11 @@ const COURT_NOTE = 'Matched by rank, as in Portable Magic. Others match by pictu
 const cards = deck().map(c => {
   const name = c.name ?? `${c.rank ? cap(c.rank) : WORDS[c.number]} of ${cap(c.suit)}`;
   const variants = [...(VARIANTS[c.id] ? [VARIANTS[c.id].note] : []), ...(['king', 'knight'].includes(c.rank) ? [COURT_NOTE] : [])];
-  return { ...c, name, ...(titles[c.id] && { title: titles[c.id], tone: toneOf(c) }), ...text[c.id], scene: scenes[c.id], sky: skies[c.id], ...(pictures[c.id] && { picture: { shows: pictures[c.id][0], read: pictures[c.id][1] } }), together: together[c.id], parts: parts(c), ...(variants.length && { variants }), ...(together[`${c.id}@tyson`] && { togetherTyson: together[`${c.id}@tyson`] }) };
+  return { ...c, name, ...(titles[c.id] && { title: titles[c.id], tone: toneOf(c) }), ...text[c.id], scene: scenes[c.id], sky: skies[c.id], symbol: symbols[c.id], ...(pictures[c.id] && { picture: { shows: pictures[c.id][0], read: pictures[c.id][1] } }), together: together[c.id], parts: parts(c), ...(variants.length && { variants }), ...(together[`${c.id}@tyson`] && { togetherTyson: together[`${c.id}@tyson`] }) };
 });
 const data = { version: 1, system: 'golden-dawn', patterns: GROUPS, elements: ELEMENTS, signs: SIGN_INFO, planets: PLANETS, sephiroth: SEPHIROTH, cards, situations, topics, sources: SOURCES };
 
-const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'app/buttons.js', 'app/html.js', 'app/ritual.js', 'app/layout.js', 'app/rules.js', 'app/grammar.js', 'app/words.js', 'app/chart.js', 'data/tarot.json', 'fonts/goudy-bookletter-1911.woff2', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHED = ['index.html', 'style.css', 'manifest.webmanifest', 'app/main.js', 'app/model.js', 'app/views.js', 'app/buttons.js', 'app/html.js', 'app/symbols.js', 'app/ritual.js', 'app/layout.js', 'app/rules.js', 'app/grammar.js', 'app/words.js', 'app/chart.js', 'data/tarot.json', 'fonts/goudy-bookletter-1911.woff2', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 // The cache name is a hash of the cached files, so any change reaches installed copies and an unchanged build stays put.
 // The pictures have their own cache, filled as cards are viewed, so an app update doesn't throw them away.

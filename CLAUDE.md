@@ -24,8 +24,9 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - `src/pictures.txt`: how readers of the Rider-Waite pictures differ
 - `src/scenes.txt`: what each picture shows, used as its alt text
 - `src/skies.txt`: the sky of each drawing, one of six colors
+- `src/symbols.txt`: what each symbol shows, in words, for the card's page
 - `src/scans.txt`: the source title of each scan
-- `cards/`: one WebP per card id, 480 by 823, and `cards/small/`, 160 by 274, for lists. Both are cached as viewed and not in the first offline download
+- `cards/`: one WebP per card id, 480 by 823, and `cards/small/`, 160 by 274, for the few places with room for a drawing beside words (choosing a person, the reason on a ritual table). Both are cached as viewed and not in the first offline download
 - `src/groups.js`: the eight patterns, their history and sources
 - `src/tone.js`: favorable, mixed or difficult
 - `src/departures.js`: where the app departs from *Portable Magic* on purpose
@@ -36,7 +37,8 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - `app/grammar.js`: the grammar of a ritual, shown on the rules page and compiled for the tests
 - `app/rules.js`: the conditions on a ritual, `build`, which turns choices into a layout, and `draft`, the layout so far while choices are missing (pure functions)
 - `app/ritual.js`: the ritual pages and their addresses. `app/layout.js`: where each card lies, and the drawing of the table, finished (`spread`) or in draft. `app/words.js`: what to say. `app/chart.js`: the signs of the planets on a date
-- `app/html.js`: small shared pieces of HTML, such as `head` (a heading on its sky, with the horizon), `peek` (a card's picture cut to a small window) and the pattern emblems
+- `app/symbols.js`: the 78 symbols, drawn in code, and their inks
+- `app/html.js`: small shared pieces of HTML, such as `head` (a heading on its sky, with the horizon), `stamp` (a card's symbol), `token` (a symbol as a small card for the ritual table) and the pattern emblems
 - `app/phones.html`: pages side by side at phone size, for checking the look. Not part of the app or its offline copy
 - `fonts/`: Goudy Bookletter 1911 with its license (OFL). Digits use the next face in the stack
 - `app/main.js`: the only file that touches the page
@@ -58,6 +60,8 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - The app stores the choice of set, the reader's own card and the cards marked as out in a charm, on the device. Nothing else, and a birth date never reaches an address.
 - Every question page of a ritual shows the table so far. Its cards and places come from `draft` and `positions`, never from the page.
 - Every layout the grammar allows can be reached by links alone.
+- Below about 60 pixels wide, show the symbol (`stamp`), not the drawing. Its name stands beside it or labels the link, and the symbol itself is hidden from screen readers.
+- A symbol shows its suit as many times as its number, and holds no number or letter. Look at a new one at 30 pixels, without its name, beside its neighbors.
 - Never rely on color alone.
 - Colors are named inks in `style.css`, for day and night. `test/look.test.js` checks that words can be read on each. Text on a flat ink uses `--line`, not `--ink`, because the flats stay light at night.
 - Every page starts with `head(...)`, which holds its `h1`.

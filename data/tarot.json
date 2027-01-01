@@ -509,6 +509,7 @@
    "shadow": "Carelessness, or refusing to learn from the last fall.",
    "scene": "a young traveler in a flowered tunic steps toward a cliff edge with a white rose, a small bundle and a white dog",
    "sky": "yellow",
+   "symbol": "A bundle on a stick, a white rose and a little dog at the cliff’s edge",
    "together": "Air is thought and breath, and Aleph is where the alphabet starts. The Fool has nothing behind him yet, so any direction is open.",
    "parts": [
     {
@@ -552,6 +553,7 @@
    "shadow": "Cleverness used to impress or mislead.",
    "scene": "a robed man raises a wand and points to the ground behind a table that holds a cup, a coin, a sword and a staff",
    "sky": "yellow",
+   "symbol": "The sign of infinity over a table with a wand, a cup and a coin",
    "together": "Mercury communicates and trades. Here power is skill with words and tools.",
    "parts": [
     {
@@ -596,6 +598,7 @@
    "shadow": "Moodiness, or fantasy taken for knowledge.",
    "scene": "a veiled woman sits between a black pillar and a gray one, with a scroll in her lap and a crescent moon at her feet",
    "sky": "blue",
+   "symbol": "A black pillar and a white one, with a veiled figure and the moon between them",
    "together": "The Moon rules dreams and slow growth. This is hidden knowledge, kept until it is ready to be said.",
    "parts": [
     {
@@ -629,6 +632,7 @@
    "shadow": "Smothering, or comfort that turns into inertia.",
    "scene": "a crowned woman rests on cushions in a wheat field, with a heart-shaped shield marked with the sign of Venus",
    "sky": "yellow",
+   "symbol": "A heart with the sign of Venus, in wheat, under a crown of stars",
    "together": "Venus gives affection and nurture. What is loved grows in cycles, season by season.",
    "parts": [
     {
@@ -661,6 +665,7 @@
    "shadow": "Control for its own sake.",
    "scene": "a bearded king in armor sits on a stone throne carved with rams’ heads",
    "sky": "red",
+   "symbol": "A ram’s head with a crown, from the carving on his throne",
    "together": "Aries starts and asserts. Someone sets the order of things and stands behind it.",
    "parts": [
     {
@@ -696,6 +701,7 @@
    "shadow": "Obedience without understanding.",
    "scene": "a crowned priest raises his hand in blessing before two kneeling figures, with crossed keys at his feet",
    "sky": "grey",
+   "symbol": "A triple crown over two crossed keys",
    "together": "Taurus holds on and builds. A faith lasts because someone hands it down.",
    "parts": [
     {
@@ -728,6 +734,7 @@
    "shadow": "Wanting both paths and committing to neither.",
    "scene": "a naked woman and man stand under a red-winged angel, with a fruit tree and a tree of flames behind them",
    "sky": "yellow",
+   "symbol": "A red-winged angel over two people, a fruit tree and a tree of flames",
    "together": "Gemini splits and compares. Choosing between two things is part of becoming who you are.",
    "parts": [
     {
@@ -771,6 +778,7 @@
    "shadow": "Winning the race while losing the reason for it.",
    "scene": "an armored driver stands in a chariot under a starry canopy, behind a black sphinx and a white one",
    "sky": "yellow",
+   "symbol": "A black sphinx and a white one under a canopy of stars",
    "together": "Cancer shelters what belongs together. Opposed forces travel inside one shell, and that is their wholeness.",
    "parts": [
     {
@@ -804,6 +812,7 @@
    "shadow": "Self-doubt, or a temper mistaken for strength.",
    "scene": "a woman in white gently holds the jaws of a red lion, with the sign of infinity above her head",
    "sky": "yellow",
+   "symbol": "A red lion under the sign of infinity",
    "together": "Leo leads and shines. Real power can be gentle, because it has nothing to prove.",
    "parts": [
     {
@@ -840,6 +849,7 @@
    "shadow": "Isolation that has stopped being useful.",
    "scene": "an old man in a gray cloak stands on a snowy peak with a lantern and a staff",
    "sky": "slate",
+   "symbol": "A lantern with a star in it, beside a staff on a snowy peak",
    "together": "Virgo sorts and refines. The Hermit goes alone to look for hidden knowledge.",
    "parts": [
     {
@@ -884,6 +894,7 @@
    "shadow": "Expecting a good run to last.",
    "scene": "a lettered wheel turns in the clouds with a sphinx on top, a snake and a red figure at its sides, and four winged creatures in the corners",
    "sky": "blue",
+   "symbol": "A wheel with a sphinx on top",
    "together": "Jupiter brings expansion and fortune. Luck runs in cycles, so it has to be met in time.",
    "parts": [
     {
@@ -917,6 +928,7 @@
    "shadow": "Coldness, or a verdict reached before the evidence.",
    "scene": "a crowned figure in red sits between two pillars with a raised sword and a pair of scales",
    "sky": "yellow",
+   "symbol": "A raised sword with the two pans of a scale",
    "together": "Libra weighs. Order is kept when every cause meets its effect.",
    "parts": [
     {
@@ -952,6 +964,7 @@
    "shadow": "Martyrdom, or a delay with no purpose.",
    "scene": "a man hangs calmly by one foot from a wooden beam, with a glow around his head",
    "sky": "grey",
+   "symbol": "A man upside down on a beam, one leg crossed, his head in a glow",
    "together": "Water reflects and gives way. It takes faith to let go before you can see what comes of it.",
    "parts": [
     {
@@ -984,6 +997,7 @@
    "shadow": "Clinging to a form that has already emptied.",
    "scene": "a skeleton in black armor rides a white horse past a fallen king, a bishop, a woman and a child",
    "sky": "grey",
+   "symbol": "A skull beside a black flag with a white rose",
    "together": "Scorpio is intensity and letting go. One form ends, because becoming something else needs the room.",
    "parts": [
     {
@@ -1027,6 +1041,7 @@
    "shadow": "Compromise that pleases nobody, or impatience with slow work.",
    "scene": "a red-winged angel pours water between two cups, with one foot in a pool",
    "sky": "grey",
+   "symbol": "Water poured from one cup to another, between the sun and a pool",
    "together": "Sagittarius aims at something far off. Two unlike things are mixed into a wholeness that serves one aim.",
    "parts": [
     {
@@ -1060,6 +1075,7 @@
    "shadow": "Denying the appetite, which gives it more room.",
    "scene": "a horned, winged figure crouches above a man and a woman who are loosely chained",
    "sky": "black",
+   "symbol": "A horned face with bat’s wings, over a loose chain",
    "together": "Capricorn is ambition and structure. The power belongs to what you want, and it gives the orders.",
    "parts": [
     {
@@ -1093,6 +1109,7 @@
    "shadow": "Propping up what is already falling.",
    "scene": "lightning knocks the crown from a burning tower and two people fall",
    "sky": "black",
+   "symbol": "A burning tower in the dark, struck by lightning, with its crown knocked off",
    "together": "Mars is force. This is hidden knowledge that breaks in and doesn’t ask.",
    "parts": [
     {
@@ -1126,6 +1143,7 @@
    "shadow": "Wishing in place of doing.",
    "scene": "a naked woman pours water onto the land and into a pool under one large star and seven small ones",
    "sky": "blue",
+   "symbol": "One great star with seven small ones, over water",
    "together": "Aquarius is detached and thinks of the whole group. After the upheaval, the cycles start up again.",
    "parts": [
     {
@@ -1161,6 +1179,7 @@
    "shadow": "Mistaking the fear for the fact.",
    "scene": "a dog and a wolf howl at the moon between two towers while a crayfish climbs out of a pool",
    "sky": "blue",
+   "symbol": "A moon with a face between two towers, and a crayfish below",
    "together": "Pisces dissolves and longs. The order of things drops out of sight, so the path is hard to read.",
    "parts": [
     {
@@ -1204,6 +1223,7 @@
    "shadow": "Glare: optimism that will not look at a problem.",
    "scene": "a naked child rides a white horse in front of sunflowers under a large sun with a face",
    "sky": "yellow",
+   "symbol": "A sun with a face over a row of sunflowers",
    "together": "The Sun is wholeness and vitality. What faith waited for is now seen directly.",
    "parts": [
     {
@@ -1237,6 +1257,7 @@
    "shadow": "Harsh self-judgment, or pretending not to hear.",
    "scene": "an angel blows a trumpet and people rise from their coffins with open arms",
    "sky": "blue",
+   "symbol": "An angel’s trumpet with a white flag and a red cross",
    "together": "Fire is will. Becoming someone new starts with a call, and with the will to answer it.",
    "parts": [
     {
@@ -1269,6 +1290,7 @@
    "shadow": "Stopping just short, or being weighed down by duty.",
    "scene": "a dancer with two wands floats inside a green wreath, with a face or animal head in each corner",
    "sky": "blue",
+   "symbol": "A dancer with two wands inside a green wreath",
    "together": "Saturn is discipline and limits. The limits were kept, and they give the work its wholeness.",
    "parts": [
     {
@@ -1299,6 +1321,7 @@
    "shadow": "Heat with no direction.",
    "scene": "a hand reaches out of a cloud and holds up a sprouting staff",
    "sky": "grey",
+   "symbol": "A hand from a cloud, holding one staff",
    "together": "One is the source, and fire is will. This is will before it has chosen anything.",
    "parts": [
     {
@@ -1332,6 +1355,7 @@
    "shadow": "Emotion poured out with nothing kept back.",
    "scene": "a hand reaches out of a cloud with an overflowing cup, and a dove comes down to it",
    "sky": "grey",
+   "symbol": "A hand from a cloud with one overflowing cup, and a dove above",
    "together": "One is the source, and water is feeling. This is love before it has found someone to love.",
    "parts": [
     {
@@ -1365,6 +1389,7 @@
    "shadow": "Being right in a way that wounds.",
    "scene": "a hand reaches out of a cloud and holds up a sword with a crown on its point",
    "sky": "grey",
+   "symbol": "A hand from a cloud, holding one sword through a crown",
    "together": "One is the source, and air is thought. This is a clear idea before anyone argues with it.",
    "parts": [
     {
@@ -1398,6 +1423,7 @@
    "shadow": "Counting the harvest before planting.",
    "scene": "a hand reaches out of a cloud and holds a large coin over a garden",
    "sky": "grey",
+   "symbol": "An open hand from a cloud, with one coin",
    "together": "One is the source, and earth is what you can hold. This is a solid beginning that hasn’t grown yet.",
    "parts": [
     {
@@ -1441,6 +1467,7 @@
    "shadow": "Dominating because you can.",
    "scene": "a man on a castle wall holds a small globe and looks out to sea, between two staffs",
    "sky": "grey",
+   "symbol": "A man with a globe between two staffs",
    "together": "Mars pushes and Aries starts. Fire at its first impulse takes command.",
    "parts": [
     {
@@ -1496,6 +1523,7 @@
    "shadow": "Resting on the title and neglecting the work.",
    "scene": "a man seen from behind stands among three staffs and looks out over the water",
    "sky": "yellow",
+   "symbol": "A man seen from behind, among three staffs by the water",
    "picture": {
     "shows": "a man watching ships leave",
     "read": "foresight and enterprise"
@@ -1555,6 +1583,7 @@
    "shadow": "A deal that papers over an old dispute.",
    "scene": "a garland hangs between four staffs while two people raise bouquets in front of a castle",
    "sky": "yellow",
+   "symbol": "Four staffs joined by a garland, with a red roof behind",
    "picture": {
     "shows": "a garland and a welcome",
     "read": "homecoming and celebration"
@@ -1614,6 +1643,7 @@
    "shadow": "Fighting because fighting has become the habit.",
    "scene": "five youths swing their staffs at one another",
    "sky": "blue",
+   "symbol": "Five staffs thrown across one another",
    "together": "Saturn restricts the pride of Leo, and Five cuts back. Fire that can’t shine starts a fight.",
    "parts": [
     {
@@ -1669,6 +1699,7 @@
    "shadow": "Needing the applause more than the win.",
    "scene": "a rider crowned with laurel carries a wreathed staff past people on foot",
    "sky": "blue",
+   "symbol": "One staff with a wreath, raised above five others",
    "together": "Jupiter brings fortune to Leo’s wish to lead, and Six puts it in balance. The will wins and is seen to win.",
    "parts": [
     {
@@ -1724,6 +1755,7 @@
    "shadow": "Defending a position out of stubbornness.",
    "scene": "a man on high ground fends off six staffs with his own",
    "sky": "blue",
+   "symbol": "One staff held against six from below",
    "together": "Mars contests and Leo leads from the front. Seven wants the win before it can count the odds, so nerve decides.",
    "parts": [
     {
@@ -1779,6 +1811,7 @@
    "shadow": "Haste that burns out before landing.",
    "scene": "eight staffs fly side by side across an open sky",
    "sky": "blue",
+   "symbol": "Eight staffs flying side by side",
    "together": "Mercury carries messages and Sagittarius aims far. Fire on the move becomes speed.",
    "parts": [
     {
@@ -1834,6 +1867,7 @@
    "shadow": "Rigidity: holding firm after the need has passed.",
    "scene": "a man with a bandaged head leans on his staff in front of eight others",
    "sky": "blue",
+   "symbol": "A man with a bandaged head and his staff, in front of eight others",
    "picture": {
     "shows": "a bandaged man on guard",
     "read": "weariness and wariness"
@@ -1893,6 +1927,7 @@
    "shadow": "Revenge dressed up as strength.",
    "scene": "a man bends under a bundle of ten staffs on his way to a town",
    "sky": "blue",
+   "symbol": "A man bent over the ten staffs he carries",
    "picture": {
     "shows": "a man bent under a load",
     "read": "burden and overwork"
@@ -1952,6 +1987,7 @@
    "shadow": "Mistaking intensity for agreement.",
    "scene": "a woman and a man exchange cups under a winged lion’s head",
    "sky": "blue",
+   "symbol": "Two cups under a winged lion’s head",
    "together": "Venus brings affection and Cancer makes a home for it. Water at its first impulse is love between two people.",
    "parts": [
     {
@@ -2007,6 +2043,7 @@
    "shadow": "Excess, or company used to avoid a quiet truth.",
    "scene": "three women raise their cups together in a dance among fruit",
    "sky": "blue",
+   "symbol": "Three cups raised together",
    "together": "Mercury gets people talking and Cancer opens the door. Three gives feeling a form that can be shared.",
    "parts": [
     {
@@ -2062,6 +2099,7 @@
    "shadow": "Comfort that slowly goes flat.",
    "scene": "a man sits under a tree with folded arms while a hand from a cloud offers him a fourth cup",
    "sky": "blue",
+   "symbol": "A cup from a cloud, offered above three others by a tree",
    "picture": {
     "shows": "a youth ignoring an offered cup",
     "read": "boredom and withdrawal"
@@ -2121,6 +2159,7 @@
    "shadow": "Making a home in the regret.",
    "scene": "a figure in a black cloak looks down at three spilled cups, with two still standing behind",
    "sky": "grey",
+   "symbol": "A black cloak between three spilled cups and two standing ones",
    "together": "Mars fights inside the intensity of Scorpio, and Five cuts back. In water, the loss falls on love and friendship.",
    "parts": [
     {
@@ -2176,6 +2215,7 @@
    "shadow": "Taking the good stretch for granted.",
    "scene": "a child hands a cup of flowers to a smaller child in the yard of an old house",
    "sky": "blue",
+   "symbol": "Six cups, each with a white flower",
    "picture": {
     "shows": "children sharing flowers",
     "read": "memory and childhood"
@@ -2235,6 +2275,7 @@
    "shadow": "Living in the version that never gets tested.",
    "scene": "a dark figure faces seven cups in the clouds, each filled with a different vision",
    "sky": "blue",
+   "symbol": "A dark figure before seven cups in the clouds, each with a different thing in it",
    "together": "Venus wants harmony and Scorpio wants everything. In Seven, desire outruns judgment, so the prize isn’t real.",
    "parts": [
     {
@@ -2290,6 +2331,7 @@
    "shadow": "Throwing away a victory each time the feeling fades.",
    "scene": "a figure in red walks away from eight stacked cups under the moon",
    "sky": "slate",
+   "symbol": "Eight stacked cups with a gap, and someone in red leaving under the moon",
    "picture": {
     "shows": "a figure walking away at night",
     "read": "a search for something deeper"
@@ -2349,6 +2391,7 @@
    "shadow": "Smugness, or pleasure that needs an audience.",
    "scene": "a contented man sits with folded arms in front of a curved row of nine cups",
    "sky": "yellow",
+   "symbol": "A man with folded arms under a row of nine cups",
    "together": "Jupiter is generous and Pisces longs for something. Nine gathers the feeling until the wish is granted.",
    "parts": [
     {
@@ -2404,6 +2447,7 @@
    "shadow": "Fearing any change to it.",
    "scene": "a couple raise their arms to a rainbow of ten cups while two children dance beside them",
    "sky": "blue",
+   "symbol": "Ten cups over a rainbow, and two people with raised arms",
    "picture": {
     "shows": "a family under a rainbow",
     "read": "home and belonging"
@@ -2463,6 +2507,7 @@
    "shadow": "Peace kept by refusing to look.",
    "scene": "a blindfolded woman sits by the sea with two swords crossed over her chest",
    "sky": "slate",
+   "symbol": "A blindfolded woman with two crossed swords, under the moon",
    "together": "Libra weighs both sides and the Moon lets the quarrel ebb. Air at its first impulse finds a truce.",
    "parts": [
     {
@@ -2518,6 +2563,7 @@
    "shadow": "Going back over the wound to keep it open.",
    "scene": "three swords pierce a red heart in front of rain clouds",
    "sky": "grey",
+   "symbol": "Three swords through a heart",
    "together": "Saturn restricts, Libra weighs what is shared, and air knows it plainly. What was joined comes apart.",
    "parts": [
     {
@@ -2573,6 +2619,7 @@
    "shadow": "Withdrawal that outlasts the need for it.",
    "scene": "the figure of a knight lies on a tomb with hands together in prayer, under three hanging swords",
    "sky": "grey",
+   "symbol": "A knight on a tomb, three swords above him and one below",
    "together": "Jupiter is generous and Libra seeks balance. Four makes the calm solid, so the mind can rest.",
    "parts": [
     {
@@ -2628,6 +2675,7 @@
    "shadow": "Losing the person as well as the argument.",
    "scene": "a man gathers up swords and looks back at two people who are walking away",
    "sky": "blue",
+   "symbol": "Three swords held, two on the ground, and two people walking away",
    "together": "Venus wants harmony, but Aquarius stays detached, and Five cuts back. In air, what is lost is the argument.",
    "parts": [
     {
@@ -2683,6 +2731,7 @@
    "shadow": "Taking the same trouble along.",
    "scene": "a man poles a boat that carries two huddled passengers and six upright swords",
    "sky": "grey",
+   "symbol": "A boat that carries six swords",
    "together": "Mercury rules thought and travel, and Aquarius holds to a principle. Six balances them, so clear thinking gets through.",
    "parts": [
     {
@@ -2738,6 +2787,7 @@
    "shadow": "Quitting early and calling it strategy.",
    "scene": "a man tiptoes away from a camp with five swords in his arms and leaves two behind",
    "sky": "yellow",
+   "symbol": "Five swords carried off from a tent, and two left behind",
    "picture": {
     "shows": "a man slipping off with stolen swords",
     "read": "deceit and cunning"
@@ -2797,6 +2847,7 @@
    "shadow": "Using helplessness as an excuse.",
    "scene": "a bound and blindfolded woman stands among eight upright swords",
    "sky": "grey",
+   "symbol": "A bound and blindfolded woman among eight swords",
    "together": "Jupiter expands whatever it touches, and Gemini splits it into small pieces. Eight narrows the mind until details fence it in.",
    "parts": [
     {
@@ -2852,6 +2903,7 @@
    "shadow": "Passing the cruelty along.",
    "scene": "a person sits up in bed with their face in their hands, under nine swords on a black wall",
    "sky": "black",
+   "symbol": "Someone sitting up in bed, under nine swords in the dark",
    "together": "Mars attacks and Gemini keeps talking. Nine gathers the thoughts, and they turn against the thinker.",
    "parts": [
     {
@@ -2907,6 +2959,7 @@
    "shadow": "Dramatizing the fall.",
    "scene": "a man lies face down by the water with ten swords in his back",
    "sky": "black",
+   "symbol": "Ten swords standing in a fallen man, under a black sky",
    "together": "Gemini splits what the Sun would hold together. Ten leaves air nowhere further to go, and the plan breaks up.",
    "parts": [
     {
@@ -2962,6 +3015,7 @@
    "shadow": "Being busy in place of choosing.",
    "scene": "a man in a tall hat juggles two coins joined by a loop, with ships on the waves behind him",
    "sky": "blue",
+   "symbol": "Two coins in a loop, over the waves",
    "picture": {
     "shows": "a man juggling two coins",
     "read": "balancing demands"
@@ -3021,6 +3075,7 @@
    "shadow": "Work done only for show.",
    "scene": "a craftsman on a bench talks with two people who hold a plan, under a carved arch with three coins",
    "sky": "black",
+   "symbol": "Three coins carved in a church arch",
    "picture": {
     "shows": "a craftsman at work in a church",
     "read": "teamwork and skill"
@@ -3080,6 +3135,7 @@
    "shadow": "Gripping so hard that nothing new can enter.",
    "scene": "a crowned man clutches one coin, with another on his head and one under each foot",
    "sky": "grey",
+   "symbol": "A crowned man holding on to four coins, with head, hands and feet",
    "picture": {
     "shows": "a man clutching his coins",
     "read": "possessiveness"
@@ -3139,6 +3195,7 @@
    "shadow": "Letting worry take the place of a plan.",
    "scene": "two poor people walk through the snow past a lit church window",
    "sky": "black",
+   "symbol": "A church window with five coins, in the snow",
    "together": "Mercury unsettles what Taurus wants to hold, and Five cuts back. In earth, that means money and work.",
    "parts": [
     {
@@ -3194,6 +3251,7 @@
    "shadow": "Measuring everything by the ledger.",
    "scene": "a merchant with a pair of scales gives coins to two kneeling people",
    "sky": "grey",
+   "symbol": "Six coins around a pair of scales",
    "picture": {
     "shows": "a merchant giving to beggars",
     "read": "charity and exchange"
@@ -3253,6 +3311,7 @@
    "shadow": "Pouring in more because of what is already spent.",
    "scene": "a young man leans on his hoe and looks at the coins growing on a vine",
    "sky": "grey",
+   "symbol": "Seven coins on a vine, and a hoe",
    "picture": {
     "shows": "a gardener studying his vine",
     "read": "patience"
@@ -3312,6 +3371,7 @@
    "shadow": "Saving pennies and missing the whole.",
    "scene": "a craftsman carves a coin at his bench, with a row of finished ones beside him",
    "sky": "grey",
+   "symbol": "One coin under the hammer, one below the bench and six on the post",
    "picture": {
     "shows": "a craftsman carving coin after coin",
     "read": "practice and mastery"
@@ -3371,6 +3431,7 @@
    "shadow": "Letting what you own decide where you go.",
    "scene": "a woman in a flowered robe stands in a vineyard with a hooded falcon on her hand",
    "sky": "yellow",
+   "symbol": "A hooded falcon over nine coins in the vines",
    "picture": {
     "shows": "a woman at ease in her garden",
     "read": "self-reliance"
@@ -3430,6 +3491,7 @@
    "shadow": "Treating people as part of the estate.",
    "scene": "an old man sits with two dogs under an archway while a couple and a child stand nearby",
    "sky": "blue",
+   "symbol": "Ten coins under an arch, set out as the tree of life",
    "together": "Mercury trades and Virgo keeps good accounts. Ten completes what earth can give, and that is wealth.",
    "parts": [
     {
@@ -3492,6 +3554,7 @@
    "shadow": "Cruel or intolerant when opposed.",
    "scene": "a king in red and green sits on a throne with a sprouting staff, and a small lizard by his feet",
    "sky": "blue",
+   "symbol": "A king with a staff",
    "together": "Fire acts through fire: will with nothing to slow it. It starts fast and burns out fast.",
    "parts": [
     {
@@ -3545,6 +3608,7 @@
    "shadow": "Stubborn, and slow to forgive defiance.",
    "scene": "a queen sits facing forward with a staff and a sunflower, and a black cat at her feet",
    "sky": "blue",
+   "symbol": "A queen with a staff and a sunflower",
    "together": "Water acts through fire: feeling gives the will patience, so the warmth lasts.",
    "parts": [
     {
@@ -3595,6 +3659,7 @@
    "shadow": "Boastful, and gone before the dull part.",
    "scene": "an armored knight with a red plume rides a rearing horse and carries a staff",
    "sky": "blue",
+   "symbol": "A knight’s chestnut horse and a staff",
    "together": "Air acts through fire: ideas feed the flame, so this person loves a cause and an argument.",
    "parts": [
     {
@@ -3638,6 +3703,7 @@
    "shadow": "Dramatic and shallow, with no staying power.",
    "scene": "a youth in a feathered hat stands in a desert and looks up at a tall staff",
    "sky": "blue",
+   "symbol": "A page in a feathered hat with a staff",
    "together": "Earth acts through fire: the body throws itself behind the will and holds nothing back.",
    "parts": [
     {
@@ -3688,6 +3754,7 @@
    "shadow": "Untruthful, self-indulgent or indifferent.",
    "scene": "a king sits on a stone throne in the middle of the sea with a cup and a scepter",
    "sky": "grey",
+   "symbol": "A king with a cup, his throne in the sea",
    "together": "Fire acts through water: quick enthusiasm in a world of feeling. It comes easily and cools easily.",
    "parts": [
     {
@@ -3741,6 +3808,7 @@
    "shadow": "Swayed by poor advice or the wrong company.",
    "scene": "a queen sits at the edge of the water and studies an ornate covered cup",
    "sky": "blue",
+   "symbol": "A queen with a covered cup",
    "together": "Water acts through water: feeling reflects feeling, like a still pool.",
    "parts": [
     {
@@ -3791,6 +3859,7 @@
    "shadow": "Ruthless, with little conscience about how.",
    "scene": "a knight with a winged helmet rides a calm horse and holds out a cup",
    "sky": "blue",
+   "symbol": "A knight’s gray horse and a cup",
    "together": "Air acts through water: thought works under the surface of feeling, so the passion is planned and kept quiet.",
    "parts": [
     {
@@ -3834,6 +3903,7 @@
    "shadow": "Lost in daydream, or leaning too hard on others.",
    "scene": "a youth in a blue hat and flowered tunic looks at a fish that rises from a cup",
    "sky": "grey",
+   "symbol": "A page with a fish in a cup",
    "together": "Earth acts through water: feeling has ground under it, so the kindness can be relied on.",
    "parts": [
     {
@@ -3887,6 +3957,7 @@
    "shadow": "Energy spent on futile efforts, then indecision.",
    "scene": "a king in a blue robe sits facing forward with a raised sword",
    "sky": "blue",
+   "symbol": "A king with a raised sword",
    "together": "Fire acts through air: will drives the mind, so it moves quickly and sometimes too soon.",
    "parts": [
     {
@@ -3940,6 +4011,7 @@
    "shadow": "Sly and unfeeling, with charm used to deceive.",
    "scene": "a queen sits in profile with an upright sword and holds out her other hand",
    "sky": "blue",
+   "symbol": "A queen with an upright sword, her other hand held out",
    "together": "Water acts through air: reflection steadies thought, so this person sees clearly and judges fairly.",
    "parts": [
     {
@@ -3990,6 +4062,7 @@
    "shadow": "Following fads, or arguing for its own sake.",
    "scene": "an armored knight charges on a white horse with a raised sword",
    "sky": "blue",
+   "symbol": "A knight’s white horse and a raised sword",
    "together": "Air acts through air: thought feeds on thought, so there are always more ideas than conclusions.",
    "parts": [
     {
@@ -4033,6 +4106,7 @@
    "shadow": "Unfocused or underhanded when the task gets too big.",
    "scene": "a youth stands on rough ground with a raised sword under a windy sky",
    "sky": "blue",
+   "symbol": "A page with a sword, hair blowing in the wind",
    "together": "Earth acts through air: thought is put to practical use, so ideas become firm decisions.",
    "parts": [
     {
@@ -4083,6 +4157,7 @@
    "shadow": "Petty, and resentful of what others achieve.",
    "scene": "a king in a robe covered with grapes sits on a throne carved with bulls’ heads and rests a hand on a coin",
    "sky": "yellow",
+   "symbol": "A king with a coin, on a throne with two bulls’ heads",
    "together": "Fire acts through earth: will moves heavy ground. It is slow to start and hard to stop.",
    "parts": [
     {
@@ -4136,6 +4211,7 @@
    "shadow": "Overindulgence, or serving others past good sense.",
    "scene": "a queen sits in a garden and looks down at the coin in her lap",
    "sky": "yellow",
+   "symbol": "A queen with a coin, under an arch of roses",
    "together": "Water acts through earth: feeling goes into practical care, so everything nearby grows.",
    "parts": [
     {
@@ -4186,6 +4262,7 @@
    "shadow": "Unfeeling, and scornful of anything not practical.",
    "scene": "an armored knight sits on a standing black horse and holds a coin",
    "sky": "yellow",
+   "symbol": "A knight’s black horse and a coin",
    "together": "Air acts through earth: thought is applied to work, so the job is planned and then done properly.",
    "parts": [
     {
@@ -4229,6 +4306,7 @@
    "shadow": "Wasteful, or carried to excess.",
    "scene": "a youth in a green tunic stands in a field and holds up a coin",
    "sky": "yellow",
+   "symbol": "A page in a red hood, looking at a coin",
    "together": "Earth acts through earth: solid ground on solid ground. It is steady and quietly strong.",
    "parts": [
     {
