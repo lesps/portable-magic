@@ -3,7 +3,7 @@ import { esc, cap, symbol, cardHref, head, land, stamp, picture, RANKS } from '.
 import { cardPicker, signGrid, planetButtons, areaButtons, link, off, AREAS } from './buttons.js';
 import { RULES, table, build, draft, check, placements, angles, score, aspect, isHard, echoes, tens } from './rules.js';
 import { GRAMMAR } from './grammar.js';
-import { WORDS } from './words.js';
+import { BOOKS, LINES, WORDS } from './words.js';
 import { spread, mini } from './layout.js';
 import { chart } from './chart.js';
 import { systemFor } from './model.js';
@@ -296,7 +296,7 @@ const PHASE = {
 const phaseOf = (s, p) => PHASE[p.id === 'send' && ['spirit', 'reach'].includes(s.kind) ? s.kind : p.id];
 
 function phase(m, s, t, r, p) {
-  const words = (key, cards) => WORDS[key].replace('{card}', s.steps.length ? m.byId[ids(s)[0]].name : '').replace('{names}', cards.map(id => m.byId[id].name).join('. ')).replace('{quarter}', cap(t.quarter[key.split('.')[1]] ?? ' ')).replace('{wish}', wish(m, s));
+  const words = (key, cards) => WORDS[key].replace('{card}', s.steps.length ? m.byId[ids(s)[0]].name : '').replace('{names}', cards.map(id => m.byId[id].name).join('. ')).replace('{quarter}', t.quarter[key.split('.')[1]] ?? '').replace('{wish}', wish(m, s));
   const touch = x => `<li>Touch ${x.cards.length > 1 ? `each of the ${['', '', 'two', 'three', 'four', 'five', 'six', 'seven'][x.cards.length] ?? 'twelve'} in turn` : x.cards[0] === s.you ? 'your card' : theCard(m, x.cards[0])}${s.quiet ? '.' : ` <q>${esc(words(x.say, x.cards))}</q>`}</li>`;
   return `<p>${phaseOf(s, p)[1](m, s, t, p.lay, r)}</p>${p.touches.length ? `<p class="cue">${s.quiet ? 'Now touch these in order.' : 'Now touch these in order and say the words, aloud or in your mind.'}</p>` : ''}<ul class="touches">${p.touches.map(touch).join('')}</ul>`;
 }
@@ -320,7 +320,7 @@ const ending = (m, s, r) => (s.kind === 'spirit' ? `<p>Say in your mind what you
   : `<p>${s.kind === 'clear' ? 'Let each quarter go quiet before you move on.' : 'Then let the wish go and think of something else.'} Gather the cards, the last one laid first, and shuffle them back.</p>`);
 
 const closing = s => ({ spirit: 'Asking, and gathering up', reach: 'Being together, and gathering up' }[s.kind] ?? 'Gathering up');
-const showWords = s => `<a href="${here(s, { quiet: s.quiet ? '' : '1' })}" data-replace data-key="quiet">${s.quiet ? 'Show the words' : 'Hide the words'}</a>`;
+const showWords = s => `<a href="${here(s, { quiet: s.quiet ? '' : '1' })}" data-replace data-key="quiet">${s.quiet ? 'Show the words' : 'Hide the words'}</a>${s.quiet ? '' : ' <a href="#/rituals/words">Where the words come from</a>'}`;
 const spread_ = (m, s, t, r, more) => spread(m, t, r, { chosen: s.why, to: id => here(s, { why: id === s.why ? '' : id }), label: 'The cards on the table. Tap one to see why it is there.', ...more });
 function whyBox(m, s, t, r) {
   const i = r.lay.findIndex(x => x.card === s.why), l = r.lay[i], go = (x, label, key) => (x ? `<a href="${here(s, { why: x.card })}" data-replace data-key="${key}">${label}</a>` : '<span></span>');
@@ -376,7 +376,7 @@ function result(m, s) {
     <h2>How to do it</h2>
     <p>${showWords(s)}</p>
     <ol class="parts">${r.phases.map(p => `<li><h3>${phaseOf(s, p)[0]}</h3>${phase(m, s, t, r, p)}${p.id === 'send' && ['happen', 'charm'].includes(s.kind) ? `<p><a href="${here(s, { stay: s.stay ? '' : '1' })}" data-replace data-key="stay">${s.stay ? 'Let it go completely' : 'Stay connected to it instead'}</a></p>` : ''}</li>`).join('')}<li><h3>${closing(s)}</h3>${ending(m, s, r)}</li></ol>
-    <p class="note">The words are this app’s own. The book says no power lies in the exact words (page 123), so use yours if you like. <a href="#/rituals/rules">The rules behind this</a></p>`);
+    <p class="note">The words are old lines put into modern English, not the book’s. The book says no power lies in the exact words (page 123), so use yours if you like. <a href="#/rituals/rules">The rules behind this</a></p>`);
 }
 
 // A finished ritual of each kind, only for the small drawing of its shape.
@@ -412,10 +412,25 @@ const rulesPage = () => page('The rules of a ritual', `${head(`<p class="over"><
   <p>It can count cards but not compare them. These rules do that. ∀ is “for every”, ∃ “there is”, → “if, then”, ∧ “and”, ∨ “or”, ¬ “not”. The steps are s₁ to sₖ, in order.</p>
   <ul class="reasons">${RULES.map(r => `<li>${esc(r.text)}<span><b>${cap(r.level)}</b>, page${/\D/.test(r.page) ? 's' : ''} ${r.page}</span><code>${esc(r.formal)}</code></li>`).join('')}</ul>
   <p>“Must” stops the ritual. “Should” is advice: the app follows it for you, and when you choose otherwise it says what the book thinks and carries on.</p>
-  <p class="note">The wording is this app’s own, and so is the way it ranks the places for the planets. The page numbers are those of Portable Magic (Llewellyn, 2006).</p>`);
+  <p class="note">The wording of the rules is this app’s own, and so is the way it ranks the places for the planets. The page numbers are those of Portable Magic (Llewellyn, 2006).</p>`);
+
+const SAID = { altar: 'The altar', ring: 'The ring', triangle: 'The triangle', send: 'The wish', spirit: 'The call to a card’s spirit', reach: 'Reaching out to someone', clear: 'Clearing a space' };
+function wordsPage(m) {
+  const t = table(m), from = part => Object.entries(LINES).filter(([key, l]) => l.old && key.startsWith(`${part}.`)).filter(([, l], i, all) => all.findIndex(([, x]) => x.old === l.old) === i); // the four Tens share one old line
+  const shown = ([key, l]) => `<li><q>${l.say.replace('{quarter}', t.quarter[key.split('.')[1]]).replace('{card}', 'card')}</q><span>“${esc(l.old)}” ${BOOKS[l.book].short}, ${BOOKS[l.book].year}, ${l.at}.</span>${l.loose ? `<span><b>Adapted freely</b>: ${l.loose}</span>` : ''}</li>`;
+  return page('Where the words come from', `${head(`<p class="over"><a href="#/rituals">Rituals</a></p><h1>Where the words come from</h1>
+  <p>The lines to say are old ones, put into modern English for this app. Each is shown here above the line it comes from.</p>`)}
+  <p>They leave out the names of God and the threats that old books make to spirits. Most weren’t written for cards. Some come from prayers and calls to spirits, and others from books that describe the world. Matching them to the touches is this app’s own work.</p>
+  <p>None of them is from Portable Magic, which has lines of its own. The names of the cards and your wish are said plainly and have no old source.</p>
+  ${Object.entries(SAID).map(([part, title]) => `<h2>${title}</h2><ul class="reasons said">${from(part).map(shown).join('')}</ul>`).join('')}
+  <h2>The sources</h2>
+  <ul class="reasons">${Object.values(BOOKS).toSorted((a, b) => a.year - b.year).map(b => `<li>${b.title}, ${b.year}<span>${cap(b.by)}.</span></li>`).join('')}</ul>
+  <p class="note">The old lines were copied from online transcriptions of these editions, most in their own spelling. The Bible lines are in the spelling later printings settled on.</p>`);
+}
 
 export function rituals(m, ...parts) {
   if (parts[0] === 'rules') return rulesPage();
+  if (parts[0] === 'words') return wordsPage(m);
   const s = read(m, '', parts);
   return ['you', 'out'].includes(s.ask) ? SCREENS[s.ask](m, s) : home(m, s);
 }

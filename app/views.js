@@ -305,7 +305,8 @@ function about(m) {
     <h2>Old and new</h2>
     <p>Many of the traditions are ancient. Joining them to the tarot was mostly the work of the 18th, 19th and 20th centuries, and each pattern gives both dates.</p>
     <h2>This app’s own wording</h2>
-    <p>These parts are newly written and are not part of any tradition: the card meanings, the “Together” lines, the theme names in the trump grid, the marks for favorable and difficult, the situations under Browse, the everyday words that search understands, and the lines to say in a ritual.</p>
+    <p>These parts are newly written and are not part of any tradition: the card meanings, the “Together” lines, the theme names in the trump grid, the marks for favorable and difficult, the situations under Browse, and the everyday words that search understands.</p>
+    <p>The lines to say in a ritual are old ones put into modern English. <a href="#/rituals/words">Each one and its source</a></p>
     <h2>Rituals</h2>
     <p>The ritual pages follow the method of Portable Magic. The app explains how each layout is worked out and takes no side on whether magic works. A ritual about health goes alongside care, not instead of it.</p>
     <p>The app allows any layout the rules allow. Where a choice goes against the book’s advice, such as a difficult card on a person, it says so and offers a gentler way. The app differs from the book in three places: it ranks the places for the planets, it doesn’t repeat the book’s ideas for changing someone’s mind without their knowing, and it stops at three steps, where the book says both three and more.</p>
