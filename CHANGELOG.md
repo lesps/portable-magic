@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0 - 2027-01-01
+
+- A symbol for each of the 78 cards, drawn for this app, wherever the 1909 drawing was too small to read: the card picker, the trump, number and court grids, lists, situations, next and previous, and the ritual table
+- A number card's symbol has exactly as many wands, cups, swords or coins as its number. Kings sit before a throne, queens wear a veil, knights are their horses and pages have no crown
+- On the ritual table each card also carries a small sign: its number, the element of an Ace, or the planet, sign or element a trump stands for in the set being shown
+- A card's page shows its symbol beside the drawing and says what the symbol is
+- Tapping a card on a finished ritual table shows its drawing with the reason. Choosing a person shows the drawing and the symbol together
+- Symbols work offline from the first visit, unlike the drawings
+
 ## 0.10.3 - 2027-01-01
 
 - On a card's page the favorable or difficult mark no longer touches the keywords above it

@@ -1,5 +1,5 @@
 // The ritual pages. Every choice lives in the address, one question to a screen, so Back undoes one tap.
-import { esc, cap, symbol, cardHref, head, land, peek, RANKS } from './html.js';
+import { esc, cap, symbol, cardHref, head, land, stamp, picture, RANKS } from './html.js';
 import { cardPicker, signGrid, planetButtons, areaButtons, link, off, AREAS } from './buttons.js';
 import { RULES, table, build, draft, check, placements, angles, score, aspect, isHard, echoes, tens } from './rules.js';
 import { GRAMMAR } from './grammar.js';
@@ -70,7 +70,6 @@ export function wish(m, s) {
 }
 
 const page = (title, html, more = {}) => ({ title, section: 'rituals', html, ...more });
-const small = id => `<img src="cards/small/${id}.webp" width="160" height="274" alt="" loading="lazy">`;
 
 const SWAPS = ['happen', 'charm']; // these two are made of the same cards, so choices carry over
 function soFar(m, s, on = '') {
@@ -110,7 +109,7 @@ function person(m, s, { title, intro, pick, taken = () => '', mine = false }) {
   return ask(m, s, title, `<p>${intro}</p>
     ${areaButtons(m, { to: suit => here(s, { suit }), words: TEMPER, short: TEMPERS, on: s.suit, replace: Boolean(s.suit) })}
     ${s.suit ? `<div class="people">${people.toReversed().map(c => {
-      const body = `${small(c.id)}<span><b>${esc(c.name)}</b><small>${esc(c.keywords.join(', '))}</small></span>`, why = taken(c.id);
+      const body = `<i class="both">${picture(c)}${stamp(c)}</i><span><b>${esc(c.name)}</b><small>${esc(c.keywords.join(', '))}</small></span>`, why = taken(c.id);
       return why ? off(body, why, 'who') : link(pick(c.id), body, { cls: 'who', you: mine ? c.id : '', on: mine && s.you === c.id });
     }).join('')}</div>` : ''}`, { focus: s.suit && '.areas [aria-current]', say: s.suit && `${cap(s.suit)}. Four people to pick from.` });
 }
@@ -125,7 +124,7 @@ const SCREENS = {
       ${link(next(s, { ask: 'for' }), `<span>I’m doing this for someone</span><small>${s.under.length ? 'add another' : 'they get the benefit'}</small>`, { cls: 'wide' })}
       ${!SWAPS.includes(s.kind) ? '' : link(next(s, { ask: 'with' }), s.kind === 'charm' ? '<span>The charm is for one person</span><small>they are the one it works on</small>' : `<span>It depends on someone</span><small>${s.people.length ? 'add another' : 'they decide, or have to do something'}</small>`, { cls: 'wide' })}
     </div>
-    ${s.under.length + (SWAPS.includes(s.kind) ? s.people.length : 0) ? `<h2>In it now</h2><ul class="chosen">${[['under', 'You do this for them'], ...(SWAPS.includes(s.kind) ? [['people', s.kind === 'charm' ? 'The charm is for them' : 'It depends on them']] : [])].flatMap(([k, why]) => s[k].map(id => `<li>${small(id)}<span>${name(m, id)}<small>${why}</small></span>${link(here(s, { [k]: s[k].filter(x => x !== id) }), 'Remove', { label: `Remove ${m.byId[id].name}` })}</li>`)).join('')}</ul>
+    ${s.under.length + (SWAPS.includes(s.kind) ? s.people.length : 0) ? `<h2>In it now</h2><ul class="chosen">${[['under', 'You do this for them'], ...(SWAPS.includes(s.kind) ? [['people', s.kind === 'charm' ? 'The charm is for them' : 'It depends on them']] : [])].flatMap(([k, why]) => s[k].map(id => `<li>${stamp(m.byId[id])}<span>${name(m, id)}<small>${why}</small></span>${link(here(s, { [k]: s[k].filter(x => x !== id) }), 'Remove', { label: `Remove ${m.byId[id].name}` })}</li>`)).join('')}</ul>
     ${link(next(s, {}), 'Go on', { cls: 'go' })}` : ''}`),
   for: (m, s) => person(m, s, { title: 'Who are you doing this for?', intro: 'Pick the temperament that fits them, then a person.', pick: id => next(s, { under: [...s.under, id], who: '' }), taken: taken(s) }),
   with: (m, s) => person(m, s, { title: s.kind === 'reach' ? 'Which card is the other person?' : s.kind === 'charm' ? 'Who is the charm for?' : 'Who does it depend on?', intro: 'Pick the temperament that fits them, then a person.', pick: id => next(s, { people: s.kind === 'reach' ? [id] : [...s.people, id], who: '' }), taken: taken(s) }),
@@ -139,7 +138,7 @@ const SCREENS = {
   date,
   sky,
   out: (m, s) => ask(m, s, 'Which cards are out?', `<p>A charm keeps its cards, so they can’t be used until it ends. Tap each one that is in a charm now. The app remembers them on this device only.</p>
-    ${s.out.length ? `<ul class="chosen">${s.out.map(id => `<li>${small(id)}<span>${name(m, id)}</span>${link(here(s, {}), 'It’s back', { replace: true, back: id, label: `${m.byId[id].name} is back in the deck` })}</li>`).join('')}</ul>${link(next(s, {}), 'That’s all of them', { cls: 'go' })}` : ''}
+    ${s.out.length ? `<ul class="chosen">${s.out.map(id => `<li>${stamp(m.byId[id])}<span>${name(m, id)}</span>${link(here(s, {}), 'It’s back', { replace: true, back: id, label: `${m.byId[id].name} is back in the deck` })}</li>`).join('')}</ul>${link(next(s, {}), 'That’s all of them', { cls: 'go' })}` : ''}
     ${picker(m, s, { allow: c => c.group !== 'ace', taken: c => (s.out.includes(c.id) ? 'Already out' : ''), to: id => here(s, { pick: '' }), mark: true })}`, { focus: s.pick && '.picker [aria-current]', say: s.out.length ? `Out: ${s.out.map(id => m.byId[id].name).join(', ')}.` : 'No cards are out.' }),
 };
 
@@ -152,7 +151,7 @@ const picker = (m, s, { allow, taken: why, to, mark }) => {
 function situationList(m, s, list, to) {
   return `<ul class="situations">${list.map(x => {
     const c = m.byId[x.card], raw = `${x.card}${situations(m, x.card).indexOf(x) ? 'b' : ''}`, why = s.kind !== 'spirit' && ids(s).includes(x.card) ? 'Already in it' : s.out.includes(x.card) ? 'In your charm' : '';
-    const body = `${peek(c.id)}<span>${esc(x.text)}<small>${esc(c.name)}, ${toneMark(m, c.id)}</small></span>`;
+    const body = `${stamp(c)}<span>${esc(x.text)}<small>${esc(c.name)}, ${toneMark(m, c.id)}</small></span>`;
     return `<li>${why ? off(body, why, 'wide') : link(to(raw), body, { cls: 'wide', el: c.element })}</li>`;
   }).join('')}</ul>`;
 }
@@ -193,7 +192,7 @@ function steps(m, s) {
   return ask(m, s, n === 0 ? KIND[s.kind].ask : n === 3 ? 'Your three steps' : answers?.length ? 'What answers it?' : 'Anything after that?', `
     ${n ? `<ol class="chosen">${s.steps.map((raw, i) => {
       const id = bare(raw), other = situations(m, id)[raw.endsWith('b') ? 0 : 1], at = x => s.steps.map((y, j) => (i === j ? x : y));
-      return `<li>${small(id)}<span>${esc(situation(m, raw))}<small>${name(m, id)}, ${toneMark(m, id)}</small>${other ? `<a href="${here(s, { steps: at(raw.endsWith('b') ? id : `${id}b`) })}" data-replace data-key="or${i}">Or: ${esc(low(other.text))}</a>` : ''}${i ? `<a href="${here(s, { steps: swap(i) })}" data-replace data-key="up${i}" aria-label="Move ${name(m, id)} up">Move up</a>` : ''}</span>${link(next(s, { ...change(s.steps.filter((_, j) => j !== i)), ask: 'steps' }), 'Remove', { label: `Remove ${m.byId[id].name}` })}</li>`;
+      return `<li>${stamp(m.byId[id])}<span>${esc(situation(m, raw))}<small>${name(m, id)}, ${toneMark(m, id)}</small>${other ? `<a href="${here(s, { steps: at(raw.endsWith('b') ? id : `${id}b`) })}" data-replace data-key="or${i}">Or: ${esc(low(other.text))}</a>` : ''}${i ? `<a href="${here(s, { steps: swap(i) })}" data-replace data-key="up${i}" aria-label="Move ${name(m, id)} up">Move up</a>` : ''}</span>${link(next(s, { ...change(s.steps.filter((_, j) => j !== i)), ask: 'steps' }), 'Remove', { label: `Remove ${m.byId[id].name}` })}</li>`;
     }).join('')}</ol>${later ? '' : done}` : ''}
     ${n === 3 ? '<p class="note">Three steps are the most a ritual takes.</p>' : `
     ${answers?.length && !s.by ? `<h2>Cards that answer it</h2>${rows(answers.flatMap(id => situations(m, id)))}${done}` : ''}
@@ -228,7 +227,7 @@ function planets(m, s) {
     ${best.length ? `<h2>${best.length > 1 ? (Object.keys(best[0].on).length > 1 ? 'Best first' : 'Either sign works') : 'The one way to place them'}</h2><div class="areas">${best.map((b, i) => link(next(s, { planets: i ? b.on : '' }), `<span>${onSigns(b.on)}</span><small>${verdict(b.score, b.on)}</small>`, { cls: 'wide stack', on: same(b.on, now) })).join('')}</div>` : ''}
     <div class="areas">${link(next(s, { planets: 'off' }), '<span>Leave the planets out</span><small>a full ritual works without them</small>', { cls: 'wide', on: s.planets === 'off' })}</div>
     <h2>Place them by hand</h2>
-    ${Object.keys(now).length ? `<ul class="chosen">${Object.entries(now).map(([p, z]) => `<li>${small(t.planetCard[p])}<span>${cap(planetName(p))} on ${z}<small>${name(m, t.planetCard[p])} on ${name(m, t.signCard[z])}</small></span>${link(here(s, { planets: set(Object.fromEntries(Object.entries(now).filter(([x]) => x !== p))) }), 'Remove', { label: `Remove ${planetName(p)}` })}</li>`).join('')}</ul>` : ''}
+    ${Object.keys(now).length ? `<ul class="chosen">${Object.entries(now).map(([p, z]) => `<li>${stamp(m.byId[t.planetCard[p]])}<span>${cap(planetName(p))} on ${z}<small>${name(m, t.planetCard[p])} on ${name(m, t.signCard[z])}</small></span>${link(here(s, { planets: set(Object.fromEntries(Object.entries(now).filter(([x]) => x !== p))) }), 'Remove', { label: `Remove ${planetName(p)}` })}</li>`).join('')}</ul>` : ''}
     <p>Tap a planet, then its sign.</p>
     ${planetButtons(m, { to: p => here(s, { planet: p }), chosen: Object.keys(now) })}
     ${link(next(s, {}), 'Back to the ritual', { cls: 'go' })}`);
@@ -325,7 +324,7 @@ const showWords = s => `<a href="${here(s, { quiet: s.quiet ? '' : '1' })}" data
 const spread_ = (m, s, t, r, more) => spread(m, t, r, { chosen: s.why, to: id => here(s, { why: id === s.why ? '' : id }), label: 'The cards on the table. Tap one to see why it is there.', ...more });
 function whyBox(m, s, t, r) {
   const i = r.lay.findIndex(x => x.card === s.why), l = r.lay[i], go = (x, label, key) => (x ? `<a href="${here(s, { why: x.card })}" data-replace data-key="${key}">${label}</a>` : '<span></span>');
-  return l ? `<div class="reason"><h2>${name(m, l.card)}</h2><p>${reasonFor(m, s, t, r, l)} <a href="${cardHref(l.card)}">See the card</a></p><nav aria-label="Cards in the order you lay them">${go(r.lay[i - 1], 'Previous', 'previous')}${go(r.lay[i + 1], 'Next', 'next')}</nav></div>`
+  return l ? `<div class="reason">${picture(m.byId[l.card])}<h2>${name(m, l.card)}</h2><p>${reasonFor(m, s, t, r, l)} <a href="${cardHref(l.card)}">See the card</a></p><nav aria-label="Cards in the order you lay them">${go(r.lay[i - 1], 'Previous', 'previous')}${go(r.lay[i + 1], 'Next', 'next')}</nav></div>`
     : `<p class="hint">Tap a card to see why it is there, or ${go(r.lay[0], 'go through them in order', 'next')}.</p>`;
 }
 
@@ -397,7 +396,7 @@ function home(m, s) {
     <div class="areas kinds">${kinds.join('')}</div>
     <h2>Before you start</h2>
     <ul class="chosen">
-      <li>${you ? small(you) : ''}<span>${you ? `You are the ${name(m, you)}` : 'Your own card'}<small>${you ? 'It stands at the center of every ritual.' : 'One of the sixteen people. It stands at the center of every ritual.'}</small></span>${link(next(base, { ask: 'you' }), you ? 'Change' : 'Pick it')}</li>
+      <li>${you ? stamp(m.byId[you]) : ''}<span>${you ? `You are the ${name(m, you)}` : 'Your own card'}<small>${you ? 'It stands at the center of every ritual.' : 'One of the sixteen people. It stands at the center of every ritual.'}</small></span>${link(next(base, { ask: 'you' }), you ? 'Change' : 'Pick it')}</li>
       <li><span>${s.out.length ? `Out of the deck: ${list(m, s.out)}` : 'Is a charm out?'}<small>${!s.out.length ? 'Its cards can’t be used until it ends.' : s.out.length > 1 ? 'They’re in your charm until you say they’re back.' : 'It’s in your charm until you say it’s back.'}</small></span>${link(next(base, { ask: 'out' }), s.out.length ? 'Change' : 'Tell the app')}</li>
     </ul>
     <h2>How it works</h2>

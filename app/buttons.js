@@ -1,4 +1,4 @@
-import { esc, cap, symbol, partHref, cardHref, peek, NUMBER, RANKS } from './html.js';
+import { esc, cap, symbol, partHref, cardHref, stamp, NUMBER, RANKS } from './html.js';
 
 // Tappable pieces that work on their own, so another page can use them with its own set of cards and its own addresses.
 export const link = (href, body, { cls = '', on = false, el = '', replace = false, label = '', you = '', out = '', back = '' } = {}) =>
@@ -11,15 +11,15 @@ export function cardPicker(m, { suit, rank, allow = () => true, taken = () => ''
   const ranks = [...NUMBER.keys()].slice(1).map(String).concat(RANKS);
   const id = (s, r) => `${s}-${r}`, open = (s, r) => m.byId[id(s, r)] && allow(m.byId[id(s, r)]);
   const suits = Object.entries(m.elements).map(([el, e]) => {
-    const body = `${peek(`${e.suit}-${rank ?? 1}`)}<span>${symbol('element', el)}${cap(e.suit)}</span>`, opts = { cls: 'suit', el, on: suit === e.suit };
+    const body = `${stamp(m.byId[`${e.suit}-${rank ?? 1}`])}<span>${symbol('element', el)}${cap(e.suit)}</span>`, opts = { cls: 'suit', el, on: suit === e.suit };
     if (rank && !open(e.suit, rank)) return '';
     const why = rank && taken(m.byId[id(e.suit, rank)]);
     return why ? off(body, why, 'suit') : link(rank ? to(id(e.suit, rank)) : `${base}${e.suit}`, body, { ...opts, replace: Boolean(suit) || mark, out: mark && rank ? id(e.suit, rank) : '' });
   });
   const cell = r => {
     if (suit ? !open(suit, r) : !Object.values(m.elements).some(e => open(e.suit, r))) return '';
-    const body = `${suit ? peek(id(suit, r)) : ''}<span>${r === '1' ? 'Ace' : cap(r)}</span>`, why = suit && taken(m.byId[id(suit, r)]);
-    return why ? off(body, why, 'rank') : link(suit ? to(id(suit, r)) : `${base}${r}`, body, { cls: 'rank', on: rank === r, replace: Boolean(rank) || (mark && Boolean(suit)), out: mark && suit ? id(suit, r) : '', label: suit ? m.byId[id(suit, r)].name : '' });
+    const body = `${suit ? stamp(m.byId[id(suit, r)]) : ''}<span>${r === '1' ? 'Ace' : cap(r)}</span>`, why = suit && taken(m.byId[id(suit, r)]);
+    return why ? off(body, why, 'rank drawn-on') : link(suit ? to(id(suit, r)) : `${base}${r}`, body, { cls: suit ? 'rank drawn-on' : 'rank', on: rank === r, replace: Boolean(rank) || (mark && Boolean(suit)), out: mark && suit ? id(suit, r) : '', label: suit ? m.byId[id(suit, r)].name : '' });
   };
   return `<div class="picker">
     <div class="row-of four">${suits.join('')}</div>

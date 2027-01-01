@@ -9,7 +9,7 @@ test('the committed service worker matches the files it caches', () => assert.eq
 test('everything the page loads is cached for offline use', () => {
   const sw = read('sw.js');
   const needed = [...read('index.html').matchAll(/(?:href|src)="(?!https?:|#|data:)([^"]+)"/g)].map(m => m[1]);
-  const imports = ['main', 'model', 'views', 'ritual', 'layout', 'rules'].flatMap(f => [...read(`app/${f}.js`).matchAll(/from '\.\/([^']+)'/g)].map(m => `app/${m[1]}`));
+  const imports = ['main', 'model', 'views', 'html', 'ritual', 'layout', 'rules'].flatMap(f => [...read(`app/${f}.js`).matchAll(/from '\.\/([^']+)'/g)].map(m => `app/${m[1]}`));
   for (const f of new Set([...needed, ...imports, ...JSON.parse(read('manifest.webmanifest')).icons.map(i => i.src), 'data/tarot.json'])) {
     assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), f);
     assert.ok(sw.includes(`"${f}"`), f);

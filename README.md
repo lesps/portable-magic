@@ -14,11 +14,18 @@ It is a static site with no framework, no dependencies and no build server. It i
 - **Card pages** give the meaning, the harder side, the parts, a "Together" line on how the parts make the meaning, and the same card in the other suits.
 - **Pattern pages** open in plain words, then give the rule, the older tradition, when it was joined to the tarot, and the sources.
 - **Pictures**: Pamela Colman Smith's drawing on every card page, with a description in words for screen readers. Tap to enlarge.
+- **Symbols**: a small drawing for each card, made for this app, used wherever Smith's drawing would be too small to read. Each card page shows both and says what the symbol is.
 - **Search** is the second way in. It takes a card (`3 swords`, `VII`), a word (`grief`, `career`), a part (`Saturn in Libra`) or a term (`decan`), and copes with a slip or two in a long word.
 
 ## How it looks
 
 The colors are the printing inks of Pamela Colman Smith's drawings. Her skies come in six colors, and each card's page is set under its own (`src/skies.txt`). The line where the page's sky meets its ground is drawn for the card's element. In the number grid, favorable cards are in daylight and difficult ones at night, and each also has a mark. Headings are set in Goudy Bookletter 1911, by Barry Schwartz after Frederic Goudy's Kennerley, under the SIL Open Font License (`fonts/OFL.txt`).
+
+## The symbols
+
+`app/symbols.js` draws all 78 in code, in a 48 by 48 box, and `src/symbols.txt` says in words what each one shows. Each keeps the one or two things its 1909 drawing is known by, on the color of that drawing's sky. They are this app's own drawings. Number cards hold exactly as many of their suit as their number, which `test/symbols.test.js` counts. No symbol holds a number or a letter, so each is right in both sets. On the ritual table a small sign is added above the symbol from the set being shown.
+
+They keep the same colors at night, as the drawings do. They were checked by eye without labels at 30 pixels wide, and compared pair by pair for likeness at that size. Nobody new to the cards has tried them yet.
 
 To look at pages at phone size, run the site and open `app/phones.html?f=/trumps&f=/card/fool`. Add `&dark=1` for the night colors.
 
@@ -42,7 +49,7 @@ Every choice lives in the address. Your own card and the cards you say are in a 
 
 ## Where the pictures come from
 
-The 78 files in `cards/` are reduced copies (480 by 823, WebP, 6.9 MB together, with small ones for lists in `cards/small/`) of the scans in [mixvlad/TarotCards](https://github.com/mixvlad/TarotCards), commit `1017b5b`. `src/scans.txt` lists the source title of each.
+The 78 files in `cards/` are reduced copies (480 by 823, WebP, 6.9 MB together, with small ones in `cards/small/`) of the scans in [mixvlad/TarotCards](https://github.com/mixvlad/TarotCards), commit `1017b5b`. `src/scans.txt` lists the source title of each.
 
 - **What that repository states:** they are cleaned scans of the 1909 or 1910 printing, from the "Geldard" category on Wikimedia Commons, each marked public domain there.
 - **What was checked here:** all 78 are present and match their cards by source title, number and picture. Five cards were also enlarged, and they show the ruled skin tint, the hand-drawn hatching on the Lovers' mountain and the wavy line beside the Sun's numeral that the [World of Playing Cards](https://wopc.co.uk/tarot/rider-waite/rider-waite-early-editions) describes for the early printings.

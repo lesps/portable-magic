@@ -1,4 +1,5 @@
 // Small pieces of HTML shared by the pages and the buttons.
+import { svg, face, GROUND } from './symbols.js';
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 export const enc = encodeURIComponent;
 export const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -31,8 +32,17 @@ const dot = (x, y, r = 2) => `<circle cx="${x}" cy="${y}" r="${r}"/>`, EMBLEM = 
   courts: '<path d="M5 25V10l6 6 5-10 5 10 6-6v15zM5 21h22"/>',
 };
 export const emblem = id => (EMBLEM[id] ? `<svg class="emblem" viewBox="0 0 32 32" aria-hidden="true">${EMBLEM[id]}</svg>` : `<span class="emblem hebrew" lang="he" aria-hidden="true">${{ mothers: 'א', doubles: 'ב', singles: 'ה' }[id]}</span>`);
-// A card's picture cut to a small window, for buttons and grids.
-export const peek = (id, cls = '') => `<i class="peek ${cls}"><img src="cards/small/${id}.webp" width="160" height="274" alt="" loading="lazy"></i>`;
+// A card's symbol, for anywhere the drawing would be too small to read. The card's name always stands beside it or on its link.
+const lies = c => `data-card="${c.id}" style="background:${GROUND[c.sky]}"`;
+export const stamp = (c, cls = '') => `<i class="stamp${cls && ` ${cls}`}" ${lies(c)}>${svg(c.id)}</i>`;
+// The symbol as a small card, with a sign at the top: the number, the suit of an Ace, or what a trump stands for in the set being shown.
+export function token(c) {
+  const el = c.group === 'ace' ? c.element : c.kind === 'element' && c.value;
+  const index = el ? `<path class="index" d="${TRIANGLE[el]}" transform="translate(11.2 -31) scale(1.6)" fill="none" stroke-width="1.5"/>` : c.group === 'court' ? '' : `<text class="index sym" x="24" y="-11" text-anchor="middle" font-size="22" stroke="none">${c.group === 'trump' ? SYMBOL[c.value] + V : c.number}</text>`;
+  return `<i class="token" ${lies(c)}>${face(c, index)}</i>`;
+}
+// The drawing itself, where there is room for it beside the words.
+export const picture = c => `<img src="cards/small/${c.id}.webp" width="160" height="274" alt="" loading="lazy">`;
 
 export const symbol = (kind, value) => kind === 'element' ? `<svg class="sym" viewBox="0 0 16 16" aria-hidden="true"><path d="${TRIANGLE[value]}"/></svg>`
   : SYMBOL[value] ? `<span class="sym" aria-hidden="true">${SYMBOL[value]}${V}</span>` : '';

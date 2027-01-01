@@ -131,7 +131,7 @@ test('themes show in both sets, and two are renamed where Tyson changes who shar
   for (const m of sets) assert.equal(render(m, '#/trumps').html.match(/class="theme"/g).length, 7);
 });
 
-test('all 22 trumps have a drawing in the grid', () => assert.equal(render(ty, '#/trumps').html.match(/<img/g).length, 22));
+test('all 22 trumps have a symbol in the grid', () => assert.equal(render(ty, '#/trumps').html.match(/class="stamp/g).length, 22));
 
 test('no page calls a theme a column or a stage a row', () => {
   for (const m of sets) for (const h of ['#/', '#/trumps', '#/pattern/journey', ...m.cards.map(c => `#/card/${c.id}`)]) assert.doesNotMatch(render(m, h).html.replace(/<[^>]+>/g, ' '), /\bcolumns?\b|rows of seven|\{theme/i, h);

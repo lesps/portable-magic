@@ -1,0 +1,78 @@
+fool|A bundle on a stick, a white rose and a little dog at the cliff’s edge
+magician|The sign of infinity over a table with a wand, a cup and a coin
+high-priestess|A black pillar and a white one, with a veiled figure and the moon between them
+empress|A heart with the sign of Venus, in wheat, under a crown of stars
+emperor|A ram’s head with a crown, from the carving on his throne
+hierophant|A triple crown over two crossed keys
+lovers|A red-winged angel over two people, a fruit tree and a tree of flames
+chariot|A black sphinx and a white one under a canopy of stars
+strength|A red lion under the sign of infinity
+hermit|A lantern with a star in it, beside a staff on a snowy peak
+wheel-of-fortune|A wheel with a sphinx on top
+justice|A raised sword with the two pans of a scale
+hanged-man|A man upside down on a beam, one leg crossed, his head in a glow
+death|A skull beside a black flag with a white rose
+temperance|Water poured from one cup to another, between the sun and a pool
+devil|A horned face with bat’s wings, over a loose chain
+tower|A burning tower in the dark, struck by lightning, with its crown knocked off
+star|One great star with seven small ones, over water
+moon|A moon with a face between two towers, and a crayfish below
+sun|A sun with a face over a row of sunflowers
+judgement|An angel’s trumpet with a white flag and a red cross
+world|A dancer with two wands inside a green wreath
+wands-1|A hand from a cloud, holding one staff
+wands-2|A man with a globe between two staffs
+wands-3|A man seen from behind, among three staffs by the water
+wands-4|Four staffs joined by a garland, with a red roof behind
+wands-5|Five staffs thrown across one another
+wands-6|One staff with a wreath, raised above five others
+wands-7|One staff held against six from below
+wands-8|Eight staffs flying side by side
+wands-9|A man with a bandaged head and his staff, in front of eight others
+wands-10|A man bent over the ten staffs he carries
+cups-1|A hand from a cloud with one overflowing cup, and a dove above
+cups-2|Two cups under a winged lion’s head
+cups-3|Three cups raised together
+cups-4|A cup from a cloud, offered above three others by a tree
+cups-5|A black cloak between three spilled cups and two standing ones
+cups-6|Six cups, each with a white flower
+cups-7|A dark figure before seven cups in the clouds, each with a different thing in it
+cups-8|Eight stacked cups with a gap, and someone in red leaving under the moon
+cups-9|A man with folded arms under a row of nine cups
+cups-10|Ten cups over a rainbow, and two people with raised arms
+swords-1|A hand from a cloud, holding one sword through a crown
+swords-2|A blindfolded woman with two crossed swords, under the moon
+swords-3|Three swords through a heart
+swords-4|A knight on a tomb, three swords above him and one below
+swords-5|Three swords held, two on the ground, and two people walking away
+swords-6|A boat that carries six swords
+swords-7|Five swords carried off from a tent, and two left behind
+swords-8|A bound and blindfolded woman among eight swords
+swords-9|Someone sitting up in bed, under nine swords in the dark
+swords-10|Ten swords standing in a fallen man, under a black sky
+pentacles-1|An open hand from a cloud, with one coin
+pentacles-2|Two coins in a loop, over the waves
+pentacles-3|Three coins carved in a church arch
+pentacles-4|A crowned man holding on to four coins, with head, hands and feet
+pentacles-5|A church window with five coins, in the snow
+pentacles-6|Six coins around a pair of scales
+pentacles-7|Seven coins on a vine, and a hoe
+pentacles-8|One coin under the hammer, one below the bench and six on the post
+pentacles-9|A hooded falcon over nine coins in the vines
+pentacles-10|Ten coins under an arch, set out as the tree of life
+wands-king|A king with a staff
+wands-queen|A queen with a staff and a sunflower
+wands-knight|A knight’s chestnut horse and a staff
+wands-page|A page in a feathered hat with a staff
+cups-king|A king with a cup, his throne in the sea
+cups-queen|A queen with a covered cup
+cups-knight|A knight’s gray horse and a cup
+cups-page|A page with a fish in a cup
+swords-king|A king with a raised sword
+swords-queen|A queen with an upright sword, her other hand held out
+swords-knight|A knight’s white horse and a raised sword
+swords-page|A page with a sword, hair blowing in the wind
+pentacles-king|A king with a coin, on a throne with two bulls’ heads
+pentacles-queen|A queen with a coin, under an arch of roses
+pentacles-knight|A knight’s black horse and a coin
+pentacles-page|A page in a red hood, looking at a coin

@@ -46,14 +46,14 @@ history.scrollRestoration = 'manual';
 addEventListener('scroll', () => { places[entry] = scrollY; }, { passive: true });
 addEventListener('pagehide', () => { try { sessionStorage.setItem('places', JSON.stringify(places)); } catch { /* private mode */ } });
 
-// Where the browser can, the picture that was tapped grows into the card's page or flies to its place on the table. On the way back from a card it shrinks into the list.
+// Where the browser can, the symbol that was tapped grows into the drawing on the card's page or flies to its place on the table. On the way back from a card it shrinks into the list.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let tapped;
-const cardIn = hash => hash.match(/^#\/card\/([\w-]+)$/)?.[1], thumb = id => view.querySelector(`img[src="cards/small/${id}.webp"]`);
+const cardIn = hash => hash.match(/^#\/card\/([\w-]+)$/)?.[1], thumb = id => view.querySelector(`[data-card="${id}"]`);
 function move(update) {
   if (!document.startViewTransition || still.matches || document.hidden || document.activeElement === box) return update();
   const from = cardIn(last), to = cardIn(here()), name = (el, v) => { if (el) el.style.viewTransitionName = v; };
-  const id = tapped?.src.match(/([\w-]+)\.webp$/)?.[1], table = id && here().startsWith('#/ritual/');
+  const id = tapped?.dataset.card, table = id && here().startsWith('#/ritual/');
   const old = tapped?.isConnected && (to || table) ? tapped : from && !to ? view.querySelector('.face') : null;
   let fresh;
   name(old, 'card');
@@ -144,7 +144,7 @@ addEventListener('click', e => {
   const moved = e.target.closest('[data-out], [data-back]'), ids = k => moved.dataset[k]?.split('.') ?? [];
   if (moved) setOut([...out, ...ids('out')].filter(id => !ids('back').includes(id)));
   const a = e.target.closest('a[href^="#"]');
-  tapped = a?.querySelector('img[src*="/small/"]');
+  tapped = a?.querySelector('[data-card]');
   if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (a.dataset.section !== 'search') box.blur();
   else { document.body.dataset.section = 'search'; box.focus(); } // focus inside the tap, or a phone won't open its keyboard
