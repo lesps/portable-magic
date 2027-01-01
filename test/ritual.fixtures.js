@@ -78,3 +78,30 @@ export const APPENDIX = [
     lay: `${TY_ALTAR} pentacles-queen@center ${TY_CIRCLE} wheel-of-fortune@Leo sun@Sagittarius magician@Gemini ${door('east')} cups-9@east pentacles-8@east swords-6@east`,
     touch: `${tyTouch('pentacles-queen')} wheel-of-fortune sun magician ${DOOR} pentacles-queen swords-6` },
 ];
+
+// The old lines behind what is said at each touch, copied by hand from transcriptions of editions published before 1929.
+export const OLD_LINES = {
+  // Agrippa, Three Books of Occult Philosophy, translated by J.F., London 1651 (esotericarchives.com)
+  'altar.open': 'There are four Elements, and originall grounds of all corporeall things',                     // I.3
+  'altar.wands': 'it is in all things bright, and at the same time occult, and unknown',                        // I.5
+  'altar.cups': 'without it no living thing can live',                                                          // I.6
+  'altar.swords': 'This is a vitall spirit, passing through all Beings, giving life, and subsistence to all things', // I.6
+  'altar.pentacles': 'it is the Center, foundation, and mother of all things',                                  // I.5
+  'altar.close': 'contain and maintain in himself all numbers, measures, weights, motions, Elements',           // II.27
+  'reach.from': 'signifie his mind unto another man, abiding at a very long and unknown distance from him',     // I.6
+  // Westcott (as Sapere Aude), The Chaldaean Oracles of Zoroaster, London 1895, page 42 to 43 (sacred-texts.com)
+  'ring.open': 'The Centre from which all (lines) which way soever are equal',                                  // 124
+  'ring.close': 'the Swift Sun doth pass as ever around a Centre',                                              // 125
+  'ring.self': 'Eagerly urging itself towards that Centre of resounding Light',                                 // 126
+  // Mathers, The Key of Solomon the King, London 1889 (sacred-texts.com)
+  'triangle.close': 'Lift up your heads, O ye gates, and be ye lift up ye everlasting doors',                   // fifth pentacle of Mercury, from Psalm 24:7
+  'reach.to': 'Place me as a signet upon thine heart, as a signet upon thine arm, for love is strong as death', // second pentacle of Venus, from Song of Songs 8:6
+  'spirit.from': 'we conjure ye to come unto us promptly and without any delay',                                // I.7, page 37
+  'spirit.to': 'come unto us in an agreeable and gracious manner like the breeze',                              // I.7, page 37
+  'spirit.stay': 'talk with thee, as a friend speaketh unto a friend',                                          // I.7, page 36
+  ...Object.fromEntries(['wands', 'cups', 'swords', 'pentacles'].map(s => [`clear.${s}`, 'let each of you return unto his place; be there peace between us and you'])), // I.7, page 41
+  // King James Bible, 1611
+  'send.to': 'So shall my word be that goeth forth out of my mouth: it shall not return unto me void',          // Isaiah 55:11
+  'send.stay': 'a threefold cord is not quickly broken',                                                        // Ecclesiastes 4:12
+  'reach.stay': 'The LORD watch between me and thee, when we are absent one from another',                      // Genesis 31:49
+};

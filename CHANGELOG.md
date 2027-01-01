@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 - 2027-01-01
+
+- The lines to say in a ritual are now old ones put into modern English, in place of lines written for this app. They come from Agrippa (1651), the King James Bible (1611), the Key of Solomon (1889) and the Chaldean Oracles (1895)
+- A page shows each line above the one it comes from, with its source, and says where the new line strays. Every ritual links to it
+
 ## 0.11.1 - 2027-01-01
 
 - The Queen of Swords holds up an open hand

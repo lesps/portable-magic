@@ -36,7 +36,7 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - `app/buttons.js`: card picker, sign grid and other button groups. They take their own addresses and limits, so the ritual pages reuse them
 - `app/grammar.js`: the grammar of a ritual, shown on the rules page and compiled for the tests
 - `app/rules.js`: the conditions on a ritual, `build`, which turns choices into a layout, and `draft`, the layout so far while choices are missing (pure functions)
-- `app/ritual.js`: the ritual pages and their addresses. `app/layout.js`: where each card lies, and the drawing of the table, finished (`spread`) or in draft. `app/words.js`: what to say. `app/chart.js`: the signs of the planets on a date
+- `app/ritual.js`: the ritual pages and their addresses. `app/layout.js`: where each card lies, and the drawing of the table, finished (`spread`) or in draft. `app/words.js`: what to say, each line with the old one it comes from. `app/chart.js`: the signs of the planets on a date
 - `app/symbols.js`: the 78 symbols, drawn in code, and their inks
 - `app/html.js`: small shared pieces of HTML, such as `head` (a heading on its sky, with the horizon), `stamp` (a card's symbol), `token` (a symbol as a small card for the ritual table) and the pattern emblems
 - `app/phones.html`: pages side by side at phone size, for checking the look. Not part of the app or its offline copy
@@ -52,6 +52,7 @@ Every push to `main` runs the tests and then publishes to https://lesps.github.i
 - *Portable Magic*'s main text leads. The appendix changes are Tyson's set, off unless chosen. A new departure goes in `src/departures.js`, with a note on the card.
 - The book is in copyright. Never copy its text or commit the PDF.
 - Meanings and marks are this app's wording. Say so where they appear.
+- A line to say in a ritual rests on a text published before 1929, never on *Portable Magic*. Keep the old line and its source beside it in `app/words.js`, copy it into `OLD_LINES` in the fixtures, and fill in `loose` where the new line strays. Modern English, 14 words at most, no names of God.
 - The standard Golden Dawn set is the default. Settings holds the toggle for Tyson's. A shared ritual carries `set=` and opens in that set.
 - Tapping comes first: no page may need typing to reach a card, part or pattern.
 - Every state is an address (`#/pick/cups`, `#/search/love`), so Back works.

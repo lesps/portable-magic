@@ -10,7 +10,7 @@ It is a static site with no framework, no dependencies and no build server. It i
 - **Trumps**: the Fool, then 21 cards in three stages of seven that share seven themes, with a second sort by Hebrew letter.
 - **Numbers**: four elements across, one to ten down, each card marked favorable, mixed or difficult.
 - **Browse**: every planet, sign, element and number as a button, the court cards, and situations such as "Mend a quarrel" that lead to a card.
-- **Rituals**: pick a kind of ritual, who is in it and what you want, all by tapping. A drawing of the table fills in with each choice. The app then lays out the cards with a reason for each and gives the steps in order. It covers making something happen, making a charm, clearing a space, calling a card's spirit and reaching out to someone.
+- **Rituals**: pick a kind of ritual, who is in it and what you want, all by tapping. A drawing of the table fills in with each choice. The app then lays out the cards with a reason for each and gives the steps in order, with old ritual lines in modern English to say at each touch. It covers making something happen, making a charm, clearing a space, calling a card's spirit and reaching out to someone.
 - **Card pages** give the meaning, the harder side, the parts, a "Together" line on how the parts make the meaning, and the same card in the other suits.
 - **Pattern pages** open in plain words, then give the rule, the older tradition, when it was joined to the tarot, and the sources.
 - **Pictures**: Pamela Colman Smith's drawing on every card page, with a description in words for screen readers. Tap to enlarge.
@@ -42,6 +42,8 @@ The book is in copyright. All card meanings here are newly written, and no text 
 `app/grammar.js` holds the grammar of a well-formed ritual, and `app/rules.js` the conditions a grammar can't express, each with its page in the book. Rules marked *must* stop a ritual. Rules marked *should* are advice: the app follows them, and says so when a reader chooses otherwise.
 
 `test/ritual.fixtures.js` has the book's eight worked rituals, copied by hand from its text and diagrams. The rules rebuild each one card by card and touch by touch. In Tyson's set the layout faces south (page 214) and the ring turns so that Taurus is east, Leo south, Scorpio west and Aquarius north (page 215). The book works no ritual in that set, so the order the cards go down is this app's inference: from the quarter you face, with the sun, as in the standard set. The order in which the app ranks places for the planets is its own.
+
+`app/words.js` holds the lines to say. Each is an old line put into modern English, kept beside the original with its source: Agrippa in the English of 1651, the King James Bible of 1611, Mathers' *Key of Solomon* (1889) and Westcott's *Chaldæan Oracles* (1895). None is from *Portable Magic*. The names of God and the threats to spirits are left out, and lines that stray from their source say how. The page `#/rituals/words` shows them all. The old lines were copied from online transcriptions, not from the printed books.
 
 Reaching out needs the signs of seven planets on a birth date. `app/chart.js` works them out with Paul Schlyter's published method, and agrees with PyEphem to a tenth of a degree on 200 moments from 1850 to 2050. The chart printed in the book for its worked example doesn't match the sky on that person's birth date, which `test/chart.test.js` records.
 
