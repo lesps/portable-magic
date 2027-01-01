@@ -16,6 +16,12 @@ It is a static site with no framework, no dependencies and no build server. It i
 - **Pictures**: Pamela Colman Smith's drawing on every card page, with a description in words for screen readers. Tap to enlarge.
 - **Search** is the second way in. It takes a card (`3 swords`, `VII`), a word (`grief`, `career`), a part (`Saturn in Libra`) or a term (`decan`), and copes with a slip or two in a long word.
 
+## How it looks
+
+The colors are the printing inks of Pamela Colman Smith's drawings. Her skies come in six colors, and each card's page is set under its own (`src/skies.txt`). The line where the page's sky meets its ground is drawn for the card's element. In the number grid, favorable cards are in daylight and difficult ones at night, and each also has a mark. Headings are set in Goudy Bookletter 1911, by Barry Schwartz after Frederic Goudy's Kennerley, under the SIL Open Font License (`fonts/OFL.txt`).
+
+To look at pages at phone size, run the site and open `app/phones.html?f=/trumps&f=/card/fool`. Add `&dark=1` for the night colors.
+
 ## Which set it shows
 
 The correspondences are the standard Golden Dawn set. **Settings** has a toggle for the changes Donald Tyson proposes in the appendix of *Portable Magic* (Llewellyn, 2006). Those changes touch six trumps and two directions, and every card that differs says what the other set does. A shared ritual opens in the set it was made in.
@@ -58,4 +64,4 @@ python3 -m http.server    # then open http://localhost:8000
 
 ## Not included
 
-- **Automated layout tests.** The tests cover data, search, links and page content. Layout was checked by eye in WebKit at phone and desktop widths, light and dark.
+- **Automated layout tests.** The tests cover data, search, links and page content. Layout is checked by eye, with `app/phones.html`.

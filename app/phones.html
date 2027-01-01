@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="robots" content="noindex"><title>Phones</title>
+<style>body { margin: 0; background: #888; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; } iframe { border: 0; flex: none; }</style>
+<!-- For checking the look: pages of the app side by side at phone size. ?f=/trumps@600&f=/card/fool&w=390&h=844&dark=1&you=wands-queen -->
+<script type="module">
+const q = new URLSearchParams(location.search), wait = ms => new Promise(ok => { setTimeout(ok, ms); });
+for (const k of ['you', 'out', 'set']) if (q.has(k)) localStorage.setItem(`tarot-by-pattern:${k}`, q.get(k));
+for (const f of q.getAll('f')) {
+  const [hash, y = 0] = f.split('@'), phone = document.createElement('iframe');
+  Object.assign(phone, { width: q.get('w') ?? 390, height: q.get('h') ?? 844, src: `../?${Math.random()}#${hash}` });
+  phone.onload = async () => {
+    await wait(600);
+    const d = phone.contentDocument;
+    if (q.has('dark')) for (const s of d.styleSheets) for (const r of s.cssRules) if (r.media?.mediaText.includes('color-scheme')) r.media.mediaText = 'all';
+    phone.contentWindow.scrollTo(0, +y);
+    if (d.documentElement.scrollWidth > phone.width) document.title += ` | too wide: ${hash}`;
+  };
+  document.body.append(phone);
+}
+</script>
+</html>

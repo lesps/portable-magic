@@ -18,10 +18,13 @@ function show() {
   view.innerHTML = page.html;
   document.title = page.title === 'Tarot by Pattern' ? page.title : `${page.title} · Tarot by Pattern`;
   document.body.dataset.section = page.section ?? '';
+  document.body.dataset.sky = page.sky ?? '';
   for (const a of document.querySelectorAll('[data-section]:not(body)')) {
     if (a.dataset.section === page.section) a.setAttribute('aria-current', a.hash === here() ? 'page' : 'true');
     else a.removeAttribute('aria-current');
   }
+  const sky = getComputedStyle(document.body).getPropertyValue('--sky'); // the strip around the clock takes the color of the page
+  for (const tint of document.querySelectorAll('meta[name=theme-color]')) tint.content = sky;
   view.querySelector('h1').tabIndex = -1;
   last = here();
   keepAwake();
@@ -36,7 +39,24 @@ history.scrollRestoration = 'manual';
 addEventListener('scroll', () => { places[entry] = scrollY; }, { passive: true });
 addEventListener('pagehide', () => { try { sessionStorage.setItem('places', JSON.stringify(places)); } catch { /* private mode */ } });
 
-function arrive(first) {
+// Where the browser can, the picture that was tapped grows into the card's page, and on the way back it shrinks into its place.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let tapped;
+const cardIn = hash => hash.match(/^#\/card\/([\w-]+)$/)?.[1], thumb = id => view.querySelector(`img[src="cards/small/${id}.webp"]`);
+function move(update) {
+  if (!document.startViewTransition || still.matches || document.hidden || document.activeElement === box) return update();
+  const from = cardIn(last), to = cardIn(here()), name = (el, v) => { if (el) el.style.viewTransitionName = v; };
+  const old = tapped?.isConnected && to ? tapped : from && !to ? view.querySelector('.face') : null;
+  let fresh;
+  name(old, 'card');
+  const t = document.startViewTransition(() => { update(); fresh = old && (to ? view.querySelector('.face') : thumb(from)); name(fresh, 'card'); });
+  t.ready.catch(() => { /* skipped: the page has changed all the same */ });
+  t.finished.finally(() => name(fresh, ''));
+  tapped = null;
+}
+const arrive = first => (first === true ? enter(first) : move(() => enter(first)));
+
+function enter(first) {
   const from = last, seen = history.state?.entry;
   entry = seen ?? `${Date.now()}-${count += 1}`;
   if (!seen) history.replaceState({ entry }, '');
@@ -97,6 +117,7 @@ document.addEventListener('visibilitychange', keepAwake);
 addEventListener('click', e => {
   if (e.target.closest('#zoom')) return zoom.close();
   const face = e.target.closest('.face');
+  if (face && swiped) return;
   if (face) { zoom.innerHTML = face.querySelector('img').outerHTML + '<button type="button">Close</button>'; return zoom.showModal(); }
   if (e.target.id === 'forget') { setYou(''); show(); view.querySelector('h1').focus({ preventScroll: true }); return say('Your card is forgotten.'); }
   if (e.target.id === 'cast') {
@@ -114,6 +135,7 @@ addEventListener('click', e => {
   const moved = e.target.closest('[data-out], [data-back]'), ids = k => moved.dataset[k]?.split('.') ?? [];
   if (moved) setOut([...out, ...ids('out')].filter(id => !ids('back').includes(id)));
   const a = e.target.closest('a[href^="#"]');
+  tapped = a?.querySelector('img[src*="/small/"]');
   if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (a.dataset.section !== 'search') box.blur();
   else { document.body.dataset.section = 'search'; box.focus(); } // focus inside the tap, or a phone won't open its keyboard
@@ -126,6 +148,15 @@ addEventListener('click', e => {
     clearOfBox();
     say(page.say ?? '');
   }
+});
+// A swipe on a card's picture turns to the next card or the one before.
+let start, swiped;
+view.addEventListener('pointerdown', e => { start = e.target.closest('.face') && e.pointerType === 'touch' ? e.clientX : null; swiped = false; });
+view.addEventListener('pointerup', e => {
+  const face = e.target.closest('.face'), far = e.clientX - start;
+  if (start === null || !face || Math.abs(far) < 40) return;
+  swiped = true;
+  location.hash = `#/card/${far < 0 ? face.dataset.next : face.dataset.prev}`;
 });
 view.addEventListener('change', e => {
   if (e.target.id !== 'tyson') return;
