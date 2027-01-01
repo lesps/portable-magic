@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1 - 2027-01-01
+
+- The page of sources for the ritual lines reads from the left like the other lists
+
 ## 0.12.0 - 2027-01-01
 
 - The lines to say in a ritual are now old ones put into modern English, in place of lines written for this app. They come from Agrippa (1651), the King James Bible (1611), the Key of Solomon (1889) and the Chaldean Oracles (1895)

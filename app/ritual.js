@@ -422,7 +422,7 @@ function wordsPage(m) {
   <p>The lines to say are old ones, put into modern English for this app. Each is shown here above the line it comes from.</p>`)}
   <p>They leave out the names of God and the threats that old books make to spirits. Most weren’t written for cards. Some come from prayers and calls to spirits, and others from books that describe the world. Matching them to the touches is this app’s own work.</p>
   <p>None of them is from Portable Magic, which has lines of its own. The names of the cards and your wish are said plainly and have no old source.</p>
-  ${Object.entries(SAID).map(([part, title]) => `<h2>${title}</h2><ul class="reasons said">${from(part).map(shown).join('')}</ul>`).join('')}
+  ${Object.entries(SAID).map(([part, title]) => `<h2>${title}</h2><ul class="reasons spoken">${from(part).map(shown).join('')}</ul>`).join('')}
   <h2>The sources</h2>
   <ul class="reasons">${Object.values(BOOKS).toSorted((a, b) => a.year - b.year).map(b => `<li>${b.title}, ${b.year}<span>${cap(b.by)}.</span></li>`).join('')}</ul>
   <p class="note">The old lines were copied from online transcriptions of these editions, most in their own spelling. The Bible lines are in the spelling later printings settled on.</p>`);
