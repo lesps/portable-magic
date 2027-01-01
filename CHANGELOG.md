@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1 - 2027-01-01
+
+- On a short screen the table on the question pages is smaller, so more answers show below it
+- Settings and About have a sky of their own
+
 ## 0.10.0 - 2027-01-01
 
 - The ritual takes shape as you choose. Every question page opens with the table: empty places with their signs at first, then your card among the Aces, the triangle swinging to the side of your wish, each step in it, and each planet on its sign. A line under it says what just happened

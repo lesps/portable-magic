@@ -98,11 +98,11 @@ function drawing(m, s) {
   if (!d) return '';
   const said = soFarSaid(m, s, t, d), who = d.lay.filter(l => l.up && CHANGE[l.role]).map(l => m.byId[l.card].name);
   const near = question(s) === 'steps' && !s.steps.length ? (s.suit ? t.quarter[s.suit] : 'all') : '';
-  return `<div class="head drawn">${spread(m, t, d, { draft: true, near, label: `The table so far${who.length ? `, with the ${who.join(', ')}` : ', still empty'}. ${said}`, to: (id, l) => CHANGE[l.role] && (l.role !== 'planet' || SWAPS.includes(s.kind)) ? next(s, { ask: l.role === 'person' && s.kind === 'reach' ? 'with' : CHANGE[l.role] }) : '' })}
+  return `<div class="head drawn"><p class="over"><a href="#/rituals">Rituals</a> <span>${KIND[s.kind].name}</span></p>${spread(m, t, d, { draft: true, near, label: `The table so far${who.length ? `, with the ${who.join(', ')}` : ', still empty'}. ${said}`, to: (id, l) => CHANGE[l.role] && (l.role !== 'planet' || SWAPS.includes(s.kind)) ? next(s, { ask: l.role === 'person' && s.kind === 'reach' ? 'with' : CHANGE[l.role] }) : '' })}
     <p class="said">${esc(said)}</p>${land()}</div>`;
 }
 const ask = (m, s, title, body, more) => page(title, `${s.ask === 'out' || !s.kind ? head(`<p class="over"><a href="#/rituals">Rituals</a> ${s.kind ? KIND[s.kind].name : ''}</p><h1>${title}</h1>`)
-  : `${drawing(m, s)}<div class="question"><p class="over"><a href="#/rituals">Rituals</a> ${KIND[s.kind].name}</p><h1>${title}</h1></div>`}${body}${s.kind && s.ask !== 'planets' ? soFar(m, s, question(s)) : ''}`, { ...(s.kind && (s.suit || s.by || s.pick || s.planet) && { near: '.question' }), ...more });
+  : `${drawing(m, s)}<div class="question"><h1>${title}</h1></div>`}${body}${s.kind && s.ask !== 'planets' ? soFar(m, s, question(s)) : ''}`, { ...(s.kind && (s.suit || s.by || s.pick || s.planet) && { near: '.question' }), ...more });
 
 // Four temperaments, then the four people of that suit.
 function person(m, s, { title, intro, pick, taken = () => '', mine = false }) {

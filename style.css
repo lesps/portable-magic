@@ -21,7 +21,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
 body { --sky: var(--paper); --on: var(--ink); margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
-[data-section=cards] { --sky: var(--yellow); --on: var(--on-sky); } [data-section=trumps] { --sky: var(--red); --on: var(--on-sky); } [data-section=numbers] { --sky: var(--grey); --on: var(--on-sky); } [data-section=browse], [data-section=search] { --sky: var(--slate); --on: var(--on-sky); } [data-section=rituals] { --sky: var(--blue); --on: var(--on-sky); }
+[data-section=cards] { --sky: var(--yellow); --on: var(--on-sky); } [data-section=trumps] { --sky: var(--red); --on: var(--on-sky); } [data-section=numbers], [data-section=settings], [data-section=about] { --sky: var(--grey); --on: var(--on-sky); } [data-section=browse], [data-section=search] { --sky: var(--slate); --on: var(--on-sky); } [data-section=rituals] { --sky: var(--blue); --on: var(--on-sky); }
 [data-sky=yellow] { --sky: var(--yellow); --on: var(--on-sky); } [data-sky=blue] { --sky: var(--blue); --on: var(--on-sky); } [data-sky=grey] { --sky: var(--grey); --on: var(--on-sky); } [data-sky=slate] { --sky: var(--slate); --on: var(--on-sky); } [data-sky=red] { --sky: var(--red); --on: var(--on-sky); } [data-sky=black] { --sky: var(--black); --on: var(--on-black); }
 [data-element=Fire] { --el: var(--fire); } [data-element=Water] { --el: var(--water); } [data-element=Air] { --el: var(--air); } [data-element=Earth] { --el: var(--earth); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -187,7 +187,9 @@ footer { padding: 2.5rem var(--gut) 1.5rem; } footer a { padding: .7rem 0; displ
 @keyframes wait { 50% { box-shadow: 0 0 0 2px var(--line), 0 0 0 8px rgb(255 255 255 / .55); } }
 .quarter { position: absolute; transform: translate(-50%, -50%) rotate(var(--turn)); display: flex; align-items: center; font-size: .8125rem; line-height: 1; white-space: nowrap; color: var(--on); } .quarter .sym { margin-right: .25em; }
 .quarter.near { padding: .3rem .5rem; border: 1.5px solid var(--line); border-radius: 2rem; background: var(--el); color: var(--line); }
-.drawn { padding-top: 0; padding-bottom: 2.25rem; margin-bottom: .9rem; } .draft { width: min(100%, var(--wide) * 1.875rem, 20rem * var(--wide) / var(--tall)); margin-top: 0; }
+.drawn { padding-top: 0; padding-bottom: 2.25rem; margin-bottom: .9rem; } .draft { --lay: 1.875rem; width: min(100%, var(--wide) * var(--lay), 10.67 * var(--lay) * var(--wide) / var(--tall)); margin-top: 0; }
+.drawn .over { position: absolute; top: 0; left: var(--gut); display: block; width: 5.75rem; font-size: .875rem; line-height: 1.25; } .drawn .over a, .drawn .over span { display: block; } .drawn .over a { padding-bottom: .15rem; }
+@media (max-height: 740px) { .draft { --lay: 1.55rem; } .drawn { padding-bottom: 1.9rem; margin-bottom: .6rem; } .drawn .land { height: 1.9rem; } }
 .said { max-width: 34rem; margin: .5rem auto 0; text-align: center; font-size: .9375rem; line-height: 1.35; text-wrap: balance; } .question h1, .whole h1 { font-size: 2.125rem; } .whole { padding-bottom: 3.5rem; } .whole .meaning { margin-bottom: 1rem; }
 .mini { flex: none; width: 4.25rem; height: 4.25rem; margin: -.25rem; } .mini rect { fill: var(--blank); stroke: var(--ink); stroke-width: .11; rx: .1; } .mini .yours { fill: var(--red); } .mini .planet { fill: var(--yellow); } .mini .ten { fill: var(--earth); }
 /* Cards are laid one after another. */
