@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1 - 2027-01-01
+
+- The Queen of Swords holds up an open hand
+- A trump's number no longer covers part of its symbol in the grid
+- Symbols on a black sky have a light edge beside the card's title
+
 ## 0.11.0 - 2027-01-01
 
 - A symbol for each of the 78 cards, drawn for this app, wherever the 1909 drawing was too small to read: the card picker, the trump, number and court grids, lists, situations, next and previous, and the ritual table

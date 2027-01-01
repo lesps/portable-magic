@@ -112,7 +112,7 @@ const COURTS = {
   'cups-knight': () => knight({ coat: K.grey, mane: K.cream, bridle: K.sea, left: false }) + cup(37, 12, 19),
   'cups-page': () => page({ robe: K.red, x: 32, hat: ['M24 20C23 12 28 9 33 9C41 9 42 15 43 22C44 28 46 28 45 33C41 31 39 27 38 20Z', K.sea] }) + cup(12, 31, 24) + p('M9 19C5 14 5 7 9 2.5L12 5.5L16 4C19 9 19 15 16 19Z', K.sea) + p('M17 8L21 6L19.5 13M7 8L3 7L5.5 13', K.sea, 1.3) + spot(14, 8.5, 1.3),
   'swords-king': () => king({ robe: K.slate, throne: K.stone, beard: K.crimson }) + sword(9, 38, 34, -6, 2.4, 6),
-  'swords-queen': () => queen({ robe: K.cream, veil: K.crimson, x: 26 }) + band('M36 46Q42 42 42 33', K.cream, 4) + p('M38.5 34L37 27L39.5 24L41 27V22L43 21L44.5 27L46 25L47 28L45 35Z', K.skin, 1.3) + sword(8, 38, 34, 0, 2.4, 5.5),
+  'swords-queen': () => queen({ robe: K.cream, veil: K.crimson, x: 26 }) + band('M36 46Q42 42 42 33', K.cream, 4) + band('M39 32.5L35.8 28.5', K.skin, 1.8, 1) + p('M37.5 35V25.5Q37.5 21.5 41.7 21.5T46 25.5V35Z', K.skin, 1.3) + p('M40.3 22.5V28M43.2 22.5V28', 'none', 1) + sword(8, 38, 34, 0, 2.4, 5.5),
   'swords-knight': () => at(0, 3, 0, knight({ coat: K.cream, mane: K.grey })) + sword(19, 18, 21, -42, 2.2, 5),
   'swords-page': () => puffs([[42, 8, 5], [46, 14, 5], [37, 11, 3.5]], K.cream) + page({ robe: K.plum, x: 28, hat: ['M21 21C20 13 25 10 30 11C36 11 38 15 44 13C42 18 39 20 36 20C34 24 32 18 28 17C25 17 23 19 21 21Z', K.wood] }) + sword(11, 36, 32, 8, 2.4, 6),
   'pentacles-king': () => king({ robe: K.night, throne: K.leaf, beard: K.crimson, x: 21, extra: [[-1, 9], [1, 33]].map(([s, x]) => at(x, 8, 0, p(`M0-4C${s * 2}-9 ${s * 7}-7 ${s * 6}-2C${s * 5}-4 ${s * 3}-3 ${s * 2} 1Z`, K.stone, 1.2) + o(0, 1, 4, K.stone, 1.2))).join('') }) + coin(37, 36, 10),
