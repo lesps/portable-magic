@@ -98,7 +98,7 @@ function drawing(m, s) {
   if (!d) return '';
   const said = soFarSaid(m, s, t, d), who = d.lay.filter(l => l.up && CHANGE[l.role]).map(l => m.byId[l.card].name);
   const near = question(s) === 'steps' && !s.steps.length ? (s.suit ? t.quarter[s.suit] : 'all') : '';
-  return `<div class="head drawn"><p class="over"><a href="#/rituals">Rituals</a> <span>${KIND[s.kind].name}</span></p>${spread(m, t, d, { draft: true, near, label: `The table so far${who.length ? `, with the ${who.join(', ')}` : ', still empty'}. ${said}`, to: (id, l) => CHANGE[l.role] && (l.role !== 'planet' || SWAPS.includes(s.kind)) ? next(s, { ask: l.role === 'person' && s.kind === 'reach' ? 'with' : CHANGE[l.role] }) : '' })}
+  return `<div class="head drawn"><p class="over"><a href="#/rituals">Rituals</a> <span>${KIND[s.kind].name}</span></p>${spread(m, t, d, { draft: true, near, label: `The table so far: ${who.length ? who.join(', ') : 'no cards of yours yet'}. ${said}`, to: (id, l) => CHANGE[l.role] && (l.role !== 'planet' || SWAPS.includes(s.kind)) ? next(s, { ask: l.role === 'person' && s.kind === 'reach' ? 'with' : CHANGE[l.role] }) : '' })}
     <p class="said">${esc(said)}</p>${land()}</div>`;
 }
 const ask = (m, s, title, body, more) => page(title, `${s.ask === 'out' || !s.kind ? head(`<p class="over"><a href="#/rituals">Rituals</a> ${s.kind ? KIND[s.kind].name : ''}</p><h1>${title}</h1>`)
