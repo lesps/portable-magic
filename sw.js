@@ -5,6 +5,8 @@ const FILES = ["index.html","style.css","manifest.webmanifest","app/main.js","ap
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 // Other apps can share this origin, so only this app's old caches are removed.
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== NAME && k !== PICTURES).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+// Every page of the app lives at its own address plus a #, so any other path under it is left to the network.
+const opensApp = r => r.mode === 'navigate' && new URL(r.url).pathname === new URL('./', location).pathname;
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   if (e.request.url.endsWith('.webp')) return e.respondWith(caches.open(PICTURES).then(async c => {
@@ -14,5 +16,5 @@ self.addEventListener('fetch', e => {
     if (res.ok) e.waitUntil(c.put(e.request, res.clone()).catch(() => { /* storage full: the picture still shows */ }));
     return res;
   }));
-  e.respondWith(caches.open(NAME).then(async c => (await c.match(e.request, { ignoreSearch: true })) ?? (e.request.mode === 'navigate' ? await c.match('index.html') : undefined) ?? fetch(e.request)));
+  e.respondWith(caches.open(NAME).then(async c => (await c.match(e.request, { ignoreSearch: true })) ?? (opensApp(e.request) ? await c.match('index.html') : undefined) ?? fetch(e.request)));
 });

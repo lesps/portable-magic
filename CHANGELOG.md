@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.3 - 2027-01-01
+
+- The offline copy answers only for the app's own address, so another page can sit beside it
+
 ## 0.8.2 - 2026-12-31
 
 - No text shows between the bar with Next and the tabs on a phone
